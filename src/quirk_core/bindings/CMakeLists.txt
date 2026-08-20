@@ -1,2 +1,8 @@
 #CMAKE FOR BINDINGS DIRECTORY
-# pybind11_add_module(quirk_core bindings.cpp)
+
+#define bindings as an object library
+add_library(quirk_bindings OBJECT bindings.cpp)
+#link the objects to pybind11 headers
+target_link_libraries(quirk_bindings PUBLIC pybind11::module)
+#set PIC
+set_target_properties(quirk_bindings PROPERTIES POSITION_INDEPENDENT_CODE ON)

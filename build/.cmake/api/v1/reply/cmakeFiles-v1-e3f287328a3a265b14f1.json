@@ -1,0 +1,267 @@
+{
+	"inputs" : 
+	[
+		{
+			"path" : "CMakeLists.txt"
+		},
+		{
+			"isGenerated" : true,
+			"path" : "build/CMakeFiles/4.4.2/CMakeSystem.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeSystemSpecificInitialize.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/Platform/Linux-Initialize.cmake"
+		},
+		{
+			"isGenerated" : true,
+			"path" : "build/CMakeFiles/4.4.2/CMakeCCompiler.cmake"
+		},
+		{
+			"isGenerated" : true,
+			"path" : "build/CMakeFiles/4.4.2/CMakeCXXCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeSystemSpecificInformation.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeGenericSystem.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeInitializeConfigs.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/Platform/Linux.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/Platform/UnixPaths.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeCInformation.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeLanguageInformation.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/Compiler/GNU-C.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/Compiler/GNU.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/Compiler/CMakeCommonCompilerMacros.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/Platform/Linux-GNU-C.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/Platform/Linux-GNU.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeCommonLanguageInclude.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/Internal/CMakeCLinkerInformation.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/Internal/CMakeCommonLinkerInformation.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/Linker/GNU-C.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/Linker/GNU.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/Platform/Linker/Linux-GNU-C.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/Platform/Linker/Linux-GNU.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/Platform/Linker/GNU.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeCXXInformation.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeLanguageInformation.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/Compiler/GNU-CXX.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/Compiler/GNU.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/Platform/Linux-GNU-CXX.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/Platform/Linux-GNU.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeCommonLanguageInclude.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/Internal/CMakeCXXLinkerInformation.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/Internal/CMakeCommonLinkerInformation.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/Linker/GNU-CXX.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/Linker/GNU.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/Platform/Linker/Linux-GNU-CXX.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/Platform/Linker/Linux-GNU.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/lib/cmake/Sundance/SundanceConfig.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/lib/cmake/Trilinos/TrilinosTargets.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/lib/cmake/Trilinos/TrilinosTargets-release.cmake"
+		},
+		{
+			"path" : ".venvquirk/lib/python3.12/site-packages/pybind11/share/cmake/pybind11/pybind11ConfigVersion.cmake"
+		},
+		{
+			"path" : ".venvquirk/lib/python3.12/site-packages/pybind11/share/cmake/pybind11/pybind11Config.cmake"
+		},
+		{
+			"path" : ".venvquirk/lib/python3.12/site-packages/pybind11/share/cmake/pybind11/pybind11Targets.cmake"
+		},
+		{
+			"path" : ".venvquirk/lib/python3.12/site-packages/pybind11/share/cmake/pybind11/pybind11Common.cmake"
+		},
+		{
+			"path" : ".venvquirk/lib/python3.12/site-packages/pybind11/share/cmake/pybind11/pybind11Tools.cmake"
+		},
+		{
+			"path" : ".venvquirk/lib/python3.12/site-packages/pybind11/share/cmake/pybind11/FindPythonLibsNew.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/FindPythonInterp.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/FindPackageHandleStandardArgs.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/FindPackageMessage.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CheckCXXCompilerFlag.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/Internal/CheckCompilerFlag.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/Internal/CheckFlagCommonConfig.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/Internal/CheckSourceCompiles.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/Internal/CheckCommon.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeCheckCompilerFlagCommonPatterns.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CheckCXXSourceCompiles.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/Internal/CheckSourceCompiles.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/FindPython.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/FindPython/Support.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/FindPackageHandleStandardArgs.cmake"
+		},
+		{
+			"isCMake" : true,
+			"path" : "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/FindPackageMessage.cmake"
+		},
+		{
+			"path" : "src/quirk_core/CMakeLists.txt"
+		},
+		{
+			"path" : "src/quirk_core/bindings/CMakeLists.txt"
+		}
+	],
+	"kind" : "cmakeFiles",
+	"paths" : 
+	{
+		"build" : "/home/kjames13/Code/QuIRK/build",
+		"source" : "/home/kjames13/Code/QuIRK"
+	},
+	"version" : 
+	{
+		"major" : 1,
+		"minor" : 1
+	}
+}

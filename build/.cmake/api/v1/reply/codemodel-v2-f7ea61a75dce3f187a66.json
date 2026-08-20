@@ -1,0 +1,492 @@
+{
+	"configurations" : 
+	[
+		{
+			"abstractTargets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "ModeLaplace::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ModeLaplace-Release-1796efcfda3ea0730e58.json",
+					"name" : "ModeLaplace",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "Python::Module::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-Python__Module-Release-a261c195684eecf957ee.json",
+					"name" : "Python::Module",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "Python::Python::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-Python__Python-Release-75f0e4566afd689c1474.json",
+					"name" : "Python::Python",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "amesos::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-amesos-Release-92cee4ac8c280ba4f4ae.json",
+					"name" : "amesos",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "anasazi::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-anasazi-Release-9c4455f6f9bb8c87438d.json",
+					"name" : "anasazi",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "anasaziepetra::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-anasaziepetra-Release-c43e6797922ea8a95105.json",
+					"name" : "anasaziepetra",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "aztecoo::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-aztecoo-Release-9128a7f42deaf9028e9d.json",
+					"name" : "aztecoo",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "belos::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-belos-Release-643dc6abcf363963f448.json",
+					"name" : "belos",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "belosepetra::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-belosepetra-Release-f5a89d51479079cf2cde.json",
+					"name" : "belosepetra",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "epetra::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-epetra-Release-99258fd62d3082f5a228.json",
+					"name" : "epetra",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "epetraext::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-epetraext-Release-9f5c7e306092fd34f860.json",
+					"name" : "epetraext",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "exodus::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-exodus-Release-8c2cc06171a227af5d17.json",
+					"name" : "exodus",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "ifpack::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ifpack-Release-891c3c19cf5b88e479d1.json",
+					"name" : "ifpack",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "ml::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ml-Release-f7a12d76dfa359485305.json",
+					"name" : "ml",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "nox::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-nox-Release-c3b099126a8c3b28b57b.json",
+					"name" : "nox",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "noxepetra::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-noxepetra-Release-1e66a18f3c329b3398fc.json",
+					"name" : "noxepetra",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "noxlapack::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-noxlapack-Release-7f865f9d6afbb1ee3ace.json",
+					"name" : "noxlapack",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "pdeopt::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-pdeopt-Release-32c8059eebafa00f5c50.json",
+					"name" : "pdeopt",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "playa::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-playa-Release-2154b732c11c7e9c6565.json",
+					"name" : "playa",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "pybind11::_ClassicPythonLibraries::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-pybind11___ClassicPythonLibraries-Release-68395c34bdfe8538d5d0.json",
+					"name" : "pybind11::_ClassicPythonLibraries",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "pybind11::embed::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-pybind11__embed-Release-f3d63e0a7989c816c05f.json",
+					"name" : "pybind11::embed",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "pybind11::headers::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-pybind11__headers-Release-7778e00f489f4a36315d.json",
+					"name" : "pybind11::headers",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "pybind11::lto::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-pybind11__lto-Release-37ed2bb7da2b9604de33.json",
+					"name" : "pybind11::lto",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "pybind11::module::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-pybind11__module-Release-2706d06457c43d156ad1.json",
+					"name" : "pybind11::module",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "pybind11::opt_size::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-pybind11__opt_size-Release-f5ff5c85880beb490176.json",
+					"name" : "pybind11::opt_size",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "pybind11::pybind11::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-pybind11__pybind11-Release-7e8a6665521e9e22e158.json",
+					"name" : "pybind11::pybind11",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "pybind11::pybind11_headers::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-pybind11__pybind11_headers-Release-689b2bfa1d77204b5b79.json",
+					"name" : "pybind11::pybind11_headers",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "pybind11::python_headers::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-pybind11__python_headers-Release-3452a28bb0692b2eec58.json",
+					"name" : "pybind11::python_headers",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "pybind11::python_link_helper::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-pybind11__python_link_helper-Release-a28d5fba51a383315ab8.json",
+					"name" : "pybind11::python_link_helper",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "pybind11::thin_lto::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-pybind11__thin_lto-Release-a2a81b645b08dbea7005.json",
+					"name" : "pybind11::thin_lto",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "pybind11::windows_extras::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-pybind11__windows_extras-Release-3bdaa90904d94387f31d.json",
+					"name" : "pybind11::windows_extras",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "sundanceCore::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-sundanceCore-Release-b90815493cf8ab72522a.json",
+					"name" : "sundanceCore",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "sundanceInterop::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-sundanceInterop-Release-222b93c8c35b3214cd06.json",
+					"name" : "sundanceInterop",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "sundanceStdFwk::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-sundanceStdFwk-Release-069c4cbea0ec897abd6b.json",
+					"name" : "sundanceStdFwk",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "sundanceStdMesh::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-sundanceStdMesh-Release-305806c20d00eeb8fe18.json",
+					"name" : "sundanceStdMesh",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "sundanceUtils::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-sundanceUtils-Release-ec6b182110ff7c46f39e.json",
+					"name" : "sundanceUtils",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "teuchoscomm::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-teuchoscomm-Release-fb0f5a2d3d9c4356aafd.json",
+					"name" : "teuchoscomm",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "teuchoscore::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-teuchoscore-Release-c420978a5fe874b8848e.json",
+					"name" : "teuchoscore",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "teuchosnumerics::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-teuchosnumerics-Release-896b7e5dd77b0bdf5ff3.json",
+					"name" : "teuchosnumerics",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "teuchosparameterlist::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-teuchosparameterlist-Release-581f4ccf8c3306773b60.json",
+					"name" : "teuchosparameterlist",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "teuchosremainder::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-teuchosremainder-Release-fd975fcbff17d4bacd58.json",
+					"name" : "teuchosremainder",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "triutils::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-triutils-Release-bc6cf9f63ec5523284b4.json",
+					"name" : "triutils",
+					"projectIndex" : 0
+				}
+			],
+			"directories" : 
+			[
+				{
+					"abstractTargetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14,
+						15,
+						16,
+						17,
+						18,
+						19,
+						20,
+						21,
+						22,
+						23,
+						24,
+						25,
+						26,
+						27,
+						28,
+						29,
+						30,
+						31,
+						32,
+						33,
+						34,
+						35,
+						36,
+						37,
+						38,
+						39,
+						40,
+						41
+					],
+					"build" : ".",
+					"childIndexes" : 
+					[
+						1
+					],
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-.-Release-a88a87b2a6389f66be31.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.18"
+					},
+					"projectIndex" : 0,
+					"source" : "."
+				},
+				{
+					"build" : "src/quirk_core",
+					"childIndexes" : 
+					[
+						2
+					],
+					"jsonFile" : "directory-src.quirk_core-Release-1a123daf2169a126595f.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.18"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 0,
+					"source" : "src/quirk_core",
+					"targetIndexes" : 
+					[
+						1
+					]
+				},
+				{
+					"build" : "src/quirk_core/bindings",
+					"jsonFile" : "directory-src.quirk_core.bindings-Release-ca1a79bb58221e2da640.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.18"
+					},
+					"parentIndex" : 1,
+					"projectIndex" : 0,
+					"source" : "src/quirk_core/bindings",
+					"targetIndexes" : 
+					[
+						0
+					]
+				}
+			],
+			"name" : "Release",
+			"projects" : 
+			[
+				{
+					"abstractTargetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14,
+						15,
+						16,
+						17,
+						18,
+						19,
+						20,
+						21,
+						22,
+						23,
+						24,
+						25,
+						26,
+						27,
+						28,
+						29,
+						30,
+						31,
+						32,
+						33,
+						34,
+						35,
+						36,
+						37,
+						38,
+						39,
+						40,
+						41
+					],
+					"directoryIndexes" : 
+					[
+						0,
+						1,
+						2
+					],
+					"name" : "quirk_core",
+					"targetIndexes" : 
+					[
+						0,
+						1
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 2,
+					"id" : "quirk_bindings::@b8cd9a281d208f3e9c47",
+					"jsonFile" : "target-quirk_bindings-Release-e4e087748e34bcf2e45b.json",
+					"name" : "quirk_bindings",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "quirk_core::@0aba02ecf2383ea8e3a6",
+					"jsonFile" : "target-quirk_core-Release-04399e56bd385a6aa726.json",
+					"name" : "quirk_core",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/home/kjames13/Code/QuIRK/build",
+		"source" : "/home/kjames13/Code/QuIRK"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 11
+	}
+}

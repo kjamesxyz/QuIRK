@@ -7,10 +7,6 @@ project(quirk_core LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-#Import pybind11
-cmake_policy(SET CMP0148 OLD)
-find_package(pybind11 CONFIG REQUIRED)
-
 #Configuring Sundance/Trilinos
 set(TRILINOS_ROOT_DIR /home/kjames13/Code/TTUTrilinos/BUILDS/OPT)
 include("${TRILINOS_ROOT_DIR}/lib/cmake/Sundance/SundanceConfig.cmake")
@@ -18,24 +14,25 @@ include("${TRILINOS_ROOT_DIR}/lib/cmake/Sundance/SundanceConfig.cmake")
 set(CMAKE_CXX_COMPILER ${Sundance_CXX_COMPILER})
 set(CMAKE_C_COMPILER ${Sundance_C_COMPILER})
 
-set(SUNDANCE_LIBS "")
+set(CLEAN_SUNDANCE_LIBS "")
 foreach(ITEM ${Sundance_LIBRARIES})
-    set(SUNDANCE_LIBS "${SUNDANCE_LIBS} -L${ITEM}")
+    set(CLEAN_SUNDANCE_LIBS "${SUNDANCE_LIBS} -L${ITEM}")
+endforeach()
+foreach(lib IN LISTS SUNDANCE_LIBS)
+    string(STRIP "${lib}" lib)
+    # list(APPEND CLEAN_SUNDANCE_LIBS "${lib}")
 endforeach()
 foreach(ITEM ${Sundance_TPL_LIBRARIES})
-    set(SUNDANCE_LIBS "${SUNDANCE_LIBS} ${ITEM}")
+    set(APPEND CLEAN_SUNDANCE_LIBS "${SUNDANCE_LIBS} ${ITEM}")
 endforeach()
 
 set(BUILD_SHARED_LIBS ${Sundance_BUILD_SHARED_LIBS})
 
-set(CLEAN_SUNDANCE_LIBS "") #cleaning lib list
-foreach(lib IN LISTS SUNDANCE_LIBS)
-    string(STRIP "${lib}" lib)
-    list(APPEND CLEAN_SUNDANCE_LIBS "${lib}")
-endforeach()
+# set(CLEAN_SUNDANCE_LIBS "") #cleaning lib list
 
-set(CMAKE_EXE_LINKER_FLAGS ${Sundance_EXTRA_LD_FLAGS}) #linking
-set(CMAKE_SHARED_LINKER_FLAGS ${Sundance_EXTRA_LD_FLAGS}) #more linking
+
+# set(CMAKE_EXE_LINKER_FLAGS ${Sundance_EXTRA_LD_FLAGS}) #linking
+# set(CMAKE_SHARED_LINKER_FLAGS ${Sundance_EXTRA_LD_FLAGS}) #more linking
 
 include_directories( ${Sundance_INCLUDE_DIRS}
     ${CMAKE_SOURCE_DIR}/src
@@ -45,6 +42,13 @@ link_directories( ${Sundance_LIBRARY_DIRS} ${CMAKE_SOURCE_DIR}/src) #if you can 
 # Get further information from Sundance
 set(MPI_ENABLED ${TPL_ENABLE_MPI})
 set(SEACAS_ENABLED ${Sundance_ENABLE_SEACAS})
+
+
+#Import pybind11
+cmake_policy(SET CMP0148 OLD)
+find_package(pybind11 CONFIG REQUIRED)
+find_package(Python REQUIRED COMPONENTS Development)
+
 
 #grabbing quirk cpp source
 add_subdirectory(src/quirk_core)

@@ -1,6 +1,5 @@
 file(REMOVE_RECURSE
-  "CMakeFiles/quirk_core.dir/bindings/bindings.cpp.o"
-  "CMakeFiles/quirk_core.dir/bindings/bindings.cpp.o.d"
+  "CMakeFiles/quirk_core.dir/link.d"
   "quirk_core.cpython-312-x86_64-linux-gnu.so"
   "quirk_core.pdb"
 )
