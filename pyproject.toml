@@ -1,0 +1,25 @@
+[build-system]
+requires = [
+    "setuptools>=64",
+    "wheel",
+    "cmake>=3.18",
+    "pybind11>=2.11",
+    "numpy",
+    "scipy"
+]
+build-backend="setuptools.build_meta"
+
+[project]
+name="quirk"
+version="0.4.0"
+description="Python bindings for Sundance and Preconditioner Design."
+readme="README.md"
+requires-python=">=3.9"
+authors=[{name="Kohl James", email="kjames13@svsu.edu"}]
+dependencies=[
+    "numpy >= 1.20",
+    "scipy >= 1.7"
+]
+
+
+[tool.setuptools]

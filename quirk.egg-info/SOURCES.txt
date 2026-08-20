@@ -1,0 +1,8 @@
+LICENSE
+README.md
+pyproject.toml
+quirk.egg-info/PKG-INFO
+quirk.egg-info/SOURCES.txt
+quirk.egg-info/dependency_links.txt
+quirk.egg-info/requires.txt
+quirk.egg-info/top_level.txt

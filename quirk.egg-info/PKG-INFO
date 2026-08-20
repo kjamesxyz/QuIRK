@@ -1,0 +1,15 @@
+Metadata-Version: 2.4
+Name: quirk
+Version: 0.4.0
+Summary: Python bindings for Sundance and Preconditioner Design.
+Author-email: Kohl James <kjames13@svsu.edu>
+License: MIT
+Requires-Python: >=3.9
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Requires-Dist: numpy>=1.20
+Requires-Dist: scipy>=1.7
+Dynamic: license-file
+
+# QuIRK
+New single home for all QuIRKy code.
