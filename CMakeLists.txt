@@ -8,6 +8,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 #Import pybind11
+cmake_policy(SET CMP0148 OLD)
 find_package(pybind11 CONFIG REQUIRED)
 
 #Configuring Sundance/Trilinos
@@ -46,7 +47,7 @@ set(MPI_ENABLED ${TPL_ENABLE_MPI})
 set(SEACAS_ENABLED ${Sundance_ENABLE_SEACAS})
 
 #grabbing quirk cpp source
-add_subdirectory(quirk/src)
+add_subdirectory(src/quirk_core)
 
 #linking sundance to this project
 target_link_libraries(quirk_core PRIVATE ${CLEAN_SUNDANCE_LIBS})

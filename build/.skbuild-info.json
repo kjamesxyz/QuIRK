@@ -1,0 +1,8 @@
+{
+  "source_dir": "/home/kjames13/Code/QuIRK",
+  "build_dir": "/home/kjames13/Code/QuIRK/build",
+  "cmake_path": "/usr/bin/cmake",
+  "skbuild_path": "/home/kjames13/Code/.venvptx/lib/python3.12/site-packages/scikit_build_core",
+  "skbuild_version": "1.0.3",
+  "python_executable": "/home/kjames13/Code/.venvptx/bin/python3"
+}
