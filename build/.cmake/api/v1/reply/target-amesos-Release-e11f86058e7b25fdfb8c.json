@@ -1,0 +1,122 @@
+{
+	"abstract" : true,
+	"artifacts" : 
+	[
+		{
+			"path" : "/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/lib/libamesos.so.11.7"
+		}
+	],
+	"backtrace" : 5,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_library",
+			"INCLUDE",
+			"include"
+		],
+		"files" : 
+		[
+			"/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/lib/cmake/Trilinos/TrilinosTargets.cmake",
+			"/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/lib/cmake/Sundance/SundanceConfig.cmake",
+			"CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 2
+			},
+			{
+				"command" : 2,
+				"file" : 2,
+				"line" : 12,
+				"parent" : 0
+			},
+			{
+				"file" : 1,
+				"parent" : 1
+			},
+			{
+				"command" : 1,
+				"file" : 1,
+				"line" : 141,
+				"parent" : 2
+			},
+			{
+				"file" : 0,
+				"parent" : 3
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 86,
+				"parent" : 4
+			}
+		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 11
+	},
+	"id" : "amesos::@6890427a1f51a3e7e1df",
+	"imported" : true,
+	"interfaceCompileDependencies" : 
+	[
+		{
+			"id" : "epetraext::@6890427a1f51a3e7e1df"
+		},
+		{
+			"id" : "epetra::@6890427a1f51a3e7e1df"
+		},
+		{
+			"id" : "teuchosremainder::@6890427a1f51a3e7e1df"
+		},
+		{
+			"id" : "teuchosnumerics::@6890427a1f51a3e7e1df"
+		},
+		{
+			"id" : "teuchoscomm::@6890427a1f51a3e7e1df"
+		},
+		{
+			"id" : "teuchosparameterlist::@6890427a1f51a3e7e1df"
+		},
+		{
+			"id" : "teuchoscore::@6890427a1f51a3e7e1df"
+		}
+	],
+	"interfaceLinkLibraries" : 
+	[
+		{
+			"id" : "epetraext::@6890427a1f51a3e7e1df"
+		},
+		{
+			"id" : "epetra::@6890427a1f51a3e7e1df"
+		},
+		{
+			"id" : "teuchosremainder::@6890427a1f51a3e7e1df"
+		},
+		{
+			"id" : "teuchosnumerics::@6890427a1f51a3e7e1df"
+		},
+		{
+			"id" : "teuchoscomm::@6890427a1f51a3e7e1df"
+		},
+		{
+			"id" : "teuchosparameterlist::@6890427a1f51a3e7e1df"
+		},
+		{
+			"id" : "teuchoscore::@6890427a1f51a3e7e1df"
+		}
+	],
+	"local" : true,
+	"name" : "amesos",
+	"nameOnDisk" : "libamesos.so.11.7",
+	"paths" : 
+	{
+		"build" : ".",
+		"source" : "."
+	},
+	"sources" : [],
+	"type" : "SHARED_LIBRARY"
+}

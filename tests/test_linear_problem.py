@@ -1,5 +1,5 @@
 import pytest
-import quirk 
+import quirk
 
 def test_linear_problem_instatiates():
     """Smoke testing LinearProblem"""

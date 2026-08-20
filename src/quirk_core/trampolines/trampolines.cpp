@@ -5,6 +5,6 @@ namespace py = pybind11;
 
 void tramp_dummy(py::module_&);
 
-PYBIND11_MODULE(quirk_bindings, m){
+PYBIND11_MODULE(quirk_trampolines, m){
     tramp_dummy(m);
 }

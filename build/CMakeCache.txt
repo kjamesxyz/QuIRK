@@ -266,13 +266,13 @@ SKBUILD:STRING=2
 
 SKBUILD_CORE_VERSION:STRING=1.0.3
 
-SKBUILD_DATA_DIR:PATH=/tmp/tmpbha75kq4/wheel/data
+SKBUILD_DATA_DIR:PATH=/tmp/tmpxnbh1szn/wheel/data
 
-SKBUILD_HEADERS_DIR:PATH=/tmp/tmpbha75kq4/wheel/headers
+SKBUILD_HEADERS_DIR:PATH=/tmp/tmpxnbh1szn/wheel/headers
 
-SKBUILD_METADATA_DIR:PATH=/tmp/tmpbha75kq4/wheel/metadata
+SKBUILD_METADATA_DIR:PATH=/tmp/tmpxnbh1szn/wheel/metadata
 
-SKBUILD_NULL_DIR:PATH=/tmp/tmpbha75kq4/wheel/null
+SKBUILD_NULL_DIR:PATH=/tmp/tmpxnbh1szn/wheel/null
 
 SKBUILD_PLATLIB_DIR:PATH=/home/kjames13/Code/QuIRK/build/install/platlib
 
@@ -286,7 +286,7 @@ SKBUILD_SABI_COMPONENT:STRING=
 
 SKBUILD_SABI_VERSION:STRING=
 
-SKBUILD_SCRIPTS_DIR:PATH=/tmp/tmpbha75kq4/wheel/scripts
+SKBUILD_SCRIPTS_DIR:PATH=/tmp/tmpxnbh1szn/wheel/scripts
 
 SKBUILD_SOABI:STRING=cpython-312-x86_64-linux-gnu
 

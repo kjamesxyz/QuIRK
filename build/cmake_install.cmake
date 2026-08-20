@@ -52,7 +52,7 @@ if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT
      NOT IS_SYMLINK "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/quirk_core.cpython-312-x86_64-linux-gnu.so")
     file(RPATH_CHECK
          FILE "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/quirk_core.cpython-312-x86_64-linux-gnu.so"
-         RPATH "")
+         RPATH "/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/lib/cmake/Sundance/../../../lib")
   endif()
   file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}" TYPE MODULE FILES "/home/kjames13/Code/QuIRK/build/src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so")
   if(EXISTS "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/quirk_core.cpython-312-x86_64-linux-gnu.so" AND
@@ -60,7 +60,7 @@ if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT
     file(RPATH_CHANGE
          FILE "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/quirk_core.cpython-312-x86_64-linux-gnu.so"
          OLD_RPATH "/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/lib/cmake/Sundance/../../../lib:/home/kjames13/Code/QuIRK/src:"
-         NEW_RPATH "")
+         NEW_RPATH "/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/lib/cmake/Sundance/../../../lib")
     if(CMAKE_INSTALL_DO_STRIP)
       execute_process(COMMAND "/usr/bin/x86_64-linux-gnu-strip" "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/quirk_core.cpython-312-x86_64-linux-gnu.so")
     endif()

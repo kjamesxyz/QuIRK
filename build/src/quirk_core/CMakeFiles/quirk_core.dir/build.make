@@ -77,11 +77,17 @@ quirk_core_OBJECTS =
 
 # External object files for target quirk_core
 quirk_core_EXTERNAL_OBJECTS = \
-"/home/kjames13/Code/QuIRK/build/src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindings.cpp.o"
+"/home/kjames13/Code/QuIRK/build/src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindings.cpp.o" \
+"/home/kjames13/Code/QuIRK/build/src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindSundanceLinearProblem.cpp.o"
 
 src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindings.cpp.o
+src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindSundanceLinearProblem.cpp.o
 src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: src/quirk_core/CMakeFiles/quirk_core.dir/build.make
 src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: src/quirk_core/CMakeFiles/quirk_core.dir/compiler_depend.ts
+src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: /usr/lib/x86_64-linux-gnu/libnetcdf.so
+src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: /usr/lib/x86_64-linux-gnu/libmetis.so
+src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: /usr/lib/x86_64-linux-gnu/liblapack.so
+src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: /usr/lib/x86_64-linux-gnu/libblas.so
 src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: src/quirk_core/CMakeFiles/quirk_core.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/kjames13/Code/QuIRK/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Linking CXX shared module quirk_core.cpython-312-x86_64-linux-gnu.so"
 	cd /home/kjames13/Code/QuIRK/build/src/quirk_core && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/quirk_core.dir/link.txt --verbose=$(VERBOSE)

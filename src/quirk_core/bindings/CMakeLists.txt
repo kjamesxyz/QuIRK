@@ -1,7 +1,10 @@
 #CMAKE FOR BINDINGS DIRECTORY
 
 #define bindings as an object library
-add_library(quirk_bindings OBJECT bindings.cpp)
+add_library(quirk_bindings OBJECT 
+    bindings.cpp
+    bindSundanceLinearProblem.cpp
+)
 #link the objects to pybind11 headers
 target_link_libraries(quirk_bindings PUBLIC pybind11::module)
 #set PIC

@@ -1,5 +1,6 @@
 #CMAKE FOR FULL QUIRK_CORE TARGET
 #Designed to be an assembly point with no inherent source code of its own
+
 #add in other targets
 pybind11_add_module(quirk_core 
     $<TARGET_OBJECTS:quirk_bindings>
@@ -7,7 +8,6 @@ pybind11_add_module(quirk_core
 )
 
 target_link_libraries(quirk_core PRIVATE pybind11::headers)
-
 
 #builds subdirs into target
 target_include_directories(quirk_core PRIVATE

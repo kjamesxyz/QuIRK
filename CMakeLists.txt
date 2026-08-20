@@ -14,25 +14,23 @@ include("${TRILINOS_ROOT_DIR}/lib/cmake/Sundance/SundanceConfig.cmake")
 set(CMAKE_CXX_COMPILER ${Sundance_CXX_COMPILER})
 set(CMAKE_C_COMPILER ${Sundance_C_COMPILER})
 
-set(CLEAN_SUNDANCE_LIBS "")
+#building list of Sundance libraries
+set(SUNDANCE_LIBS "")
 foreach(ITEM ${Sundance_LIBRARIES})
-    set(CLEAN_SUNDANCE_LIBS "${SUNDANCE_LIBS} -L${ITEM}")
-endforeach()
-foreach(lib IN LISTS SUNDANCE_LIBS)
-    string(STRIP "${lib}" lib)
-    # list(APPEND CLEAN_SUNDANCE_LIBS "${lib}")
+    list(APPEND SUNDANCE_LIBS "-l${ITEM}")
 endforeach()
 foreach(ITEM ${Sundance_TPL_LIBRARIES})
-    set(APPEND CLEAN_SUNDANCE_LIBS "${SUNDANCE_LIBS} ${ITEM}")
+    list(APPEND SUNDANCE_LIBS "${ITEM}")
+endforeach()
+
+#removing leading/trailing whitespace
+set(CLEAN_SUNDANCE_LIBS "")
+foreach(lib IN LISTS SUNDANCE_LIBS)
+    string(STRIP "${lib}" lib)
+    list(APPEND CLEAN_SUNDANCE_LIBS "${lib}")
 endforeach()
 
 set(BUILD_SHARED_LIBS ${Sundance_BUILD_SHARED_LIBS})
-
-# set(CLEAN_SUNDANCE_LIBS "") #cleaning lib list
-
-
-# set(CMAKE_EXE_LINKER_FLAGS ${Sundance_EXTRA_LD_FLAGS}) #linking
-# set(CMAKE_SHARED_LINKER_FLAGS ${Sundance_EXTRA_LD_FLAGS}) #more linking
 
 include_directories( ${Sundance_INCLUDE_DIRS}
     ${CMAKE_SOURCE_DIR}/src
@@ -42,6 +40,13 @@ link_directories( ${Sundance_LIBRARY_DIRS} ${CMAKE_SOURCE_DIR}/src) #if you can 
 # Get further information from Sundance
 set(MPI_ENABLED ${TPL_ENABLE_MPI})
 set(SEACAS_ENABLED ${Sundance_ENABLE_SEACAS})
+
+# Pathing magic to get CMake to add directories for everything I've linked to.
+set(CMAKE_SKIP_BUILD_RPATH FALSE)
+set(CMAKE_BUILD_WITH_INSTALL_RPATH FALSE)
+set(CMAKE_INSTALL_RPATH_USE_LINK_PATH TRUE)
+
+set(CMAKE_INSTALL_RPATH "${Sundance_LIBRARY_DIRS}")
 
 
 #Import pybind11

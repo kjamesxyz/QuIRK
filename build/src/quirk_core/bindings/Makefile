@@ -175,6 +175,30 @@ quirk_bindings/fast:
 	cd /home/kjames13/Code/QuIRK/build && $(MAKE) $(MAKESILENT) -f src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/build.make src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/build
 .PHONY : quirk_bindings/fast
 
+bindSundanceLinearProblem.o: bindSundanceLinearProblem.cpp.o
+.PHONY : bindSundanceLinearProblem.o
+
+# target to build an object file
+bindSundanceLinearProblem.cpp.o:
+	cd /home/kjames13/Code/QuIRK/build && $(MAKE) $(MAKESILENT) -f src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/build.make src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindSundanceLinearProblem.cpp.o
+.PHONY : bindSundanceLinearProblem.cpp.o
+
+bindSundanceLinearProblem.i: bindSundanceLinearProblem.cpp.i
+.PHONY : bindSundanceLinearProblem.i
+
+# target to preprocess a source file
+bindSundanceLinearProblem.cpp.i:
+	cd /home/kjames13/Code/QuIRK/build && $(MAKE) $(MAKESILENT) -f src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/build.make src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindSundanceLinearProblem.cpp.i
+.PHONY : bindSundanceLinearProblem.cpp.i
+
+bindSundanceLinearProblem.s: bindSundanceLinearProblem.cpp.s
+.PHONY : bindSundanceLinearProblem.s
+
+# target to generate assembly for a file
+bindSundanceLinearProblem.cpp.s:
+	cd /home/kjames13/Code/QuIRK/build && $(MAKE) $(MAKESILENT) -f src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/build.make src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindSundanceLinearProblem.cpp.s
+.PHONY : bindSundanceLinearProblem.cpp.s
+
 bindings.o: bindings.cpp.o
 .PHONY : bindings.o
 
@@ -212,6 +236,9 @@ help:
 	@echo "... list_install_components"
 	@echo "... rebuild_cache"
 	@echo "... quirk_bindings"
+	@echo "... bindSundanceLinearProblem.o"
+	@echo "... bindSundanceLinearProblem.i"
+	@echo "... bindSundanceLinearProblem.s"
 	@echo "... bindings.o"
 	@echo "... bindings.i"
 	@echo "... bindings.s"
