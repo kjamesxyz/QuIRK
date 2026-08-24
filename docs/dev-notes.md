@@ -13,7 +13,7 @@ When making a new binding, employ the following steps:
 2. In this method, you must include each of the following.
     1. <pybind11/pybind11.h>
     2. The header file for the code you want to bind.
-3. It is recommended to namespace pybdin11 as py, but we can set Sundance as a global namespace here. 
+3. It is recommended to namespace pybind11 as py, but we can set Sundance as a global namespace here. 
 4. Create a void method for the functionality from the source code you want to bind. The naming convention here is `bind_<OriginalSourceFileName>`. 
     1. The method should take a reference to a python module.
     2. Use the appropriate pybind constructor. 

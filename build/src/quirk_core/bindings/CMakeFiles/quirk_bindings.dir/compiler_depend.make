@@ -745,6 +745,8 @@ src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindings.cpp.o: /home/kjam
   /home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/pybind11/include/pybind11/pytypes.h \
   /home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/pybind11/include/pybind11/trampoline_self_life_support.h \
   /home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/pybind11/include/pybind11/typing.h \
+  /home/kjames13/Code/QuIRK/src/quirk_core/bindings/bindPlayaLinearSolver.hpp \
+  /home/kjames13/Code/QuIRK/src/quirk_core/bindings/holders/bindTeuchos_RCP.hpp \
   /home/kjames13/Code/QuIRK/src/quirk_core/tests/include/test_rcp.hpp \
   /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/AztecOO.h \
   /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/AztecOO_ConfigDefs.h \
@@ -1993,10 +1995,6 @@ src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindings.cpp.o: /home/kjam
 
 /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/PlayaLinearCombinationImpl.hpp:
 
-/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/SundanceDerivative.hpp:
-
-/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/PlayaIterativeSolverSettings.hpp:
-
 /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/PlayaIterativeLinearSolverSettings.hpp:
 
 /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/PlayaIfpackILUSettings.hpp:
@@ -2112,6 +2110,14 @@ src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindings.cpp.o: /home/kjam
 /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/EpetraExt_ConfigDefs.h:
 
 /home/kjames13/Code/QuIRK/src/quirk_core/tests/include/test_rcp.hpp:
+
+/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/SundanceDerivative.hpp:
+
+/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/PlayaIterativeSolverSettings.hpp:
+
+/home/kjames13/Code/QuIRK/src/quirk_core/bindings/holders/bindTeuchos_RCP.hpp:
+
+/home/kjames13/Code/QuIRK/src/quirk_core/bindings/bindPlayaLinearSolver.hpp:
 
 /home/kjames13/Code/QuIRK/src/quirk_core/bindings/bindings.cpp:
 
