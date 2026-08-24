@@ -4,7 +4,7 @@ I will use this markdown file for taking notes on the workflow of development. I
 
 ## Next Steps
 
-I think I understand the workflow for bindings. Next up, I need to get down the workflow for trampolines. Once this is done, I will migrate the python functionality. 
+I have migrated python functionality. I realized in starting on trampolines that I would need to figure out Teuchos' RCP stuff. I got that done and have tested it. Next up, I need to get down the workflow for trampolines. I think a good place to begin is to allow python users to change the name of their Sundance linear solver.
 
 ## Workflow for Bindings
 
