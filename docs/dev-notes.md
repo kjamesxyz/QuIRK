@@ -21,3 +21,11 @@ When making a new binding, employ the following steps:
 6. Add the source code as a library in `quirk_core/bindings/CMakeLists.txt`. 
 
 For an example of a class bindings, see `bindSundanceLinearProblem.cpp`.
+
+## Workflow for Testing C++ Code
+If you want to build a test suite for C++ bindings, follow the procedure below. 
+1. Make a new cpp file under `quirk/quirk_core/tests`. The naming convention is `test_<thing>.cpp`. 
+2. If necessary, its corresponding header file goes under the subdirectory `include/`. 
+3. The design pattern for these tests is to create a "class object" that incorporates all methods and objects you want to test. Then, add this as a member of the python module. See the `quirk_core/tests/test_rcp.cpp` for an example of this design pattern.
+4. When your source and header are written, add them to the CMakeLists.txt at the quirk_core/tests level. The source files only should go into the `add_library` command in line 4. 
+5. The actual python testing goes in the top-level directory `QuIRK/tests`. Use the naming conventions for `pytest` for all of these tests. See `test_rcp.py` for an example.  
