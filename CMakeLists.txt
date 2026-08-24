@@ -8,7 +8,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 #Configuring Sundance/Trilinos
-set(TRILINOS_ROOT_DIR /home/kjames13/Code/TTUTrilinos/BUILDS/OPT)
+set(TRILINOS_ROOT_DIR /home/kjames13/Code/TTUTrilinos/BUILDS/OPT) #USERS CHANGE THIS
 include("${TRILINOS_ROOT_DIR}/lib/cmake/Sundance/SundanceConfig.cmake")
 
 set(CMAKE_CXX_COMPILER ${Sundance_CXX_COMPILER})
