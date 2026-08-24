@@ -57,9 +57,12 @@ find_package(Python REQUIRED COMPONENTS Development)
 
 #grabbing quirk cpp source
 add_subdirectory(src/quirk_core)
+# add_subdirectory(tests/cpp)
 
 #linking sundance to this project
 target_link_libraries(quirk_core PRIVATE ${CLEAN_SUNDANCE_LIBS})
+
+target_link_libraries(quirk_core PUBLIC pybind11::headers)
 
 #install
 install(TARGETS quirk_core DESTINATION .)

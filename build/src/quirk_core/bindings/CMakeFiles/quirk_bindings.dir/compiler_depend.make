@@ -745,6 +745,7 @@ src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindings.cpp.o: /home/kjam
   /home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/pybind11/include/pybind11/pytypes.h \
   /home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/pybind11/include/pybind11/trampoline_self_life_support.h \
   /home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/pybind11/include/pybind11/typing.h \
+  /home/kjames13/Code/QuIRK/tests/cpp/test_rcp.hpp \
   /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/AztecOO.h \
   /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/AztecOO_ConfigDefs.h \
   /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/AztecOO_StatusTest.h \
@@ -3245,6 +3246,8 @@ src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindings.cpp.o: /home/kjam
 /usr/include/c++/13/bits/functional_hash.h:
 
 /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/SundanceBoundaryCellFilter.hpp:
+
+/home/kjames13/Code/QuIRK/tests/cpp/test_rcp.hpp:
 
 /usr/include/python3.12/cpython/fileutils.h:
 

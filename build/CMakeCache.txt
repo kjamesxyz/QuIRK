@@ -266,13 +266,13 @@ SKBUILD:STRING=2
 
 SKBUILD_CORE_VERSION:STRING=1.0.3
 
-SKBUILD_DATA_DIR:PATH=/tmp/tmpikax5gcv/wheel/data
+SKBUILD_DATA_DIR:PATH=/tmp/tmp051dz0e4/wheel/data
 
-SKBUILD_HEADERS_DIR:PATH=/tmp/tmpikax5gcv/wheel/headers
+SKBUILD_HEADERS_DIR:PATH=/tmp/tmp051dz0e4/wheel/headers
 
-SKBUILD_METADATA_DIR:PATH=/tmp/tmpikax5gcv/wheel/metadata
+SKBUILD_METADATA_DIR:PATH=/tmp/tmp051dz0e4/wheel/metadata
 
-SKBUILD_NULL_DIR:PATH=/tmp/tmpikax5gcv/wheel/null
+SKBUILD_NULL_DIR:PATH=/tmp/tmp051dz0e4/wheel/null
 
 SKBUILD_PLATLIB_DIR:PATH=/home/kjames13/Code/QuIRK/build/install/platlib
 
@@ -286,7 +286,7 @@ SKBUILD_SABI_COMPONENT:STRING=
 
 SKBUILD_SABI_VERSION:STRING=
 
-SKBUILD_SCRIPTS_DIR:PATH=/tmp/tmpikax5gcv/wheel/scripts
+SKBUILD_SCRIPTS_DIR:PATH=/tmp/tmp051dz0e4/wheel/scripts
 
 SKBUILD_SOABI:STRING=cpython-312-x86_64-linux-gnu
 
@@ -469,8 +469,6 @@ FIND_PACKAGE_MESSAGE_DETAILS_Python:INTERNAL=[/usr/include/python3.12][/usr/lib/
 FIND_PACKAGE_MESSAGE_DETAILS_PythonInterp:INTERNAL=[/home/kjames13/Code/QuIRK/.venvquirk/bin/python][v3.12.3(3.9)]
 //Test HAS_FLTO_AUTO
 HAS_FLTO_AUTO:INTERNAL=1
-//Python executable during the last CMake run
-PYBIND11_PYTHON_EXECUTABLE_LAST:INTERNAL=/home/kjames13/Code/QuIRK/.venvquirk/bin/python3
 //ADVANCED property for variable: PYTHON_EXECUTABLE
 PYTHON_EXECUTABLE-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: PYTHON_INCLUDE_DIR
@@ -497,11 +495,7 @@ _Python_DEVELOPMENT_EMBED_SIGNATURE:INTERNAL=204b36b3e62bdd94fc77860d66051cb7
 _Python_DEVELOPMENT_MODULE_SIGNATURE:INTERNAL=37969f656f293d9f56748e2a492f80ec
 //Development reason failure
 _Python_Development_REASON_FAILURE:INTERNAL=
-_Python_EXECUTABLE:INTERNAL=/home/kjames13/Code/QuIRK/.venvquirk/bin/python3
 _Python_INCLUDE_DIR:INTERNAL=/usr/include/python3.12
-//Python Properties
-_Python_INTERPRETER_PROPERTIES:INTERNAL=Python;3;12;3;64;<none>;cpython-312-x86_64-linux-gnu;abi3;/usr/lib/python3.12;/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12;/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages;/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages
-_Python_INTERPRETER_SIGNATURE:INTERNAL=ac5f3bc365d460c70f83a462bc3a47db
 //Interpreter reason failure
 _Python_Interpreter_REASON_FAILURE:INTERNAL=
 //Path to a library.

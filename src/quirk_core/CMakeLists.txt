@@ -4,7 +4,7 @@
 #add in other targets
 pybind11_add_module(quirk_core 
     $<TARGET_OBJECTS:quirk_bindings>
-    # $<TARGET_OBJECTS:quirk_trampolines>
+    # $<TARGET_OBJECTS:quirk_tests>
 )
 
 target_link_libraries(quirk_core PRIVATE pybind11::headers)
@@ -12,9 +12,12 @@ target_link_libraries(quirk_core PRIVATE pybind11::headers)
 #builds subdirs into target
 target_include_directories(quirk_core PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/bindings
-    # ${CMAKE_CURRENT_SOURCE_DIR}/trampolines
 )
 
 #connects to subdirs
 add_subdirectory(bindings)
-# add_subdirectory(trampolines)
+
+# add_subdirectory(
+#     ${CMAKE_SOURCE_DIR}/tests/cpp
+#     ${CMAKE_BINARY_DIR}/tests_cpp
+# )

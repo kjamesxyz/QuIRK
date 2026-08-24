@@ -175,6 +175,30 @@ quirk_core/fast:
 	cd /home/kjames13/Code/QuIRK/build && $(MAKE) $(MAKESILENT) -f src/quirk_core/CMakeFiles/quirk_core.dir/build.make src/quirk_core/CMakeFiles/quirk_core.dir/build
 .PHONY : quirk_core/fast
 
+__/__/tests/cpp/test_rcp.o: __/__/tests/cpp/test_rcp.cpp.o
+.PHONY : __/__/tests/cpp/test_rcp.o
+
+# target to build an object file
+__/__/tests/cpp/test_rcp.cpp.o:
+	cd /home/kjames13/Code/QuIRK/build && $(MAKE) $(MAKESILENT) -f src/quirk_core/CMakeFiles/quirk_core.dir/build.make src/quirk_core/CMakeFiles/quirk_core.dir/__/__/tests/cpp/test_rcp.cpp.o
+.PHONY : __/__/tests/cpp/test_rcp.cpp.o
+
+__/__/tests/cpp/test_rcp.i: __/__/tests/cpp/test_rcp.cpp.i
+.PHONY : __/__/tests/cpp/test_rcp.i
+
+# target to preprocess a source file
+__/__/tests/cpp/test_rcp.cpp.i:
+	cd /home/kjames13/Code/QuIRK/build && $(MAKE) $(MAKESILENT) -f src/quirk_core/CMakeFiles/quirk_core.dir/build.make src/quirk_core/CMakeFiles/quirk_core.dir/__/__/tests/cpp/test_rcp.cpp.i
+.PHONY : __/__/tests/cpp/test_rcp.cpp.i
+
+__/__/tests/cpp/test_rcp.s: __/__/tests/cpp/test_rcp.cpp.s
+.PHONY : __/__/tests/cpp/test_rcp.s
+
+# target to generate assembly for a file
+__/__/tests/cpp/test_rcp.cpp.s:
+	cd /home/kjames13/Code/QuIRK/build && $(MAKE) $(MAKESILENT) -f src/quirk_core/CMakeFiles/quirk_core.dir/build.make src/quirk_core/CMakeFiles/quirk_core.dir/__/__/tests/cpp/test_rcp.cpp.s
+.PHONY : __/__/tests/cpp/test_rcp.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -188,6 +212,9 @@ help:
 	@echo "... list_install_components"
 	@echo "... rebuild_cache"
 	@echo "... quirk_core"
+	@echo "... __/__/tests/cpp/test_rcp.o"
+	@echo "... __/__/tests/cpp/test_rcp.i"
+	@echo "... __/__/tests/cpp/test_rcp.s"
 .PHONY : help
 
 

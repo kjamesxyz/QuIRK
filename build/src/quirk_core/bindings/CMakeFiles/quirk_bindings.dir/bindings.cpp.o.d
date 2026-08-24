@@ -963,4 +963,5 @@ src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindings.cpp.o: \
  /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/lib/cmake/Sundance/../../../include/PlayaAnasaziEigensolverDecl.hpp \
  /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/lib/cmake/Sundance/../../../include/SundanceAToCDensitySampler.hpp \
  /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/lib/cmake/Sundance/../../../include/SundanceAToCPointLocator.hpp \
- /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/lib/cmake/Sundance/../../../include/SundanceCToAInterpolator.hpp
+ /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/lib/cmake/Sundance/../../../include/SundanceCToAInterpolator.hpp \
+ /home/kjames13/Code/QuIRK/src/quirk_core/bindings/../../../tests/cpp/test_rcp.hpp

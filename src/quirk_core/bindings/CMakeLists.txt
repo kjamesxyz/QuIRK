@@ -7,5 +7,12 @@ add_library(quirk_bindings OBJECT
 )
 #link the objects to pybind11 headers
 target_link_libraries(quirk_bindings PUBLIC pybind11::module)
+target_link_libraries(quirk_bindings PUBLIC pybind11::headers)
+
+#include header-only files
+target_include_directories(quirk_bindings PUBLIC 
+    ${CMAKE_CURRENT_SOURCE_DIR}/holders
+)
+
 #set PIC
 set_target_properties(quirk_bindings PROPERTIES POSITION_INDEPENDENT_CODE ON)
