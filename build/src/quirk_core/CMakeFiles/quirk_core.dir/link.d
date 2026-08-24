@@ -3,6 +3,7 @@ quirk_core.cpython-312-x86_64-linux-gnu.so: \
   /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o \
   bindings/CMakeFiles/quirk_bindings.dir/bindings.cpp.o \
   bindings/CMakeFiles/quirk_bindings.dir/bindSundanceLinearProblem.cpp.o \
+  tests/CMakeFiles/quirk_tests.dir/test_rcp.cpp.o \
   /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/lib/cmake/Sundance/../../../lib/libpdeopt.so \
   /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/lib/cmake/Sundance/../../../lib/libsundanceStdFwk.so \
   /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/lib/cmake/Sundance/../../../lib/libsundanceStdMesh.so \
@@ -67,6 +68,8 @@ quirk_core.cpython-312-x86_64-linux-gnu.so: \
 bindings/CMakeFiles/quirk_bindings.dir/bindings.cpp.o:
 
 bindings/CMakeFiles/quirk_bindings.dir/bindSundanceLinearProblem.cpp.o:
+
+tests/CMakeFiles/quirk_tests.dir/test_rcp.cpp.o:
 
 /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/lib/cmake/Sundance/../../../lib/libpdeopt.so:
 

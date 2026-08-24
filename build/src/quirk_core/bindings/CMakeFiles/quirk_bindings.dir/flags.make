@@ -4,7 +4,7 @@
 # compile CXX with /usr/bin/g++
 CXX_DEFINES = 
 
-CXX_INCLUDES = -I/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/lib/cmake/Sundance/../../../include -I/home/kjames13/Code/QuIRK/src -I/home/kjames13/Code/QuIRK/build/include -I/home/kjames13/Code/QuIRK/src/quirk_core/bindings/holders -isystem /home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/pybind11/include -isystem /usr/include/python3.12
+CXX_INCLUDES = -I/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/lib/cmake/Sundance/../../../include -I/home/kjames13/Code/QuIRK/src -I/home/kjames13/Code/QuIRK/build/include -I/home/kjames13/Code/QuIRK/src/quirk_core/bindings/holders -I/home/kjames13/Code/QuIRK/src/quirk_core/tests/include -isystem /home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/pybind11/include -isystem /usr/include/python3.12
 
 CXX_FLAGS = -O3 -DNDEBUG -std=gnu++17 -fPIC
 

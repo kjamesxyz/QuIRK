@@ -187,6 +187,19 @@ quirk_bindings/fast:
 	$(MAKE) $(MAKESILENT) -f src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/build.make src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/build
 .PHONY : quirk_bindings/fast
 
+#=============================================================================
+# Target rules for targets named quirk_tests
+
+# Build rule for target.
+quirk_tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 quirk_tests
+.PHONY : quirk_tests
+
+# fast build rule for target.
+quirk_tests/fast:
+	$(MAKE) $(MAKESILENT) -f src/quirk_core/tests/CMakeFiles/quirk_tests.dir/build.make src/quirk_core/tests/CMakeFiles/quirk_tests.dir/build
+.PHONY : quirk_tests/fast
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -201,6 +214,7 @@ help:
 	@echo "... rebuild_cache"
 	@echo "... quirk_bindings"
 	@echo "... quirk_core"
+	@echo "... quirk_tests"
 .PHONY : help
 
 

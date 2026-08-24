@@ -59,6 +59,7 @@ set(CMAKE_MAKEFILE_DEPENDS
   "CMakeFiles/4.4.2/CMakeSystem.cmake"
   "/home/kjames13/Code/QuIRK/src/quirk_core/CMakeLists.txt"
   "/home/kjames13/Code/QuIRK/src/quirk_core/bindings/CMakeLists.txt"
+  "/home/kjames13/Code/QuIRK/src/quirk_core/tests/CMakeLists.txt"
   "/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/lib/cmake/Sundance/SundanceConfig.cmake"
   "/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/lib/cmake/Trilinos/TrilinosTargets-release.cmake"
   "/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/lib/cmake/Trilinos/TrilinosTargets.cmake"
@@ -75,10 +76,12 @@ set(CMAKE_MAKEFILE_PRODUCTS
   "CMakeFiles/CMakeDirectoryInformation.cmake"
   "src/quirk_core/CMakeFiles/CMakeDirectoryInformation.cmake"
   "src/quirk_core/bindings/CMakeFiles/CMakeDirectoryInformation.cmake"
+  "src/quirk_core/tests/CMakeFiles/CMakeDirectoryInformation.cmake"
   )
 
 # Dependency information for all targets:
 set(CMAKE_DEPEND_INFO_FILES
   "src/quirk_core/CMakeFiles/quirk_core.dir/DependInfo.cmake"
   "src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/DependInfo.cmake"
+  "src/quirk_core/tests/CMakeFiles/quirk_tests.dir/DependInfo.cmake"
   )

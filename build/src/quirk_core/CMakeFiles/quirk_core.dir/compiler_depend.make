@@ -49,7 +49,8 @@ src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: /home/kjames13/Code/T
   /usr/lib/x86_64-linux-gnu/libmetis.so \
   /usr/lib/x86_64-linux-gnu/libnetcdf.so \
   src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindSundanceLinearProblem.cpp.o \
-  src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindings.cpp.o
+  src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindings.cpp.o \
+  src/quirk_core/tests/CMakeFiles/quirk_tests.dir/test_rcp.cpp.o
 
 
 src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindings.cpp.o:
@@ -139,6 +140,8 @@ src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindSundanceLinearProblem.
 /lib/x86_64-linux-gnu/libm.so.6:
 
 /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/lib/libsundanceUtils.so:
+
+src/quirk_core/tests/CMakeFiles/quirk_tests.dir/test_rcp.cpp.o:
 
 /usr/lib/gcc/x86_64-linux-gnu/13/libgcc_s.so:
 

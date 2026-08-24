@@ -1,6 +1,6 @@
 #include <pybind11/pybind11.h>
 #include "Sundance.hpp"
-#include "../../../tests/cpp/test_rcp.hpp"
+#include "test_rcp.hpp"
 
 namespace py = pybind11;
 
