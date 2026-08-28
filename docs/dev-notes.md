@@ -4,7 +4,7 @@ I will use this markdown file for taking notes on the workflow of development. I
 
 ## Next Steps
 
-I have migrated python functionality. I realized in starting on trampolines that I would need to figure out Teuchos' RCP stuff. I got that done and have tested it. Next up, I need to get down the workflow for trampolines. I think a good place to begin is to allow python users to change the name of their Sundance linear solver.
+I'm not sure the trampolines actually are the way to go. I have written a script that can produce the xml settings. At this rate, I think I can just make a file that converts python preconds to c++ preconds!
 
 ## Workflow for Bindings
 
