@@ -745,9 +745,11 @@ src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindings.cpp.o: /home/kjam
   /home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/pybind11/include/pybind11/pytypes.h \
   /home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/pybind11/include/pybind11/trampoline_self_life_support.h \
   /home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/pybind11/include/pybind11/typing.h \
+  /home/kjames13/Code/QuIRK/src/quirk_core/bindings/bindPlayaGenericLeftPreconditioner.hpp \
   /home/kjames13/Code/QuIRK/src/quirk_core/bindings/bindPlayaLinearSolver.hpp \
   /home/kjames13/Code/QuIRK/src/quirk_core/bindings/holders/bindTeuchos_RCP.hpp \
   /home/kjames13/Code/QuIRK/src/quirk_core/tests/include/test_rcp.hpp \
+  /home/kjames13/Code/QuIRK/src/quirk_core/trampolines/trampolinePlayaGenericLeftPreconditioner.hpp \
   /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/AztecOO.h \
   /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/AztecOO_ConfigDefs.h \
   /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/AztecOO_StatusTest.h \
@@ -851,6 +853,7 @@ src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindings.cpp.o: /home/kjam
   /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/PlayaGMRESSettings.hpp \
   /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/PlayaGMRESSolver.hpp \
   /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/PlayaGeneralizedIndex.hpp \
+  /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/PlayaGenericLeftPreconditioner.hpp \
   /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/PlayaGhostImporter.hpp \
   /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/PlayaGhostView.hpp \
   /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/PlayaHandle.hpp \
@@ -2119,6 +2122,8 @@ src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindings.cpp.o: /home/kjam
 
 /home/kjames13/Code/QuIRK/src/quirk_core/bindings/bindPlayaLinearSolver.hpp:
 
+/home/kjames13/Code/QuIRK/src/quirk_core/bindings/bindPlayaGenericLeftPreconditioner.hpp:
+
 /home/kjames13/Code/QuIRK/src/quirk_core/bindings/bindings.cpp:
 
 /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/PlayaEigensolver.hpp:
@@ -3075,6 +3080,8 @@ src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindings.cpp.o: /home/kjam
 
 /usr/include/python3.12/object.h:
 
+/home/kjames13/Code/QuIRK/src/quirk_core/trampolines/trampolinePlayaGenericLeftPreconditioner.hpp:
+
 /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/PlayaGhostView.hpp:
 
 /usr/include/python3.12/pymath.h:
@@ -3868,6 +3875,8 @@ src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindings.cpp.o: /home/kjam
 /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/PlayaGeneralizedIndex.hpp:
 
 /usr/include/python3.12/listobject.h:
+
+/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/PlayaGenericLeftPreconditioner.hpp:
 
 /usr/include/python3.12/memoryobject.h:
 

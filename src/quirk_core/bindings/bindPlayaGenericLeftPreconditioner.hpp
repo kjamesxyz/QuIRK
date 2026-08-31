@@ -1,5 +1,6 @@
 #include <pybind11/pybind11.h>
 #include "PlayaGenericLeftPreconditioner.hpp"
+#include "trampolinePlayaGenericLeftPreconditioner.hpp"
 
 namespace py = pybind11;
 using namespace Playa;
@@ -13,11 +14,11 @@ void bind_PlayaGenericLeftPreconditioner(py::module_& m, const char* name){
     using Playa::Vector; 
     using Playa::SolverState; 
 
-    py::class_< GenericLeftPreconditioner<Scalar>, 
-                Teuchos::RCP<GenericLeftPreconditioner<Scalar>>
-            >(m, name)
+    py::class_<GenericLeftPreconditioner<Scalar>, Teuchos::RCP<GenericLeftPreconditioner<Scalar>>>(m, name)
         // ctor
         .def(py::init<const LinearOperator<Scalar>&>())
 
         // member functions
+        .def("get_op", &GenericLeftPreconditioner<Scalar>::left,
+            "Returns the LinearOperator for the preconditioner.");
 }

@@ -79,11 +79,13 @@ quirk_core_OBJECTS =
 quirk_core_EXTERNAL_OBJECTS = \
 "/home/kjames13/Code/QuIRK/build/src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindings.cpp.o" \
 "/home/kjames13/Code/QuIRK/build/src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindSundanceLinearProblem.cpp.o" \
-"/home/kjames13/Code/QuIRK/build/src/quirk_core/tests/CMakeFiles/quirk_tests.dir/test_rcp.cpp.o"
+"/home/kjames13/Code/QuIRK/build/src/quirk_core/tests/CMakeFiles/quirk_tests.dir/test_rcp.cpp.o" \
+"/home/kjames13/Code/QuIRK/build/src/quirk_core/trampolines/CMakeFiles/quirk_trampolines.dir/trampolines.cpp.o"
 
 src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindings.cpp.o
 src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindSundanceLinearProblem.cpp.o
 src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: src/quirk_core/tests/CMakeFiles/quirk_tests.dir/test_rcp.cpp.o
+src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: src/quirk_core/trampolines/CMakeFiles/quirk_trampolines.dir/trampolines.cpp.o
 src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: src/quirk_core/CMakeFiles/quirk_core.dir/build.make
 src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: src/quirk_core/CMakeFiles/quirk_core.dir/compiler_depend.ts
 src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: /usr/lib/x86_64-linux-gnu/libnetcdf.so

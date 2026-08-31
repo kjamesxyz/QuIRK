@@ -4,7 +4,8 @@
 		"/home/kjames13/Code/QuIRK/build/cmake_install.cmake",
 		"/home/kjames13/Code/QuIRK/build/src/quirk_core/cmake_install.cmake",
 		"/home/kjames13/Code/QuIRK/build/src/quirk_core/bindings/cmake_install.cmake",
-		"/home/kjames13/Code/QuIRK/build/src/quirk_core/tests/cmake_install.cmake"
+		"/home/kjames13/Code/QuIRK/build/src/quirk_core/tests/cmake_install.cmake",
+		"/home/kjames13/Code/QuIRK/build/src/quirk_core/trampolines/cmake_install.cmake"
 	],
 	"Parallel" : false
 }

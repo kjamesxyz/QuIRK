@@ -25,3 +25,10 @@
 /home/kjames13/Code/QuIRK/build/src/quirk_core/tests/CMakeFiles/install.dir
 /home/kjames13/Code/QuIRK/build/src/quirk_core/tests/CMakeFiles/install/local.dir
 /home/kjames13/Code/QuIRK/build/src/quirk_core/tests/CMakeFiles/install/strip.dir
+/home/kjames13/Code/QuIRK/build/src/quirk_core/trampolines/CMakeFiles/quirk_trampolines.dir
+/home/kjames13/Code/QuIRK/build/src/quirk_core/trampolines/CMakeFiles/edit_cache.dir
+/home/kjames13/Code/QuIRK/build/src/quirk_core/trampolines/CMakeFiles/rebuild_cache.dir
+/home/kjames13/Code/QuIRK/build/src/quirk_core/trampolines/CMakeFiles/list_install_components.dir
+/home/kjames13/Code/QuIRK/build/src/quirk_core/trampolines/CMakeFiles/install.dir
+/home/kjames13/Code/QuIRK/build/src/quirk_core/trampolines/CMakeFiles/install/local.dir
+/home/kjames13/Code/QuIRK/build/src/quirk_core/trampolines/CMakeFiles/install/strip.dir
