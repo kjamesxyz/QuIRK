@@ -24,10 +24,11 @@ PYBIND11_MODULE(quirk_core, m){
     //completed
     bind_SundanceLinearProblem(m);
     bind_PlayaLinearSolver<double>(m,"LinearSolver");
+    bind_PlayaGenericLeftPreconditioner<double>(m,"Generic Left Preconditioner");
     
     //tests
     bind_RCPLifecycleFixture(m);
 
     //WIP
-    bind_PlayaGenericLeftPreconditioner<double>(m,"Generic Left Preconditioner");
+    
 }
