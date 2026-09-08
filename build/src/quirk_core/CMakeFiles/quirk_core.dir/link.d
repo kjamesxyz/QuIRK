@@ -2,6 +2,7 @@ quirk_core.cpython-312-x86_64-linux-gnu.so: \
   /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o \
   /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o \
   bindings/CMakeFiles/quirk_bindings.dir/bindings.cpp.o \
+  bindings/CMakeFiles/quirk_bindings.dir/bindPlayaPreconditioner.cpp.o \
   bindings/CMakeFiles/quirk_bindings.dir/bindSundanceLinearProblem.cpp.o \
   tests/CMakeFiles/quirk_tests.dir/test_rcp.cpp.o \
   trampolines/CMakeFiles/quirk_trampolines.dir/trampolines.cpp.o \
@@ -67,6 +68,8 @@ quirk_core.cpython-312-x86_64-linux-gnu.so: \
 /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o:
 
 bindings/CMakeFiles/quirk_bindings.dir/bindings.cpp.o:
+
+bindings/CMakeFiles/quirk_bindings.dir/bindPlayaPreconditioner.cpp.o:
 
 bindings/CMakeFiles/quirk_bindings.dir/bindSundanceLinearProblem.cpp.o:
 

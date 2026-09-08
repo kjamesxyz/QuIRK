@@ -3,6 +3,7 @@
 #define bindings as an object library
 add_library(quirk_bindings OBJECT 
     bindings.cpp
+    bindPlayaPreconditioner.cpp
     bindSundanceLinearProblem.cpp
 )
 #link the objects to pybind11 headers

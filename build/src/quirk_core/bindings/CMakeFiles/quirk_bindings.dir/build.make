@@ -86,10 +86,24 @@ src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindings.cpp.s: cmake_forc
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/quirk_bindings.dir/bindings.cpp.s"
 	cd /home/kjames13/Code/QuIRK/build/src/quirk_core/bindings && /usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/kjames13/Code/QuIRK/src/quirk_core/bindings/bindings.cpp -o CMakeFiles/quirk_bindings.dir/bindings.cpp.s
 
+src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindPlayaPreconditioner.cpp.o: src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/flags.make
+src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindPlayaPreconditioner.cpp.o: /home/kjames13/Code/QuIRK/src/quirk_core/bindings/bindPlayaPreconditioner.cpp
+src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindPlayaPreconditioner.cpp.o: src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/kjames13/Code/QuIRK/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindPlayaPreconditioner.cpp.o"
+	cd /home/kjames13/Code/QuIRK/build/src/quirk_core/bindings && /usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindPlayaPreconditioner.cpp.o -MF CMakeFiles/quirk_bindings.dir/bindPlayaPreconditioner.cpp.o.d -o CMakeFiles/quirk_bindings.dir/bindPlayaPreconditioner.cpp.o -c /home/kjames13/Code/QuIRK/src/quirk_core/bindings/bindPlayaPreconditioner.cpp
+
+src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindPlayaPreconditioner.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/quirk_bindings.dir/bindPlayaPreconditioner.cpp.i"
+	cd /home/kjames13/Code/QuIRK/build/src/quirk_core/bindings && /usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/kjames13/Code/QuIRK/src/quirk_core/bindings/bindPlayaPreconditioner.cpp > CMakeFiles/quirk_bindings.dir/bindPlayaPreconditioner.cpp.i
+
+src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindPlayaPreconditioner.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/quirk_bindings.dir/bindPlayaPreconditioner.cpp.s"
+	cd /home/kjames13/Code/QuIRK/build/src/quirk_core/bindings && /usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/kjames13/Code/QuIRK/src/quirk_core/bindings/bindPlayaPreconditioner.cpp -o CMakeFiles/quirk_bindings.dir/bindPlayaPreconditioner.cpp.s
+
 src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindSundanceLinearProblem.cpp.o: src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/flags.make
 src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindSundanceLinearProblem.cpp.o: /home/kjames13/Code/QuIRK/src/quirk_core/bindings/bindSundanceLinearProblem.cpp
 src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindSundanceLinearProblem.cpp.o: src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/kjames13/Code/QuIRK/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindSundanceLinearProblem.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/kjames13/Code/QuIRK/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindSundanceLinearProblem.cpp.o"
 	cd /home/kjames13/Code/QuIRK/build/src/quirk_core/bindings && /usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindSundanceLinearProblem.cpp.o -MF CMakeFiles/quirk_bindings.dir/bindSundanceLinearProblem.cpp.o.d -o CMakeFiles/quirk_bindings.dir/bindSundanceLinearProblem.cpp.o -c /home/kjames13/Code/QuIRK/src/quirk_core/bindings/bindSundanceLinearProblem.cpp
 
 src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindSundanceLinearProblem.cpp.i: cmake_force
@@ -101,6 +115,7 @@ src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindSundanceLinearProblem.
 	cd /home/kjames13/Code/QuIRK/build/src/quirk_core/bindings && /usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/kjames13/Code/QuIRK/src/quirk_core/bindings/bindSundanceLinearProblem.cpp -o CMakeFiles/quirk_bindings.dir/bindSundanceLinearProblem.cpp.s
 
 quirk_bindings: src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindings.cpp.o
+quirk_bindings: src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindPlayaPreconditioner.cpp.o
 quirk_bindings: src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindSundanceLinearProblem.cpp.o
 quirk_bindings: src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/build.make
 .PHONY : quirk_bindings

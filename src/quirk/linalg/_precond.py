@@ -6,6 +6,35 @@ from abc import ABC, abstractmethod
 
 from .linalg import LinearOperator
 from ..utils.interfaces import NamedObject
+from ..utils.parameter_lists import *
+
+class Preconditioner(LinearOperator):
+    def __new__(cls, A, **kwargs):
+        return super().__new__(cls) 
+
+    def __init__(self, A):
+        super().__init__(shape=A.shape, dtype=A.dtype)
+        self._A = A
+        self._n = A.shape[0]
+
+    def matvec(self, vec):
+        return self._matvec(vec)
+
+    @abstractmethod
+    def _matvec(self, vec):
+        '''
+        Each preconditioner must inherit instructions on how to perform its operation (matvec). 
+        '''
+        pass
+
+    def get_parameter_list(self):
+        return self._get_parameter_list()
+
+    def _get_parameter_list(self):
+        '''
+        Unless otherwise specified, returns nothing.         
+        '''
+        return None 
 
 class PreconditionerFactory(NamedObject, ABC):
     '''
@@ -22,7 +51,7 @@ class PreconditionerFactory(NamedObject, ABC):
         return f'Preconditioner factory {self.name}.'
 
     @abstractmethod
-    def build(self, A):
+    def as_precond(self, A):
         '''
         Each preconditioner factory must inherit instructions on how to build itself
         from its user-designed classes. Each of these children should provide _matvecs and
@@ -60,6 +89,11 @@ class GaussSeidelPreconditioner(LinearOperator):
                     rtn[i] += self._A[i,j]*vec[j]
         return rtn 
 
+    def _get_parameter_list(self):
+        preconditioner = ET.Element("Parameter List")
+        add_parameter(preconditioner, name="Type", type="string", value="GSL")
+        return preconditioner 
+
 class GaussSeidelPreconditionerFactory(PreconditionerFactory):
     def __new__(cls, **kwargs):
         return super().__new__(cls)
@@ -67,7 +101,7 @@ class GaussSeidelPreconditionerFactory(PreconditionerFactory):
     def __init__(self, name="Gauss-Seidel preconditioner"):
         super().__init__(name=name)
 
-    def build(self, A):
+    def as_precond(self, A):
         '''Creates the preconditioner based on LinearOperator A'''
         rtn = GaussSeidelPreconditioner(A)
         return rtn 

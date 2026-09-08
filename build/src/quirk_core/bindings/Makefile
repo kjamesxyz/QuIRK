@@ -175,6 +175,30 @@ quirk_bindings/fast:
 	cd /home/kjames13/Code/QuIRK/build && $(MAKE) $(MAKESILENT) -f src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/build.make src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/build
 .PHONY : quirk_bindings/fast
 
+bindPlayaPreconditioner.o: bindPlayaPreconditioner.cpp.o
+.PHONY : bindPlayaPreconditioner.o
+
+# target to build an object file
+bindPlayaPreconditioner.cpp.o:
+	cd /home/kjames13/Code/QuIRK/build && $(MAKE) $(MAKESILENT) -f src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/build.make src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindPlayaPreconditioner.cpp.o
+.PHONY : bindPlayaPreconditioner.cpp.o
+
+bindPlayaPreconditioner.i: bindPlayaPreconditioner.cpp.i
+.PHONY : bindPlayaPreconditioner.i
+
+# target to preprocess a source file
+bindPlayaPreconditioner.cpp.i:
+	cd /home/kjames13/Code/QuIRK/build && $(MAKE) $(MAKESILENT) -f src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/build.make src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindPlayaPreconditioner.cpp.i
+.PHONY : bindPlayaPreconditioner.cpp.i
+
+bindPlayaPreconditioner.s: bindPlayaPreconditioner.cpp.s
+.PHONY : bindPlayaPreconditioner.s
+
+# target to generate assembly for a file
+bindPlayaPreconditioner.cpp.s:
+	cd /home/kjames13/Code/QuIRK/build && $(MAKE) $(MAKESILENT) -f src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/build.make src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindPlayaPreconditioner.cpp.s
+.PHONY : bindPlayaPreconditioner.cpp.s
+
 bindSundanceLinearProblem.o: bindSundanceLinearProblem.cpp.o
 .PHONY : bindSundanceLinearProblem.o
 
@@ -236,6 +260,9 @@ help:
 	@echo "... list_install_components"
 	@echo "... rebuild_cache"
 	@echo "... quirk_bindings"
+	@echo "... bindPlayaPreconditioner.o"
+	@echo "... bindPlayaPreconditioner.i"
+	@echo "... bindPlayaPreconditioner.s"
 	@echo "... bindSundanceLinearProblem.o"
 	@echo "... bindSundanceLinearProblem.i"
 	@echo "... bindSundanceLinearProblem.s"
