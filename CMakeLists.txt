@@ -75,4 +75,3 @@ target_link_libraries(quirk_core PUBLIC pybind11::headers)
 
 #install
 install(TARGETS quirk_core DESTINATION .)
-install(TARGETS HelloSundance DESTINATION examples)
