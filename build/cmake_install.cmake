@@ -49,7 +49,7 @@ endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/kjames13/Code/QuIRK/build/tests/cpp/cmake_install.cmake")
+  include("/home/kjames13/Code/QuIRK/build/examples/cpp/cmake_install.cmake")
 endif()
 
 if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT)
@@ -77,11 +77,27 @@ if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT
 endif()
 
 if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/./objects-Release/quirk_cpp_tests" TYPE FILE RENAME "test_precond_call.cpp.o" FILES "/home/kjames13/Code/QuIRK/build/tests/cpp/CMakeFiles/quirk_cpp_tests.dir//test_precond_call.cpp.o")
+  if(EXISTS "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/examples/HelloSundance" AND
+     NOT IS_SYMLINK "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/examples/HelloSundance")
+    file(RPATH_CHECK
+         FILE "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/examples/HelloSundance"
+         RPATH "/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/lib/cmake/Sundance/../../../lib")
+  endif()
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/examples" TYPE EXECUTABLE FILES "/home/kjames13/Code/QuIRK/build/examples/cpp/HelloSundance")
+  if(EXISTS "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/examples/HelloSundance" AND
+     NOT IS_SYMLINK "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/examples/HelloSundance")
+    file(RPATH_CHANGE
+         FILE "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/examples/HelloSundance"
+         OLD_RPATH "/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/lib/cmake/Sundance/../../../lib:/home/kjames13/Code/QuIRK/src:"
+         NEW_RPATH "/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/lib/cmake/Sundance/../../../lib")
+    if(CMAKE_INSTALL_DO_STRIP)
+      execute_process(COMMAND "/usr/bin/x86_64-linux-gnu-strip" "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/examples/HelloSundance")
+    endif()
+  endif()
 endif()
 
 if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT)
-  include("/home/kjames13/Code/QuIRK/build/tests/cpp/CMakeFiles/quirk_cpp_tests.dir/install-cxx-module-bmi-Release.cmake" OPTIONAL)
+  include("/home/kjames13/Code/QuIRK/build/examples/cpp/CMakeFiles/HelloSundance.dir/install-cxx-module-bmi-Release.cmake" OPTIONAL)
 endif()
 
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
