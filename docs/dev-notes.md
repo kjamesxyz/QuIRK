@@ -1,10 +1,14 @@
-# Notes for development
+# Notes For Development
 
 I will use this markdown file for taking notes on the workflow of development. I may use it to workshop ideas for next steps etc.
 
+## Most Recent Developments
+
+Most recently, I have created full bindings for Playa's preconditioners and their interfaces. They are passing smoke tests, though dispatch has not been set up yet. 
+
 ## Next Steps
 
-I'm not sure the trampolines actually are the way to go. I have written a script that can produce the xml settings. At this rate, I think I can just make a file that converts python preconds to c++ preconds!
+I'm less concerned with getting dispatch set up for existing preconditioners because the whole point is to write new ones. Instead, the next step is going to be to see if I can call in the Gauss-Seidel preconditioner I made into C++ at all. 
 
 ## Workflow for Bindings
 

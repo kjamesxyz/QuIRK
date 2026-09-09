@@ -27,6 +27,8 @@ void bind_PlayaPreconditioner(py::module_& m){
     /* Binding for the Preconditioner class */
     py::class_<Preconditioner<double>>(m, "Preconditioner")
     // No init here. This makes pythons expose the constructor.
+
+    /* Do these methods do anything? */
     // Python doesn't have overrloading on input types, so we use the following
     // .def("change_parameter", 
     //      py::overload_cast<const std::string&, const double&>(&Preconditioner<double>::changeParameter),
@@ -36,6 +38,7 @@ void bind_PlayaPreconditioner(py::module_& m){
     //      py::overload_cast<const std::string&, int>(&Preconditioner<double>::changeParameter),
     //      py::arg("name"), py::arg("value"),
     //      "Change the value of an int-valued parameter.")
+    
     .def("left", &Preconditioner<double>::left, "Return the left preconditioning operator, if there is one.")
     .def("right", &Preconditioner<double>::right, "Return the right preconditioning operator, if there is one.")
     .def("is_two_sided", &Preconditioner<double>::isTwoSided, "True when both left and right are defined.")
