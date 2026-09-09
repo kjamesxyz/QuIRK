@@ -2,8 +2,7 @@
 	"InstallScripts" : 
 	[
 		"/home/kjames13/Code/QuIRK/build/cmake_install.cmake",
-		"/home/kjames13/Code/QuIRK/build/src/quirk_core/cmake_install.cmake",
-		"/home/kjames13/Code/QuIRK/build/examples/cpp/cmake_install.cmake"
+		"/home/kjames13/Code/QuIRK/build/src/quirk_core/cmake_install.cmake"
 	],
 	"Parallel" : false
 }
