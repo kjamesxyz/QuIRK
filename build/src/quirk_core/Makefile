@@ -175,6 +175,54 @@ quirk_core/fast:
 	cd /home/kjames13/Code/QuIRK/build && $(MAKE) $(MAKESILENT) -f src/quirk_core/CMakeFiles/quirk_core.dir/build.make src/quirk_core/CMakeFiles/quirk_core.dir/build
 .PHONY : quirk_core/fast
 
+bindings/bindPlayaPreconditioner.o: bindings/bindPlayaPreconditioner.cpp.o
+.PHONY : bindings/bindPlayaPreconditioner.o
+
+# target to build an object file
+bindings/bindPlayaPreconditioner.cpp.o:
+	cd /home/kjames13/Code/QuIRK/build && $(MAKE) $(MAKESILENT) -f src/quirk_core/CMakeFiles/quirk_core.dir/build.make src/quirk_core/CMakeFiles/quirk_core.dir/bindings/bindPlayaPreconditioner.cpp.o
+.PHONY : bindings/bindPlayaPreconditioner.cpp.o
+
+bindings/bindPlayaPreconditioner.i: bindings/bindPlayaPreconditioner.cpp.i
+.PHONY : bindings/bindPlayaPreconditioner.i
+
+# target to preprocess a source file
+bindings/bindPlayaPreconditioner.cpp.i:
+	cd /home/kjames13/Code/QuIRK/build && $(MAKE) $(MAKESILENT) -f src/quirk_core/CMakeFiles/quirk_core.dir/build.make src/quirk_core/CMakeFiles/quirk_core.dir/bindings/bindPlayaPreconditioner.cpp.i
+.PHONY : bindings/bindPlayaPreconditioner.cpp.i
+
+bindings/bindPlayaPreconditioner.s: bindings/bindPlayaPreconditioner.cpp.s
+.PHONY : bindings/bindPlayaPreconditioner.s
+
+# target to generate assembly for a file
+bindings/bindPlayaPreconditioner.cpp.s:
+	cd /home/kjames13/Code/QuIRK/build && $(MAKE) $(MAKESILENT) -f src/quirk_core/CMakeFiles/quirk_core.dir/build.make src/quirk_core/CMakeFiles/quirk_core.dir/bindings/bindPlayaPreconditioner.cpp.s
+.PHONY : bindings/bindPlayaPreconditioner.cpp.s
+
+bindings/bindings.o: bindings/bindings.cpp.o
+.PHONY : bindings/bindings.o
+
+# target to build an object file
+bindings/bindings.cpp.o:
+	cd /home/kjames13/Code/QuIRK/build && $(MAKE) $(MAKESILENT) -f src/quirk_core/CMakeFiles/quirk_core.dir/build.make src/quirk_core/CMakeFiles/quirk_core.dir/bindings/bindings.cpp.o
+.PHONY : bindings/bindings.cpp.o
+
+bindings/bindings.i: bindings/bindings.cpp.i
+.PHONY : bindings/bindings.i
+
+# target to preprocess a source file
+bindings/bindings.cpp.i:
+	cd /home/kjames13/Code/QuIRK/build && $(MAKE) $(MAKESILENT) -f src/quirk_core/CMakeFiles/quirk_core.dir/build.make src/quirk_core/CMakeFiles/quirk_core.dir/bindings/bindings.cpp.i
+.PHONY : bindings/bindings.cpp.i
+
+bindings/bindings.s: bindings/bindings.cpp.s
+.PHONY : bindings/bindings.s
+
+# target to generate assembly for a file
+bindings/bindings.cpp.s:
+	cd /home/kjames13/Code/QuIRK/build && $(MAKE) $(MAKESILENT) -f src/quirk_core/CMakeFiles/quirk_core.dir/build.make src/quirk_core/CMakeFiles/quirk_core.dir/bindings/bindings.cpp.s
+.PHONY : bindings/bindings.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -188,6 +236,12 @@ help:
 	@echo "... list_install_components"
 	@echo "... rebuild_cache"
 	@echo "... quirk_core"
+	@echo "... bindings/bindPlayaPreconditioner.o"
+	@echo "... bindings/bindPlayaPreconditioner.i"
+	@echo "... bindings/bindPlayaPreconditioner.s"
+	@echo "... bindings/bindings.o"
+	@echo "... bindings/bindings.i"
+	@echo "... bindings/bindings.s"
 .PHONY : help
 
 

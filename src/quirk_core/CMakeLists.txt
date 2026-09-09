@@ -1,24 +1,27 @@
-#CMAKE FOR FULL QUIRK_CORE TARGET
-#Designed to be an assembly point with no inherent source code of its own
+#CMAKELISTS FOR QUIRK_CORE
 
-#add in other targets
+# # grab things from lib when appropriate
+# add_library(quirk_core_lib STATIC 
+#     lib/bindings.cpp
+# )
+
+# # include lib code in the project
+# target_include_directories(quirk_core_lib PUBLIC lib)
+
+# # link lib code with Sundance
+# target_link_libraries(quirk_core_lib PUBLIC ${CLEAN_SUNDANCE_LIBS})
+
+
+# grab source code
 pybind11_add_module(quirk_core 
-    $<TARGET_OBJECTS:quirk_bindings>
-    $<TARGET_OBJECTS:quirk_tests>
-    $<TARGET_OBJECTS:quirk_trampolines>
+    bindings/bindings.cpp
+    bindings/bindPlayaPreconditioner.cpp
 )
 
+# link to lib and pybind
+# target_link_libraries(quirk_core PRIVATE quirk_core_lib)
 target_link_libraries(quirk_core PRIVATE pybind11::module)
 target_link_libraries(quirk_core PRIVATE pybind11::headers)
 
-#builds subdirs into target
-target_include_directories(quirk_core PRIVATE
-    ${CMAKE_CURRENT_SOURCE_DIR}/bindings
-    ${CMAKE_CURRENT_SOURCE_DIR}/tests
-    ${CMAKE_CURRENT_SOURCE_DIR}/trampolines
-)
 
-#connects to subdirs
-add_subdirectory(bindings)
-add_subdirectory(tests)
-add_subdirectory(trampolines)
+set_target_properties(quirk_core PROPERTIES POSITION_INDEPENDENT_CODE ON)

@@ -175,56 +175,17 @@ quirk_core/fast:
 .PHONY : quirk_core/fast
 
 #=============================================================================
-# Target rules for targets named quirk_bindings
+# Target rules for targets named HelloSundance
 
 # Build rule for target.
-quirk_bindings: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 quirk_bindings
-.PHONY : quirk_bindings
+HelloSundance: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 HelloSundance
+.PHONY : HelloSundance
 
 # fast build rule for target.
-quirk_bindings/fast:
-	$(MAKE) $(MAKESILENT) -f src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/build.make src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/build
-.PHONY : quirk_bindings/fast
-
-#=============================================================================
-# Target rules for targets named quirk_tests
-
-# Build rule for target.
-quirk_tests: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 quirk_tests
-.PHONY : quirk_tests
-
-# fast build rule for target.
-quirk_tests/fast:
-	$(MAKE) $(MAKESILENT) -f src/quirk_core/tests/CMakeFiles/quirk_tests.dir/build.make src/quirk_core/tests/CMakeFiles/quirk_tests.dir/build
-.PHONY : quirk_tests/fast
-
-#=============================================================================
-# Target rules for targets named quirk_trampolines
-
-# Build rule for target.
-quirk_trampolines: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 quirk_trampolines
-.PHONY : quirk_trampolines
-
-# fast build rule for target.
-quirk_trampolines/fast:
-	$(MAKE) $(MAKESILENT) -f src/quirk_core/trampolines/CMakeFiles/quirk_trampolines.dir/build.make src/quirk_core/trampolines/CMakeFiles/quirk_trampolines.dir/build
-.PHONY : quirk_trampolines/fast
-
-#=============================================================================
-# Target rules for targets named quirk_cpp_tests
-
-# Build rule for target.
-quirk_cpp_tests: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 quirk_cpp_tests
-.PHONY : quirk_cpp_tests
-
-# fast build rule for target.
-quirk_cpp_tests/fast:
-	$(MAKE) $(MAKESILENT) -f tests/cpp/CMakeFiles/quirk_cpp_tests.dir/build.make tests/cpp/CMakeFiles/quirk_cpp_tests.dir/build
-.PHONY : quirk_cpp_tests/fast
+HelloSundance/fast:
+	$(MAKE) $(MAKESILENT) -f examples/cpp/CMakeFiles/HelloSundance.dir/build.make examples/cpp/CMakeFiles/HelloSundance.dir/build
+.PHONY : HelloSundance/fast
 
 # Help Target
 help:
@@ -238,11 +199,8 @@ help:
 	@echo "... install/strip"
 	@echo "... list_install_components"
 	@echo "... rebuild_cache"
-	@echo "... quirk_bindings"
+	@echo "... HelloSundance"
 	@echo "... quirk_core"
-	@echo "... quirk_cpp_tests"
-	@echo "... quirk_tests"
-	@echo "... quirk_trampolines"
 .PHONY : help
 
 

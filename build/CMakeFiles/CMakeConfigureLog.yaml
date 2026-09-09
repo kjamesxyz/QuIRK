@@ -4,7 +4,7 @@ events:
   -
     kind: "find-v1"
     backtrace:
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineSystem.cmake:12 (find_program)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineSystem.cmake:12 (find_program)"
       - "CMakeLists.txt:5 (project)"
     mode: "program"
     variable: "CMAKE_UNAME"
@@ -23,6 +23,11 @@ events:
       - "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/bin/"
       - "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/sbin/"
       - "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/bin/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/sbin/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/bin/"
+      - "/tmp/pip-build-env-9buc93f6/normal/bin/"
       - "/home/kjames13/Code/QuIRK/.venvquirk/bin/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
@@ -38,6 +43,11 @@ events:
       - "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/bin/uname"
       - "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/sbin/uname"
       - "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/uname"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/bin/uname"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/sbin/uname"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/uname"
+      - "/tmp/pip-build-env-9buc93f6/overlay/bin/uname"
+      - "/tmp/pip-build-env-9buc93f6/normal/bin/uname"
       - "/home/kjames13/Code/QuIRK/.venvquirk/bin/uname"
       - "/usr/local/sbin/uname"
       - "/usr/local/bin/uname"
@@ -46,8 +56,10 @@ events:
     search_context:
       CMAKE_PREFIX_PATH:
         - "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages"
+        - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages"
       ENV{PATH}:
-        - "/home/kjames13/Code/QuIRK/.venvquirk/bin"
+        - "/tmp/pip-build-env-9buc93f6/overlay/bin"
+        - "/tmp/pip-build-env-9buc93f6/normal/bin"
         - "/home/kjames13/Code/QuIRK/.venvquirk/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
@@ -64,15 +76,15 @@ events:
   -
     kind: "message-v1"
     backtrace:
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineSystem.cmake:218 (message)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineSystem.cmake:218 (message)"
       - "CMakeLists.txt:5 (project)"
     message: |
       The system is: Linux - 6.8.0-139-generic - x86_64
   -
     kind: "find-v1"
     backtrace:
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCompiler.cmake:73 (find_program)"
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:64 (_cmake_find_compiler)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCompiler.cmake:73 (find_program)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:64 (_cmake_find_compiler)"
       - "CMakeLists.txt:5 (project)"
     mode: "program"
     variable: "CMAKE_C_COMPILER"
@@ -91,6 +103,11 @@ events:
       - "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/bin/"
       - "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/sbin/"
       - "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/bin/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/sbin/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/bin/"
+      - "/tmp/pip-build-env-9buc93f6/normal/bin/"
       - "/home/kjames13/Code/QuIRK/.venvquirk/bin/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
@@ -106,8 +123,10 @@ events:
     search_context:
       CMAKE_PREFIX_PATH:
         - "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages"
+        - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages"
       ENV{PATH}:
-        - "/home/kjames13/Code/QuIRK/.venvquirk/bin"
+        - "/tmp/pip-build-env-9buc93f6/overlay/bin"
+        - "/tmp/pip-build-env-9buc93f6/normal/bin"
         - "/home/kjames13/Code/QuIRK/.venvquirk/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
@@ -124,11 +143,11 @@ events:
   -
     kind: "find-v1"
     backtrace:
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:501 (find_file)"
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:538 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:501 (find_file)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:538 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
       - "CMakeLists.txt:5 (project)"
     mode: "file"
     variable: "src_in"
@@ -144,13 +163,15 @@ events:
     names:
       - "CMakeCCompilerId.c.in"
     candidate_directories:
-      - "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/"
-    found: "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeCCompilerId.c.in"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/"
+    found: "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeCCompilerId.c.in"
     search_context:
       CMAKE_PREFIX_PATH:
         - "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages"
+        - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages"
       ENV{PATH}:
-        - "/home/kjames13/Code/QuIRK/.venvquirk/bin"
+        - "/tmp/pip-build-env-9buc93f6/overlay/bin"
+        - "/tmp/pip-build-env-9buc93f6/normal/bin"
         - "/home/kjames13/Code/QuIRK/.venvquirk/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
@@ -167,9 +188,9 @@ events:
   -
     kind: "message-v1"
     backtrace:
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
       - "CMakeLists.txt:5 (project)"
     message: |
       Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
@@ -184,13 +205,13 @@ events:
       Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "a.out"
       
       The C compiler identification is GNU, found in:
-        /home/kjames13/Code/QuIRK/build/CMakeFiles/4.4.2/CompilerIdC/a.out
+        /home/kjames13/Code/QuIRK/build/CMakeFiles/4.4.3/CompilerIdC/a.out
       
   -
     kind: "find-v1"
     backtrace:
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
       - "CMakeLists.txt:5 (project)"
     mode: "program"
     variable: "CMAKE_AR"
@@ -208,6 +229,8 @@ events:
       - "ar"
     candidate_directories:
       - "/usr/bin/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/bin/"
+      - "/tmp/pip-build-env-9buc93f6/normal/bin/"
       - "/home/kjames13/Code/QuIRK/.venvquirk/bin/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
@@ -222,8 +245,10 @@ events:
     search_context:
       CMAKE_PREFIX_PATH:
         - "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages"
+        - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages"
       ENV{PATH}:
-        - "/home/kjames13/Code/QuIRK/.venvquirk/bin"
+        - "/tmp/pip-build-env-9buc93f6/overlay/bin"
+        - "/tmp/pip-build-env-9buc93f6/normal/bin"
         - "/home/kjames13/Code/QuIRK/.venvquirk/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
@@ -240,8 +265,8 @@ events:
   -
     kind: "find-v1"
     backtrace:
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
       - "CMakeLists.txt:5 (project)"
     mode: "program"
     variable: "CMAKE_RANLIB"
@@ -259,6 +284,8 @@ events:
       - "ranlib"
     candidate_directories:
       - "/usr/bin/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/bin/"
+      - "/tmp/pip-build-env-9buc93f6/normal/bin/"
       - "/home/kjames13/Code/QuIRK/.venvquirk/bin/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
@@ -273,8 +300,10 @@ events:
     search_context:
       CMAKE_PREFIX_PATH:
         - "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages"
+        - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages"
       ENV{PATH}:
-        - "/home/kjames13/Code/QuIRK/.venvquirk/bin"
+        - "/tmp/pip-build-env-9buc93f6/overlay/bin"
+        - "/tmp/pip-build-env-9buc93f6/normal/bin"
         - "/home/kjames13/Code/QuIRK/.venvquirk/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
@@ -291,8 +320,8 @@ events:
   -
     kind: "find-v1"
     backtrace:
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
       - "CMakeLists.txt:5 (project)"
     mode: "program"
     variable: "CMAKE_STRIP"
@@ -310,6 +339,8 @@ events:
       - "strip"
     candidate_directories:
       - "/usr/bin/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/bin/"
+      - "/tmp/pip-build-env-9buc93f6/normal/bin/"
       - "/home/kjames13/Code/QuIRK/.venvquirk/bin/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
@@ -324,8 +355,10 @@ events:
     search_context:
       CMAKE_PREFIX_PATH:
         - "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages"
+        - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages"
       ENV{PATH}:
-        - "/home/kjames13/Code/QuIRK/.venvquirk/bin"
+        - "/tmp/pip-build-env-9buc93f6/overlay/bin"
+        - "/tmp/pip-build-env-9buc93f6/normal/bin"
         - "/home/kjames13/Code/QuIRK/.venvquirk/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
@@ -342,8 +375,8 @@ events:
   -
     kind: "find-v1"
     backtrace:
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
       - "CMakeLists.txt:5 (project)"
     mode: "program"
     variable: "CMAKE_LINKER"
@@ -361,6 +394,8 @@ events:
       - "ld"
     candidate_directories:
       - "/usr/bin/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/bin/"
+      - "/tmp/pip-build-env-9buc93f6/normal/bin/"
       - "/home/kjames13/Code/QuIRK/.venvquirk/bin/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
@@ -375,8 +410,10 @@ events:
     search_context:
       CMAKE_PREFIX_PATH:
         - "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages"
+        - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages"
       ENV{PATH}:
-        - "/home/kjames13/Code/QuIRK/.venvquirk/bin"
+        - "/tmp/pip-build-env-9buc93f6/overlay/bin"
+        - "/tmp/pip-build-env-9buc93f6/normal/bin"
         - "/home/kjames13/Code/QuIRK/.venvquirk/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
@@ -393,8 +430,8 @@ events:
   -
     kind: "find-v1"
     backtrace:
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
       - "CMakeLists.txt:5 (project)"
     mode: "program"
     variable: "CMAKE_NM"
@@ -412,6 +449,8 @@ events:
       - "nm"
     candidate_directories:
       - "/usr/bin/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/bin/"
+      - "/tmp/pip-build-env-9buc93f6/normal/bin/"
       - "/home/kjames13/Code/QuIRK/.venvquirk/bin/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
@@ -426,8 +465,10 @@ events:
     search_context:
       CMAKE_PREFIX_PATH:
         - "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages"
+        - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages"
       ENV{PATH}:
-        - "/home/kjames13/Code/QuIRK/.venvquirk/bin"
+        - "/tmp/pip-build-env-9buc93f6/overlay/bin"
+        - "/tmp/pip-build-env-9buc93f6/normal/bin"
         - "/home/kjames13/Code/QuIRK/.venvquirk/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
@@ -444,8 +485,8 @@ events:
   -
     kind: "find-v1"
     backtrace:
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
       - "CMakeLists.txt:5 (project)"
     mode: "program"
     variable: "CMAKE_OBJDUMP"
@@ -463,6 +504,8 @@ events:
       - "objdump"
     candidate_directories:
       - "/usr/bin/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/bin/"
+      - "/tmp/pip-build-env-9buc93f6/normal/bin/"
       - "/home/kjames13/Code/QuIRK/.venvquirk/bin/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
@@ -477,8 +520,10 @@ events:
     search_context:
       CMAKE_PREFIX_PATH:
         - "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages"
+        - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages"
       ENV{PATH}:
-        - "/home/kjames13/Code/QuIRK/.venvquirk/bin"
+        - "/tmp/pip-build-env-9buc93f6/overlay/bin"
+        - "/tmp/pip-build-env-9buc93f6/normal/bin"
         - "/home/kjames13/Code/QuIRK/.venvquirk/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
@@ -495,8 +540,8 @@ events:
   -
     kind: "find-v1"
     backtrace:
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
       - "CMakeLists.txt:5 (project)"
     mode: "program"
     variable: "CMAKE_OBJCOPY"
@@ -514,6 +559,8 @@ events:
       - "objcopy"
     candidate_directories:
       - "/usr/bin/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/bin/"
+      - "/tmp/pip-build-env-9buc93f6/normal/bin/"
       - "/home/kjames13/Code/QuIRK/.venvquirk/bin/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
@@ -528,8 +575,10 @@ events:
     search_context:
       CMAKE_PREFIX_PATH:
         - "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages"
+        - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages"
       ENV{PATH}:
-        - "/home/kjames13/Code/QuIRK/.venvquirk/bin"
+        - "/tmp/pip-build-env-9buc93f6/overlay/bin"
+        - "/tmp/pip-build-env-9buc93f6/normal/bin"
         - "/home/kjames13/Code/QuIRK/.venvquirk/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
@@ -546,8 +595,8 @@ events:
   -
     kind: "find-v1"
     backtrace:
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
       - "CMakeLists.txt:5 (project)"
     mode: "program"
     variable: "CMAKE_READELF"
@@ -565,6 +614,8 @@ events:
       - "readelf"
     candidate_directories:
       - "/usr/bin/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/bin/"
+      - "/tmp/pip-build-env-9buc93f6/normal/bin/"
       - "/home/kjames13/Code/QuIRK/.venvquirk/bin/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
@@ -579,8 +630,10 @@ events:
     search_context:
       CMAKE_PREFIX_PATH:
         - "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages"
+        - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages"
       ENV{PATH}:
-        - "/home/kjames13/Code/QuIRK/.venvquirk/bin"
+        - "/tmp/pip-build-env-9buc93f6/overlay/bin"
+        - "/tmp/pip-build-env-9buc93f6/normal/bin"
         - "/home/kjames13/Code/QuIRK/.venvquirk/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
@@ -597,8 +650,8 @@ events:
   -
     kind: "find-v1"
     backtrace:
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
       - "CMakeLists.txt:5 (project)"
     mode: "program"
     variable: "CMAKE_DLLTOOL"
@@ -616,6 +669,8 @@ events:
       - "dlltool"
     candidate_directories:
       - "/usr/bin/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/bin/"
+      - "/tmp/pip-build-env-9buc93f6/normal/bin/"
       - "/home/kjames13/Code/QuIRK/.venvquirk/bin/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
@@ -628,6 +683,8 @@ events:
       - "/home/kjames13/.vscode/extensions/ms-python.debugpy-2026.6.0-linux-x64/bundled/scripts/noConfigScripts/"
     searched_directories:
       - "/usr/bin/x86_64-linux-gnu-dlltool"
+      - "/tmp/pip-build-env-9buc93f6/overlay/bin/x86_64-linux-gnu-dlltool"
+      - "/tmp/pip-build-env-9buc93f6/normal/bin/x86_64-linux-gnu-dlltool"
       - "/home/kjames13/Code/QuIRK/.venvquirk/bin/x86_64-linux-gnu-dlltool"
       - "/usr/local/sbin/x86_64-linux-gnu-dlltool"
       - "/usr/local/bin/x86_64-linux-gnu-dlltool"
@@ -639,6 +696,8 @@ events:
       - "/snap/bin/x86_64-linux-gnu-dlltool"
       - "/home/kjames13/.vscode/extensions/ms-python.debugpy-2026.6.0-linux-x64/bundled/scripts/noConfigScripts/x86_64-linux-gnu-dlltool"
       - "/usr/bin/dlltool"
+      - "/tmp/pip-build-env-9buc93f6/overlay/bin/dlltool"
+      - "/tmp/pip-build-env-9buc93f6/normal/bin/dlltool"
       - "/home/kjames13/Code/QuIRK/.venvquirk/bin/dlltool"
       - "/usr/local/sbin/dlltool"
       - "/usr/local/bin/dlltool"
@@ -653,8 +712,10 @@ events:
     search_context:
       CMAKE_PREFIX_PATH:
         - "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages"
+        - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages"
       ENV{PATH}:
-        - "/home/kjames13/Code/QuIRK/.venvquirk/bin"
+        - "/tmp/pip-build-env-9buc93f6/overlay/bin"
+        - "/tmp/pip-build-env-9buc93f6/normal/bin"
         - "/home/kjames13/Code/QuIRK/.venvquirk/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
@@ -671,8 +732,8 @@ events:
   -
     kind: "find-v1"
     backtrace:
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
       - "CMakeLists.txt:5 (project)"
     mode: "program"
     variable: "CMAKE_ADDR2LINE"
@@ -690,6 +751,8 @@ events:
       - "addr2line"
     candidate_directories:
       - "/usr/bin/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/bin/"
+      - "/tmp/pip-build-env-9buc93f6/normal/bin/"
       - "/home/kjames13/Code/QuIRK/.venvquirk/bin/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
@@ -704,8 +767,10 @@ events:
     search_context:
       CMAKE_PREFIX_PATH:
         - "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages"
+        - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages"
       ENV{PATH}:
-        - "/home/kjames13/Code/QuIRK/.venvquirk/bin"
+        - "/tmp/pip-build-env-9buc93f6/overlay/bin"
+        - "/tmp/pip-build-env-9buc93f6/normal/bin"
         - "/home/kjames13/Code/QuIRK/.venvquirk/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
@@ -722,8 +787,8 @@ events:
   -
     kind: "find-v1"
     backtrace:
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
       - "CMakeLists.txt:5 (project)"
     mode: "program"
     variable: "CMAKE_TAPI"
@@ -741,6 +806,8 @@ events:
       - "tapi"
     candidate_directories:
       - "/usr/bin/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/bin/"
+      - "/tmp/pip-build-env-9buc93f6/normal/bin/"
       - "/home/kjames13/Code/QuIRK/.venvquirk/bin/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
@@ -753,6 +820,8 @@ events:
       - "/home/kjames13/.vscode/extensions/ms-python.debugpy-2026.6.0-linux-x64/bundled/scripts/noConfigScripts/"
     searched_directories:
       - "/usr/bin/x86_64-linux-gnu-tapi"
+      - "/tmp/pip-build-env-9buc93f6/overlay/bin/x86_64-linux-gnu-tapi"
+      - "/tmp/pip-build-env-9buc93f6/normal/bin/x86_64-linux-gnu-tapi"
       - "/home/kjames13/Code/QuIRK/.venvquirk/bin/x86_64-linux-gnu-tapi"
       - "/usr/local/sbin/x86_64-linux-gnu-tapi"
       - "/usr/local/bin/x86_64-linux-gnu-tapi"
@@ -764,6 +833,8 @@ events:
       - "/snap/bin/x86_64-linux-gnu-tapi"
       - "/home/kjames13/.vscode/extensions/ms-python.debugpy-2026.6.0-linux-x64/bundled/scripts/noConfigScripts/x86_64-linux-gnu-tapi"
       - "/usr/bin/tapi"
+      - "/tmp/pip-build-env-9buc93f6/overlay/bin/tapi"
+      - "/tmp/pip-build-env-9buc93f6/normal/bin/tapi"
       - "/home/kjames13/Code/QuIRK/.venvquirk/bin/tapi"
       - "/usr/local/sbin/tapi"
       - "/usr/local/bin/tapi"
@@ -778,8 +849,10 @@ events:
     search_context:
       CMAKE_PREFIX_PATH:
         - "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages"
+        - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages"
       ENV{PATH}:
-        - "/home/kjames13/Code/QuIRK/.venvquirk/bin"
+        - "/tmp/pip-build-env-9buc93f6/overlay/bin"
+        - "/tmp/pip-build-env-9buc93f6/normal/bin"
         - "/home/kjames13/Code/QuIRK/.venvquirk/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
@@ -796,8 +869,8 @@ events:
   -
     kind: "find-v1"
     backtrace:
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/Compiler/GNU-FindBinUtils.cmake:18 (find_program)"
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:201 (include)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/Compiler/GNU-FindBinUtils.cmake:18 (find_program)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:201 (include)"
       - "CMakeLists.txt:5 (project)"
     mode: "program"
     variable: "CMAKE_C_COMPILER_AR"
@@ -817,6 +890,8 @@ events:
       - "x86_64-linux-gnu-gcc-ar"
     candidate_directories:
       - "/usr/bin/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/bin/"
+      - "/tmp/pip-build-env-9buc93f6/normal/bin/"
       - "/home/kjames13/Code/QuIRK/.venvquirk/bin/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
@@ -829,6 +904,8 @@ events:
       - "/home/kjames13/.vscode/extensions/ms-python.debugpy-2026.6.0-linux-x64/bundled/scripts/noConfigScripts/"
     searched_directories:
       - "/usr/bin/x86_64-linux-gnu-gcc-ar-13.3"
+      - "/tmp/pip-build-env-9buc93f6/overlay/bin/x86_64-linux-gnu-gcc-ar-13.3"
+      - "/tmp/pip-build-env-9buc93f6/normal/bin/x86_64-linux-gnu-gcc-ar-13.3"
       - "/home/kjames13/Code/QuIRK/.venvquirk/bin/x86_64-linux-gnu-gcc-ar-13.3"
       - "/usr/local/sbin/x86_64-linux-gnu-gcc-ar-13.3"
       - "/usr/local/bin/x86_64-linux-gnu-gcc-ar-13.3"
@@ -843,8 +920,10 @@ events:
     search_context:
       CMAKE_PREFIX_PATH:
         - "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages"
+        - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages"
       ENV{PATH}:
-        - "/home/kjames13/Code/QuIRK/.venvquirk/bin"
+        - "/tmp/pip-build-env-9buc93f6/overlay/bin"
+        - "/tmp/pip-build-env-9buc93f6/normal/bin"
         - "/home/kjames13/Code/QuIRK/.venvquirk/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
@@ -861,8 +940,8 @@ events:
   -
     kind: "find-v1"
     backtrace:
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/Compiler/GNU-FindBinUtils.cmake:30 (find_program)"
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:201 (include)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/Compiler/GNU-FindBinUtils.cmake:30 (find_program)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:201 (include)"
       - "CMakeLists.txt:5 (project)"
     mode: "program"
     variable: "CMAKE_C_COMPILER_RANLIB"
@@ -882,6 +961,8 @@ events:
       - "x86_64-linux-gnu-gcc-ranlib"
     candidate_directories:
       - "/usr/bin/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/bin/"
+      - "/tmp/pip-build-env-9buc93f6/normal/bin/"
       - "/home/kjames13/Code/QuIRK/.venvquirk/bin/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
@@ -894,6 +975,8 @@ events:
       - "/home/kjames13/.vscode/extensions/ms-python.debugpy-2026.6.0-linux-x64/bundled/scripts/noConfigScripts/"
     searched_directories:
       - "/usr/bin/x86_64-linux-gnu-gcc-ranlib-13.3"
+      - "/tmp/pip-build-env-9buc93f6/overlay/bin/x86_64-linux-gnu-gcc-ranlib-13.3"
+      - "/tmp/pip-build-env-9buc93f6/normal/bin/x86_64-linux-gnu-gcc-ranlib-13.3"
       - "/home/kjames13/Code/QuIRK/.venvquirk/bin/x86_64-linux-gnu-gcc-ranlib-13.3"
       - "/usr/local/sbin/x86_64-linux-gnu-gcc-ranlib-13.3"
       - "/usr/local/bin/x86_64-linux-gnu-gcc-ranlib-13.3"
@@ -908,8 +991,10 @@ events:
     search_context:
       CMAKE_PREFIX_PATH:
         - "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages"
+        - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages"
       ENV{PATH}:
-        - "/home/kjames13/Code/QuIRK/.venvquirk/bin"
+        - "/tmp/pip-build-env-9buc93f6/overlay/bin"
+        - "/tmp/pip-build-env-9buc93f6/normal/bin"
         - "/home/kjames13/Code/QuIRK/.venvquirk/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
@@ -926,8 +1011,8 @@ events:
   -
     kind: "find-v1"
     backtrace:
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCompiler.cmake:54 (find_program)"
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCXXCompiler.cmake:69 (_cmake_find_compiler)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCompiler.cmake:54 (find_program)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCXXCompiler.cmake:69 (_cmake_find_compiler)"
       - "CMakeLists.txt:5 (project)"
     mode: "program"
     variable: "CMAKE_CXX_COMPILER"
@@ -948,8 +1033,10 @@ events:
     search_context:
       CMAKE_PREFIX_PATH:
         - "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages"
+        - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages"
       ENV{PATH}:
-        - "/home/kjames13/Code/QuIRK/.venvquirk/bin"
+        - "/tmp/pip-build-env-9buc93f6/overlay/bin"
+        - "/tmp/pip-build-env-9buc93f6/normal/bin"
         - "/home/kjames13/Code/QuIRK/.venvquirk/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
@@ -966,11 +1053,11 @@ events:
   -
     kind: "find-v1"
     backtrace:
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:501 (find_file)"
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:538 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:501 (find_file)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:538 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
       - "CMakeLists.txt:5 (project)"
     mode: "file"
     variable: "src_in"
@@ -986,13 +1073,15 @@ events:
     names:
       - "CMakeCXXCompilerId.cpp.in"
     candidate_directories:
-      - "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/"
-    found: "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeCXXCompilerId.cpp.in"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/"
+    found: "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeCXXCompilerId.cpp.in"
     search_context:
       CMAKE_PREFIX_PATH:
         - "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages"
+        - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages"
       ENV{PATH}:
-        - "/home/kjames13/Code/QuIRK/.venvquirk/bin"
+        - "/tmp/pip-build-env-9buc93f6/overlay/bin"
+        - "/tmp/pip-build-env-9buc93f6/normal/bin"
         - "/home/kjames13/Code/QuIRK/.venvquirk/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
@@ -1009,9 +1098,9 @@ events:
   -
     kind: "message-v1"
     backtrace:
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
       - "CMakeLists.txt:5 (project)"
     message: |
       Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" succeeded.
@@ -1026,13 +1115,13 @@ events:
       Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "a.out"
       
       The CXX compiler identification is GNU, found in:
-        /home/kjames13/Code/QuIRK/build/CMakeFiles/4.4.2/CompilerIdCXX/a.out
+        /home/kjames13/Code/QuIRK/build/CMakeFiles/4.4.3/CompilerIdCXX/a.out
       
   -
     kind: "find-v1"
     backtrace:
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/Compiler/GNU-FindBinUtils.cmake:18 (find_program)"
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/Compiler/GNU-FindBinUtils.cmake:18 (find_program)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
       - "CMakeLists.txt:5 (project)"
     mode: "program"
     variable: "CMAKE_CXX_COMPILER_AR"
@@ -1052,6 +1141,8 @@ events:
       - "x86_64-linux-gnu-gcc-ar"
     candidate_directories:
       - "/usr/bin/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/bin/"
+      - "/tmp/pip-build-env-9buc93f6/normal/bin/"
       - "/home/kjames13/Code/QuIRK/.venvquirk/bin/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
@@ -1064,6 +1155,8 @@ events:
       - "/home/kjames13/.vscode/extensions/ms-python.debugpy-2026.6.0-linux-x64/bundled/scripts/noConfigScripts/"
     searched_directories:
       - "/usr/bin/x86_64-linux-gnu-gcc-ar-13.3"
+      - "/tmp/pip-build-env-9buc93f6/overlay/bin/x86_64-linux-gnu-gcc-ar-13.3"
+      - "/tmp/pip-build-env-9buc93f6/normal/bin/x86_64-linux-gnu-gcc-ar-13.3"
       - "/home/kjames13/Code/QuIRK/.venvquirk/bin/x86_64-linux-gnu-gcc-ar-13.3"
       - "/usr/local/sbin/x86_64-linux-gnu-gcc-ar-13.3"
       - "/usr/local/bin/x86_64-linux-gnu-gcc-ar-13.3"
@@ -1078,8 +1171,10 @@ events:
     search_context:
       CMAKE_PREFIX_PATH:
         - "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages"
+        - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages"
       ENV{PATH}:
-        - "/home/kjames13/Code/QuIRK/.venvquirk/bin"
+        - "/tmp/pip-build-env-9buc93f6/overlay/bin"
+        - "/tmp/pip-build-env-9buc93f6/normal/bin"
         - "/home/kjames13/Code/QuIRK/.venvquirk/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
@@ -1096,8 +1191,8 @@ events:
   -
     kind: "find-v1"
     backtrace:
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/Compiler/GNU-FindBinUtils.cmake:30 (find_program)"
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/Compiler/GNU-FindBinUtils.cmake:30 (find_program)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
       - "CMakeLists.txt:5 (project)"
     mode: "program"
     variable: "CMAKE_CXX_COMPILER_RANLIB"
@@ -1117,6 +1212,8 @@ events:
       - "x86_64-linux-gnu-gcc-ranlib"
     candidate_directories:
       - "/usr/bin/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/bin/"
+      - "/tmp/pip-build-env-9buc93f6/normal/bin/"
       - "/home/kjames13/Code/QuIRK/.venvquirk/bin/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
@@ -1129,6 +1226,8 @@ events:
       - "/home/kjames13/.vscode/extensions/ms-python.debugpy-2026.6.0-linux-x64/bundled/scripts/noConfigScripts/"
     searched_directories:
       - "/usr/bin/x86_64-linux-gnu-gcc-ranlib-13.3"
+      - "/tmp/pip-build-env-9buc93f6/overlay/bin/x86_64-linux-gnu-gcc-ranlib-13.3"
+      - "/tmp/pip-build-env-9buc93f6/normal/bin/x86_64-linux-gnu-gcc-ranlib-13.3"
       - "/home/kjames13/Code/QuIRK/.venvquirk/bin/x86_64-linux-gnu-gcc-ranlib-13.3"
       - "/usr/local/sbin/x86_64-linux-gnu-gcc-ranlib-13.3"
       - "/usr/local/bin/x86_64-linux-gnu-gcc-ranlib-13.3"
@@ -1143,8 +1242,10 @@ events:
     search_context:
       CMAKE_PREFIX_PATH:
         - "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages"
+        - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages"
       ENV{PATH}:
-        - "/home/kjames13/Code/QuIRK/.venvquirk/bin"
+        - "/tmp/pip-build-env-9buc93f6/overlay/bin"
+        - "/tmp/pip-build-env-9buc93f6/normal/bin"
         - "/home/kjames13/Code/QuIRK/.venvquirk/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
@@ -1161,14 +1262,14 @@ events:
   -
     kind: "try_compile-v1"
     backtrace:
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCompilerABI.cmake:123 (try_compile)"
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCompilerABI.cmake:123 (try_compile)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
       - "CMakeLists.txt:5 (project)"
     checks:
       - "Detecting C compiler ABI info"
     directories:
-      source: "/home/kjames13/Code/QuIRK/build/CMakeFiles/CMakeScratch/TryCompile-p4ViOQ"
-      binary: "/home/kjames13/Code/QuIRK/build/CMakeFiles/CMakeScratch/TryCompile-p4ViOQ"
+      source: "/home/kjames13/Code/QuIRK/build/CMakeFiles/CMakeScratch/TryCompile-jLX70H"
+      binary: "/home/kjames13/Code/QuIRK/build/CMakeFiles/CMakeScratch/TryCompile-jLX70H"
     cmakeVariables:
       CMAKE_CXX_STDLIB_MODULES_JSON: ""
       CMAKE_C_FLAGS: ""
@@ -1178,13 +1279,10 @@ events:
       variable: "CMAKE_C_ABI_COMPILED"
       cached: false
       stdout: |
-        Change Dir: '/home/kjames13/Code/QuIRK/build/CMakeFiles/CMakeScratch/TryCompile-p4ViOQ'
+        Change Dir: '/home/kjames13/Code/QuIRK/build/CMakeFiles/CMakeScratch/TryCompile-jLX70H'
         
-        Run Build Command(s): /home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_eb39c/fast
-        /usr/bin/gmake  -f CMakeFiles/cmTC_eb39c.dir/build.make CMakeFiles/cmTC_eb39c.dir/build
-        gmake[1]: Entering directory '/home/kjames13/Code/QuIRK/build/CMakeFiles/CMakeScratch/TryCompile-p4ViOQ'
-        Building C object CMakeFiles/cmTC_eb39c.dir/CMakeCCompilerABI.c.o
-        /usr/bin/x86_64-linux-gnu-gcc   -v -o CMakeFiles/cmTC_eb39c.dir/CMakeCCompilerABI.c.o -c /home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeCCompilerABI.c
+        Run Build Command(s): ninja -v cmTC_fa8e1
+        [1/2] /usr/bin/x86_64-linux-gnu-gcc   -v -o CMakeFiles/cmTC_fa8e1.dir/CMakeCCompilerABI.c.o -c /tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeCCompilerABI.c
         Using built-in specs.
         COLLECT_GCC=/usr/bin/x86_64-linux-gnu-gcc
         OFFLOAD_TARGET_NAMES=nvptx-none:amdgcn-amdhsa
@@ -1194,8 +1292,8 @@ events:
         Thread model: posix
         Supported LTO compression algorithms: zlib zstd
         gcc version 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 
-        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_eb39c.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_eb39c.dir/'
-         /usr/libexec/gcc/x86_64-linux-gnu/13/cc1 -quiet -v -imultiarch x86_64-linux-gnu /home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_eb39c.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mtune=generic -march=x86-64 -version -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -fcf-protection -o /tmp/ccKiyT8L.s
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_fa8e1.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_fa8e1.dir/'
+         /usr/libexec/gcc/x86_64-linux-gnu/13/cc1 -quiet -v -imultiarch x86_64-linux-gnu /tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_fa8e1.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mtune=generic -march=x86-64 -version -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -fcf-protection -o /tmp/ccdzjSDy.s
         GNU C17 (Ubuntu 13.3.0-6ubuntu2~24.04.1) version 13.3.0 (x86_64-linux-gnu)
         	compiled by GNU C version 13.3.0, GMP version 6.3.0, MPFR version 4.2.1, MPC version 1.3.1, isl version isl-0.26-GMP
         
@@ -1212,14 +1310,13 @@ events:
          /usr/include
         End of search list.
         Compiler executable checksum: b220a7f1a1f69970d969d254ad9ec166
-        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_eb39c.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_eb39c.dir/'
-         as -v --64 -o CMakeFiles/cmTC_eb39c.dir/CMakeCCompilerABI.c.o /tmp/ccKiyT8L.s
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_fa8e1.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_fa8e1.dir/'
+         as -v --64 -o CMakeFiles/cmTC_fa8e1.dir/CMakeCCompilerABI.c.o /tmp/ccdzjSDy.s
         GNU assembler version 2.42 (x86_64-linux-gnu) using BFD version (GNU Binutils for Ubuntu) 2.42
         COMPILER_PATH=/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/
         LIBRARY_PATH=/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib/:/lib/x86_64-linux-gnu/:/lib/../lib/:/usr/lib/x86_64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../:/lib/:/usr/lib/
-        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_eb39c.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_eb39c.dir/CMakeCCompilerABI.c.'
-        Linking C executable cmTC_eb39c
-        /home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/bin/cmake -E cmake_link_script CMakeFiles/cmTC_eb39c.dir/link.txt --verbose=1
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_fa8e1.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_fa8e1.dir/CMakeCCompilerABI.c.'
+        [2/2] : && /usr/bin/x86_64-linux-gnu-gcc  -v -Wl,-v CMakeFiles/cmTC_fa8e1.dir/CMakeCCompilerABI.c.o -o cmTC_fa8e1   && :
         Using built-in specs.
         COLLECT_GCC=/usr/bin/x86_64-linux-gnu-gcc
         COLLECT_LTO_WRAPPER=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper
@@ -1232,21 +1329,19 @@ events:
         gcc version 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 
         COMPILER_PATH=/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/
         LIBRARY_PATH=/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib/:/lib/x86_64-linux-gnu/:/lib/../lib/:/usr/lib/x86_64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../:/lib/:/usr/lib/
-        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_eb39c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_eb39c.'
-         /usr/libexec/gcc/x86_64-linux-gnu/13/collect2 -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/cctlS3WW.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_eb39c /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. -v CMakeFiles/cmTC_eb39c.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_fa8e1' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_fa8e1.'
+         /usr/libexec/gcc/x86_64-linux-gnu/13/collect2 -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/cc8oxczM.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_fa8e1 /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. -v CMakeFiles/cmTC_fa8e1.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o
         collect2 version 13.3.0
-        /usr/bin/ld -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/cctlS3WW.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_eb39c /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. -v CMakeFiles/cmTC_eb39c.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o
+        /usr/bin/ld -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/cc8oxczM.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_fa8e1 /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. -v CMakeFiles/cmTC_fa8e1.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o
         GNU ld (GNU Binutils for Ubuntu) 2.42
-        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_eb39c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_eb39c.'
-        /usr/bin/x86_64-linux-gnu-gcc  -v -Wl,-v CMakeFiles/cmTC_eb39c.dir/CMakeCCompilerABI.c.o -o cmTC_eb39c
-        gmake[1]: Leaving directory '/home/kjames13/Code/QuIRK/build/CMakeFiles/CMakeScratch/TryCompile-p4ViOQ'
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_fa8e1' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_fa8e1.'
         
       exitCode: 0
   -
     kind: "message-v1"
     backtrace:
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCompilerABI.cmake:255 (message)"
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCompilerABI.cmake:255 (message)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
       - "CMakeLists.txt:5 (project)"
     message: |
       Parsed C implicit include dir info: rv=done
@@ -1267,20 +1362,17 @@ events:
   -
     kind: "message-v1"
     backtrace:
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCompilerABI.cmake:291 (message)"
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCompilerABI.cmake:291 (message)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
       - "CMakeLists.txt:5 (project)"
     message: |
       Parsed C implicit link information:
         link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|wild|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
         linker tool regex: [^[ 	]*(->|"|[0-9]+>[ 	-]*Build:[ 	0-9]+ ms[ 	]*)?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|wild))("|,| |$)]
-        ignore line: [Change Dir: '/home/kjames13/Code/QuIRK/build/CMakeFiles/CMakeScratch/TryCompile-p4ViOQ']
+        ignore line: [Change Dir: '/home/kjames13/Code/QuIRK/build/CMakeFiles/CMakeScratch/TryCompile-jLX70H']
         ignore line: []
-        ignore line: [Run Build Command(s): /home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_eb39c/fast]
-        ignore line: [/usr/bin/gmake  -f CMakeFiles/cmTC_eb39c.dir/build.make CMakeFiles/cmTC_eb39c.dir/build]
-        ignore line: [gmake[1]: Entering directory '/home/kjames13/Code/QuIRK/build/CMakeFiles/CMakeScratch/TryCompile-p4ViOQ']
-        ignore line: [Building C object CMakeFiles/cmTC_eb39c.dir/CMakeCCompilerABI.c.o]
-        ignore line: [/usr/bin/x86_64-linux-gnu-gcc   -v -o CMakeFiles/cmTC_eb39c.dir/CMakeCCompilerABI.c.o -c /home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeCCompilerABI.c]
+        ignore line: [Run Build Command(s): ninja -v cmTC_fa8e1]
+        ignore line: [[1/2] /usr/bin/x86_64-linux-gnu-gcc   -v -o CMakeFiles/cmTC_fa8e1.dir/CMakeCCompilerABI.c.o -c /tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeCCompilerABI.c]
         ignore line: [Using built-in specs.]
         ignore line: [COLLECT_GCC=/usr/bin/x86_64-linux-gnu-gcc]
         ignore line: [OFFLOAD_TARGET_NAMES=nvptx-none:amdgcn-amdhsa]
@@ -1290,8 +1382,8 @@ events:
         ignore line: [Thread model: posix]
         ignore line: [Supported LTO compression algorithms: zlib zstd]
         ignore line: [gcc version 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1) ]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_eb39c.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_eb39c.dir/']
-        ignore line: [ /usr/libexec/gcc/x86_64-linux-gnu/13/cc1 -quiet -v -imultiarch x86_64-linux-gnu /home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_eb39c.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mtune=generic -march=x86-64 -version -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -fcf-protection -o /tmp/ccKiyT8L.s]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_fa8e1.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_fa8e1.dir/']
+        ignore line: [ /usr/libexec/gcc/x86_64-linux-gnu/13/cc1 -quiet -v -imultiarch x86_64-linux-gnu /tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_fa8e1.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mtune=generic -march=x86-64 -version -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -fcf-protection -o /tmp/ccdzjSDy.s]
         ignore line: [GNU C17 (Ubuntu 13.3.0-6ubuntu2~24.04.1) version 13.3.0 (x86_64-linux-gnu)]
         ignore line: [	compiled by GNU C version 13.3.0  GMP version 6.3.0  MPFR version 4.2.1  MPC version 1.3.1  isl version isl-0.26-GMP]
         ignore line: []
@@ -1308,14 +1400,13 @@ events:
         ignore line: [ /usr/include]
         ignore line: [End of search list.]
         ignore line: [Compiler executable checksum: b220a7f1a1f69970d969d254ad9ec166]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_eb39c.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_eb39c.dir/']
-        ignore line: [ as -v --64 -o CMakeFiles/cmTC_eb39c.dir/CMakeCCompilerABI.c.o /tmp/ccKiyT8L.s]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_fa8e1.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_fa8e1.dir/']
+        ignore line: [ as -v --64 -o CMakeFiles/cmTC_fa8e1.dir/CMakeCCompilerABI.c.o /tmp/ccdzjSDy.s]
         ignore line: [GNU assembler version 2.42 (x86_64-linux-gnu) using BFD version (GNU Binutils for Ubuntu) 2.42]
         ignore line: [COMPILER_PATH=/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/]
         ignore line: [LIBRARY_PATH=/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib/:/lib/x86_64-linux-gnu/:/lib/../lib/:/usr/lib/x86_64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../:/lib/:/usr/lib/]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_eb39c.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_eb39c.dir/CMakeCCompilerABI.c.']
-        ignore line: [Linking C executable cmTC_eb39c]
-        ignore line: [/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/bin/cmake -E cmake_link_script CMakeFiles/cmTC_eb39c.dir/link.txt --verbose=1]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_fa8e1.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_fa8e1.dir/CMakeCCompilerABI.c.']
+        ignore line: [[2/2] : && /usr/bin/x86_64-linux-gnu-gcc  -v -Wl -v CMakeFiles/cmTC_fa8e1.dir/CMakeCCompilerABI.c.o -o cmTC_fa8e1   && :]
         ignore line: [Using built-in specs.]
         ignore line: [COLLECT_GCC=/usr/bin/x86_64-linux-gnu-gcc]
         ignore line: [COLLECT_LTO_WRAPPER=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper]
@@ -1328,13 +1419,13 @@ events:
         ignore line: [gcc version 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1) ]
         ignore line: [COMPILER_PATH=/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/]
         ignore line: [LIBRARY_PATH=/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib/:/lib/x86_64-linux-gnu/:/lib/../lib/:/usr/lib/x86_64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../:/lib/:/usr/lib/]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_eb39c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_eb39c.']
-        link line: [ /usr/libexec/gcc/x86_64-linux-gnu/13/collect2 -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/cctlS3WW.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_eb39c /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. -v CMakeFiles/cmTC_eb39c.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_fa8e1' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_fa8e1.']
+        link line: [ /usr/libexec/gcc/x86_64-linux-gnu/13/collect2 -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/cc8oxczM.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_fa8e1 /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. -v CMakeFiles/cmTC_fa8e1.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o]
           arg [/usr/libexec/gcc/x86_64-linux-gnu/13/collect2] ==> ignore
           arg [-plugin] ==> ignore
           arg [/usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so] ==> ignore
           arg [-plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper] ==> ignore
-          arg [-plugin-opt=-fresolution=/tmp/cctlS3WW.res] ==> ignore
+          arg [-plugin-opt=-fresolution=/tmp/cc8oxczM.res] ==> ignore
           arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
           arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
           arg [-plugin-opt=-pass-through=-lc] ==> ignore
@@ -1352,7 +1443,7 @@ events:
           arg [-znow] ==> ignore
           arg [-zrelro] ==> ignore
           arg [-o] ==> ignore
-          arg [cmTC_eb39c] ==> ignore
+          arg [cmTC_fa8e1] ==> ignore
           arg [/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o] ==> obj [/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o]
           arg [/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o] ==> obj [/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o]
           arg [/usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o] ==> obj [/usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o]
@@ -1365,7 +1456,7 @@ events:
           arg [-L/usr/lib/../lib] ==> dir [/usr/lib/../lib]
           arg [-L/usr/lib/gcc/x86_64-linux-gnu/13/../../..] ==> dir [/usr/lib/gcc/x86_64-linux-gnu/13/../../..]
           arg [-v] ==> ignore
-          arg [CMakeFiles/cmTC_eb39c.dir/CMakeCCompilerABI.c.o] ==> ignore
+          arg [CMakeFiles/cmTC_fa8e1.dir/CMakeCCompilerABI.c.o] ==> ignore
           arg [-lgcc] ==> lib [gcc]
           arg [--push-state] ==> ignore
           arg [--as-needed] ==> ignore
@@ -1380,9 +1471,9 @@ events:
           arg [/usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o] ==> obj [/usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o]
           arg [/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o] ==> obj [/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o]
         ignore line: [collect2 version 13.3.0]
-        link line: [/usr/bin/ld -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/cctlS3WW.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_eb39c /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. -v CMakeFiles/cmTC_eb39c.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o] ==> linker [/usr/bin/ld]
-        link line: [/usr/bin/ld -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/cctlS3WW.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_eb39c /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. -v CMakeFiles/cmTC_eb39c.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o] ==> linker architecture flags [-m;elf]
-        ignore line: [/usr/bin/ld -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/cctlS3WW.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_eb39c /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. -v CMakeFiles/cmTC_eb39c.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o]
+        link line: [/usr/bin/ld -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/cc8oxczM.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_fa8e1 /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. -v CMakeFiles/cmTC_fa8e1.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o] ==> linker [/usr/bin/ld]
+        link line: [/usr/bin/ld -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/cc8oxczM.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_fa8e1 /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. -v CMakeFiles/cmTC_fa8e1.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o] ==> linker architecture flags [-m;elf]
+        ignore line: [/usr/bin/ld -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/cc8oxczM.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_fa8e1 /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. -v CMakeFiles/cmTC_fa8e1.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o]
         linker tool for 'C': /usr/bin/ld -m;elf
         collapse obj [/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o] ==> [/usr/lib/x86_64-linux-gnu/Scrt1.o]
         collapse obj [/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o] ==> [/usr/lib/x86_64-linux-gnu/crti.o]
@@ -1404,9 +1495,9 @@ events:
   -
     kind: "message-v1"
     backtrace:
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/Internal/CMakeDetermineLinkerId.cmake:41 (message)"
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCompilerABI.cmake:337 (cmake_determine_linker_id)"
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/Internal/CMakeDetermineLinkerId.cmake:41 (message)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCompilerABI.cmake:337 (cmake_determine_linker_id)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
       - "CMakeLists.txt:5 (project)"
     message: |
       Running the C compiler's linker: "/usr/bin/ld" "-v"
@@ -1414,14 +1505,14 @@ events:
   -
     kind: "try_compile-v1"
     backtrace:
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCompilerABI.cmake:123 (try_compile)"
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCompilerABI.cmake:123 (try_compile)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
       - "CMakeLists.txt:5 (project)"
     checks:
       - "Detecting CXX compiler ABI info"
     directories:
-      source: "/home/kjames13/Code/QuIRK/build/CMakeFiles/CMakeScratch/TryCompile-YW9636"
-      binary: "/home/kjames13/Code/QuIRK/build/CMakeFiles/CMakeScratch/TryCompile-YW9636"
+      source: "/home/kjames13/Code/QuIRK/build/CMakeFiles/CMakeScratch/TryCompile-PrHEdp"
+      binary: "/home/kjames13/Code/QuIRK/build/CMakeFiles/CMakeScratch/TryCompile-PrHEdp"
     cmakeVariables:
       CMAKE_CXX_FLAGS: ""
       CMAKE_CXX_FLAGS_DEBUG: "-g"
@@ -1432,13 +1523,10 @@ events:
       variable: "CMAKE_CXX_ABI_COMPILED"
       cached: false
       stdout: |
-        Change Dir: '/home/kjames13/Code/QuIRK/build/CMakeFiles/CMakeScratch/TryCompile-YW9636'
+        Change Dir: '/home/kjames13/Code/QuIRK/build/CMakeFiles/CMakeScratch/TryCompile-PrHEdp'
         
-        Run Build Command(s): /home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_6a7a4/fast
-        /usr/bin/gmake  -f CMakeFiles/cmTC_6a7a4.dir/build.make CMakeFiles/cmTC_6a7a4.dir/build
-        gmake[1]: Entering directory '/home/kjames13/Code/QuIRK/build/CMakeFiles/CMakeScratch/TryCompile-YW9636'
-        Building CXX object CMakeFiles/cmTC_6a7a4.dir/CMakeCXXCompilerABI.cpp.o
-        /usr/bin/x86_64-linux-gnu-g++   -v -o CMakeFiles/cmTC_6a7a4.dir/CMakeCXXCompilerABI.cpp.o -c /home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeCXXCompilerABI.cpp
+        Run Build Command(s): ninja -v cmTC_d3f84
+        [1/2] /usr/bin/x86_64-linux-gnu-g++   -v -o CMakeFiles/cmTC_d3f84.dir/CMakeCXXCompilerABI.cpp.o -c /tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeCXXCompilerABI.cpp
         Using built-in specs.
         COLLECT_GCC=/usr/bin/x86_64-linux-gnu-g++
         OFFLOAD_TARGET_NAMES=nvptx-none:amdgcn-amdhsa
@@ -1448,8 +1536,8 @@ events:
         Thread model: posix
         Supported LTO compression algorithms: zlib zstd
         gcc version 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 
-        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_6a7a4.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_6a7a4.dir/'
-         /usr/libexec/gcc/x86_64-linux-gnu/13/cc1plus -quiet -v -imultiarch x86_64-linux-gnu -D_GNU_SOURCE /home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_6a7a4.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mtune=generic -march=x86-64 -version -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -fcf-protection -o /tmp/ccOed767.s
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_d3f84.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_d3f84.dir/'
+         /usr/libexec/gcc/x86_64-linux-gnu/13/cc1plus -quiet -v -imultiarch x86_64-linux-gnu -D_GNU_SOURCE /tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_d3f84.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mtune=generic -march=x86-64 -version -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -fcf-protection -o /tmp/cciltpSN.s
         GNU C++17 (Ubuntu 13.3.0-6ubuntu2~24.04.1) version 13.3.0 (x86_64-linux-gnu)
         	compiled by GNU C version 13.3.0, GMP version 6.3.0, MPFR version 4.2.1, MPC version 1.3.1, isl version isl-0.26-GMP
         
@@ -1470,14 +1558,13 @@ events:
          /usr/include
         End of search list.
         Compiler executable checksum: 7896445e4990772fdae9dc0659a99266
-        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_6a7a4.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_6a7a4.dir/'
-         as -v --64 -o CMakeFiles/cmTC_6a7a4.dir/CMakeCXXCompilerABI.cpp.o /tmp/ccOed767.s
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_d3f84.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_d3f84.dir/'
+         as -v --64 -o CMakeFiles/cmTC_d3f84.dir/CMakeCXXCompilerABI.cpp.o /tmp/cciltpSN.s
         GNU assembler version 2.42 (x86_64-linux-gnu) using BFD version (GNU Binutils for Ubuntu) 2.42
         COMPILER_PATH=/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/
         LIBRARY_PATH=/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib/:/lib/x86_64-linux-gnu/:/lib/../lib/:/usr/lib/x86_64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../:/lib/:/usr/lib/
-        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_6a7a4.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_6a7a4.dir/CMakeCXXCompilerABI.cpp.'
-        Linking CXX executable cmTC_6a7a4
-        /home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/bin/cmake -E cmake_link_script CMakeFiles/cmTC_6a7a4.dir/link.txt --verbose=1
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_d3f84.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_d3f84.dir/CMakeCXXCompilerABI.cpp.'
+        [2/2] : && /usr/bin/x86_64-linux-gnu-g++  -v -Wl,-v CMakeFiles/cmTC_d3f84.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_d3f84   && :
         Using built-in specs.
         COLLECT_GCC=/usr/bin/x86_64-linux-gnu-g++
         COLLECT_LTO_WRAPPER=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper
@@ -1490,21 +1577,19 @@ events:
         gcc version 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 
         COMPILER_PATH=/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/
         LIBRARY_PATH=/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib/:/lib/x86_64-linux-gnu/:/lib/../lib/:/usr/lib/x86_64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../:/lib/:/usr/lib/
-        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_6a7a4' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_6a7a4.'
-         /usr/libexec/gcc/x86_64-linux-gnu/13/collect2 -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/ccQ81N7k.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_6a7a4 /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. -v CMakeFiles/cmTC_6a7a4.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_d3f84' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_d3f84.'
+         /usr/libexec/gcc/x86_64-linux-gnu/13/collect2 -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/cc0qC7vv.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_d3f84 /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. -v CMakeFiles/cmTC_d3f84.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o
         collect2 version 13.3.0
-        /usr/bin/ld -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/ccQ81N7k.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_6a7a4 /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. -v CMakeFiles/cmTC_6a7a4.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o
+        /usr/bin/ld -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/cc0qC7vv.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_d3f84 /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. -v CMakeFiles/cmTC_d3f84.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o
         GNU ld (GNU Binutils for Ubuntu) 2.42
-        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_6a7a4' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_6a7a4.'
-        /usr/bin/x86_64-linux-gnu-g++  -v -Wl,-v CMakeFiles/cmTC_6a7a4.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_6a7a4
-        gmake[1]: Leaving directory '/home/kjames13/Code/QuIRK/build/CMakeFiles/CMakeScratch/TryCompile-YW9636'
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_d3f84' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_d3f84.'
         
       exitCode: 0
   -
     kind: "message-v1"
     backtrace:
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCompilerABI.cmake:255 (message)"
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCompilerABI.cmake:255 (message)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
       - "CMakeLists.txt:5 (project)"
     message: |
       Parsed CXX implicit include dir info: rv=done
@@ -1531,20 +1616,17 @@ events:
   -
     kind: "message-v1"
     backtrace:
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCompilerABI.cmake:291 (message)"
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCompilerABI.cmake:291 (message)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
       - "CMakeLists.txt:5 (project)"
     message: |
       Parsed CXX implicit link information:
         link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|wild|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
         linker tool regex: [^[ 	]*(->|"|[0-9]+>[ 	-]*Build:[ 	0-9]+ ms[ 	]*)?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|wild))("|,| |$)]
-        ignore line: [Change Dir: '/home/kjames13/Code/QuIRK/build/CMakeFiles/CMakeScratch/TryCompile-YW9636']
+        ignore line: [Change Dir: '/home/kjames13/Code/QuIRK/build/CMakeFiles/CMakeScratch/TryCompile-PrHEdp']
         ignore line: []
-        ignore line: [Run Build Command(s): /home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_6a7a4/fast]
-        ignore line: [/usr/bin/gmake  -f CMakeFiles/cmTC_6a7a4.dir/build.make CMakeFiles/cmTC_6a7a4.dir/build]
-        ignore line: [gmake[1]: Entering directory '/home/kjames13/Code/QuIRK/build/CMakeFiles/CMakeScratch/TryCompile-YW9636']
-        ignore line: [Building CXX object CMakeFiles/cmTC_6a7a4.dir/CMakeCXXCompilerABI.cpp.o]
-        ignore line: [/usr/bin/x86_64-linux-gnu-g++   -v -o CMakeFiles/cmTC_6a7a4.dir/CMakeCXXCompilerABI.cpp.o -c /home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeCXXCompilerABI.cpp]
+        ignore line: [Run Build Command(s): ninja -v cmTC_d3f84]
+        ignore line: [[1/2] /usr/bin/x86_64-linux-gnu-g++   -v -o CMakeFiles/cmTC_d3f84.dir/CMakeCXXCompilerABI.cpp.o -c /tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeCXXCompilerABI.cpp]
         ignore line: [Using built-in specs.]
         ignore line: [COLLECT_GCC=/usr/bin/x86_64-linux-gnu-g++]
         ignore line: [OFFLOAD_TARGET_NAMES=nvptx-none:amdgcn-amdhsa]
@@ -1554,8 +1636,8 @@ events:
         ignore line: [Thread model: posix]
         ignore line: [Supported LTO compression algorithms: zlib zstd]
         ignore line: [gcc version 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1) ]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_6a7a4.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_6a7a4.dir/']
-        ignore line: [ /usr/libexec/gcc/x86_64-linux-gnu/13/cc1plus -quiet -v -imultiarch x86_64-linux-gnu -D_GNU_SOURCE /home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_6a7a4.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mtune=generic -march=x86-64 -version -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -fcf-protection -o /tmp/ccOed767.s]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_d3f84.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_d3f84.dir/']
+        ignore line: [ /usr/libexec/gcc/x86_64-linux-gnu/13/cc1plus -quiet -v -imultiarch x86_64-linux-gnu -D_GNU_SOURCE /tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_d3f84.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mtune=generic -march=x86-64 -version -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -fcf-protection -o /tmp/cciltpSN.s]
         ignore line: [GNU C++17 (Ubuntu 13.3.0-6ubuntu2~24.04.1) version 13.3.0 (x86_64-linux-gnu)]
         ignore line: [	compiled by GNU C version 13.3.0  GMP version 6.3.0  MPFR version 4.2.1  MPC version 1.3.1  isl version isl-0.26-GMP]
         ignore line: []
@@ -1576,14 +1658,13 @@ events:
         ignore line: [ /usr/include]
         ignore line: [End of search list.]
         ignore line: [Compiler executable checksum: 7896445e4990772fdae9dc0659a99266]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_6a7a4.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_6a7a4.dir/']
-        ignore line: [ as -v --64 -o CMakeFiles/cmTC_6a7a4.dir/CMakeCXXCompilerABI.cpp.o /tmp/ccOed767.s]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_d3f84.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_d3f84.dir/']
+        ignore line: [ as -v --64 -o CMakeFiles/cmTC_d3f84.dir/CMakeCXXCompilerABI.cpp.o /tmp/cciltpSN.s]
         ignore line: [GNU assembler version 2.42 (x86_64-linux-gnu) using BFD version (GNU Binutils for Ubuntu) 2.42]
         ignore line: [COMPILER_PATH=/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/]
         ignore line: [LIBRARY_PATH=/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib/:/lib/x86_64-linux-gnu/:/lib/../lib/:/usr/lib/x86_64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../:/lib/:/usr/lib/]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_6a7a4.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_6a7a4.dir/CMakeCXXCompilerABI.cpp.']
-        ignore line: [Linking CXX executable cmTC_6a7a4]
-        ignore line: [/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/bin/cmake -E cmake_link_script CMakeFiles/cmTC_6a7a4.dir/link.txt --verbose=1]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_d3f84.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_d3f84.dir/CMakeCXXCompilerABI.cpp.']
+        ignore line: [[2/2] : && /usr/bin/x86_64-linux-gnu-g++  -v -Wl -v CMakeFiles/cmTC_d3f84.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_d3f84   && :]
         ignore line: [Using built-in specs.]
         ignore line: [COLLECT_GCC=/usr/bin/x86_64-linux-gnu-g++]
         ignore line: [COLLECT_LTO_WRAPPER=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper]
@@ -1596,13 +1677,13 @@ events:
         ignore line: [gcc version 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1) ]
         ignore line: [COMPILER_PATH=/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/]
         ignore line: [LIBRARY_PATH=/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib/:/lib/x86_64-linux-gnu/:/lib/../lib/:/usr/lib/x86_64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../:/lib/:/usr/lib/]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_6a7a4' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_6a7a4.']
-        link line: [ /usr/libexec/gcc/x86_64-linux-gnu/13/collect2 -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/ccQ81N7k.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_6a7a4 /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. -v CMakeFiles/cmTC_6a7a4.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_d3f84' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_d3f84.']
+        link line: [ /usr/libexec/gcc/x86_64-linux-gnu/13/collect2 -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/cc0qC7vv.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_d3f84 /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. -v CMakeFiles/cmTC_d3f84.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o]
           arg [/usr/libexec/gcc/x86_64-linux-gnu/13/collect2] ==> ignore
           arg [-plugin] ==> ignore
           arg [/usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so] ==> ignore
           arg [-plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper] ==> ignore
-          arg [-plugin-opt=-fresolution=/tmp/ccQ81N7k.res] ==> ignore
+          arg [-plugin-opt=-fresolution=/tmp/cc0qC7vv.res] ==> ignore
           arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
           arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
           arg [-plugin-opt=-pass-through=-lc] ==> ignore
@@ -1620,7 +1701,7 @@ events:
           arg [-znow] ==> ignore
           arg [-zrelro] ==> ignore
           arg [-o] ==> ignore
-          arg [cmTC_6a7a4] ==> ignore
+          arg [cmTC_d3f84] ==> ignore
           arg [/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o] ==> obj [/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o]
           arg [/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o] ==> obj [/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o]
           arg [/usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o] ==> obj [/usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o]
@@ -1633,7 +1714,7 @@ events:
           arg [-L/usr/lib/../lib] ==> dir [/usr/lib/../lib]
           arg [-L/usr/lib/gcc/x86_64-linux-gnu/13/../../..] ==> dir [/usr/lib/gcc/x86_64-linux-gnu/13/../../..]
           arg [-v] ==> ignore
-          arg [CMakeFiles/cmTC_6a7a4.dir/CMakeCXXCompilerABI.cpp.o] ==> ignore
+          arg [CMakeFiles/cmTC_d3f84.dir/CMakeCXXCompilerABI.cpp.o] ==> ignore
           arg [-lstdc++] ==> lib [stdc++]
           arg [-lm] ==> lib [m]
           arg [-lgcc_s] ==> lib [gcc_s]
@@ -1644,9 +1725,9 @@ events:
           arg [/usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o] ==> obj [/usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o]
           arg [/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o] ==> obj [/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o]
         ignore line: [collect2 version 13.3.0]
-        link line: [/usr/bin/ld -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/ccQ81N7k.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_6a7a4 /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. -v CMakeFiles/cmTC_6a7a4.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o] ==> linker [/usr/bin/ld]
-        link line: [/usr/bin/ld -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/ccQ81N7k.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_6a7a4 /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. -v CMakeFiles/cmTC_6a7a4.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o] ==> linker architecture flags [-m;elf]
-        ignore line: [/usr/bin/ld -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/ccQ81N7k.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_6a7a4 /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. -v CMakeFiles/cmTC_6a7a4.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o]
+        link line: [/usr/bin/ld -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/cc0qC7vv.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_d3f84 /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. -v CMakeFiles/cmTC_d3f84.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o] ==> linker [/usr/bin/ld]
+        link line: [/usr/bin/ld -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/cc0qC7vv.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_d3f84 /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. -v CMakeFiles/cmTC_d3f84.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o] ==> linker architecture flags [-m;elf]
+        ignore line: [/usr/bin/ld -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/cc0qC7vv.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_d3f84 /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. -v CMakeFiles/cmTC_d3f84.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o]
         linker tool for 'CXX': /usr/bin/ld -m;elf
         collapse obj [/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o] ==> [/usr/lib/x86_64-linux-gnu/Scrt1.o]
         collapse obj [/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o] ==> [/usr/lib/x86_64-linux-gnu/crti.o]
@@ -1668,9 +1749,9 @@ events:
   -
     kind: "message-v1"
     backtrace:
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/Internal/CMakeDetermineLinkerId.cmake:41 (message)"
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCompilerABI.cmake:337 (cmake_determine_linker_id)"
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/Internal/CMakeDetermineLinkerId.cmake:41 (message)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeDetermineCompilerABI.cmake:337 (cmake_determine_linker_id)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
       - "CMakeLists.txt:5 (project)"
     message: |
       Running the CXX compiler's linker: "/usr/bin/ld" "-v"
@@ -1678,19 +1759,19 @@ events:
   -
     kind: "try_compile-v1"
     backtrace:
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/Internal/CheckSourceCompiles.cmake:81 (try_compile)"
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CheckCXXCompilerFlag.cmake:103 (cmake_check_compiler_flag)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/Internal/CheckSourceCompiles.cmake:81 (try_compile)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/CheckCXXCompilerFlag.cmake:103 (cmake_check_compiler_flag)"
       - ".venvquirk/lib/python3.12/site-packages/pybind11/share/cmake/pybind11/pybind11Common.cmake:338 (check_cxx_compiler_flag)"
       - ".venvquirk/lib/python3.12/site-packages/pybind11/share/cmake/pybind11/pybind11Common.cmake:387 (_pybind11_return_if_cxx_and_linker_flags_work)"
       - ".venvquirk/lib/python3.12/site-packages/pybind11/share/cmake/pybind11/pybind11Common.cmake:448 (_pybind11_generate_lto)"
       - ".venvquirk/lib/python3.12/site-packages/pybind11/share/cmake/pybind11/pybind11Config.cmake:257 (include)"
-      - "CMakeLists.txt:54 (find_package)"
+      - "CMakeLists.txt:53 (find_package)"
     checks:
       - "Performing Test HAS_FLTO_AUTO"
     directories:
-      source: "/home/kjames13/Code/QuIRK/build/CMakeFiles/CMakeScratch/TryCompile-7R0b6a"
-      binary: "/home/kjames13/Code/QuIRK/build/CMakeFiles/CMakeScratch/TryCompile-7R0b6a"
+      source: "/home/kjames13/Code/QuIRK/build/CMakeFiles/CMakeScratch/TryCompile-ilyFf8"
+      binary: "/home/kjames13/Code/QuIRK/build/CMakeFiles/CMakeScratch/TryCompile-ilyFf8"
     cmakeVariables:
       CMAKE_CXX_FLAGS: ""
       CMAKE_CXX_FLAGS_DEBUG: "-g"
@@ -1701,23 +1782,17 @@ events:
       variable: "HAS_FLTO_AUTO"
       cached: true
       stdout: |
-        Change Dir: '/home/kjames13/Code/QuIRK/build/CMakeFiles/CMakeScratch/TryCompile-7R0b6a'
+        Change Dir: '/home/kjames13/Code/QuIRK/build/CMakeFiles/CMakeScratch/TryCompile-ilyFf8'
         
-        Run Build Command(s): /home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_06fad/fast
-        /usr/bin/gmake  -f CMakeFiles/cmTC_06fad.dir/build.make CMakeFiles/cmTC_06fad.dir/build
-        gmake[1]: Entering directory '/home/kjames13/Code/QuIRK/build/CMakeFiles/CMakeScratch/TryCompile-7R0b6a'
-        Building CXX object CMakeFiles/cmTC_06fad.dir/src.cxx.o
-        /usr/bin/x86_64-linux-gnu-g++ -DHAS_FLTO_AUTO  -std=gnu++17   -flto=auto -fno-fat-lto-objects -o CMakeFiles/cmTC_06fad.dir/src.cxx.o -c /home/kjames13/Code/QuIRK/build/CMakeFiles/CMakeScratch/TryCompile-7R0b6a/src.cxx
-        Linking CXX executable cmTC_06fad
-        /home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/bin/cmake -E cmake_link_script CMakeFiles/cmTC_06fad.dir/link.txt --verbose=1
-        /usr/bin/x86_64-linux-gnu-g++ CMakeFiles/cmTC_06fad.dir/src.cxx.o -o cmTC_06fad  -flto=auto
-        gmake[1]: Leaving directory '/home/kjames13/Code/QuIRK/build/CMakeFiles/CMakeScratch/TryCompile-7R0b6a'
+        Run Build Command(s): ninja -v cmTC_7a01e
+        [1/2] /usr/bin/x86_64-linux-gnu-g++ -DHAS_FLTO_AUTO  -std=gnu++17   -flto=auto -fno-fat-lto-objects -o CMakeFiles/cmTC_7a01e.dir/src.cxx.o -c /home/kjames13/Code/QuIRK/build/CMakeFiles/CMakeScratch/TryCompile-ilyFf8/src.cxx
+        [2/2] : && /usr/bin/x86_64-linux-gnu-g++   CMakeFiles/cmTC_7a01e.dir/src.cxx.o -o cmTC_7a01e  -flto=auto && :
         
       exitCode: 0
   -
     kind: "find_package-v1"
     backtrace:
-      - "CMakeLists.txt:54 (find_package)"
+      - "CMakeLists.txt:53 (find_package)"
     name: "pybind11"
     configs:
       -
@@ -1823,8 +1898,10 @@ events:
     search_context:
       CMAKE_PREFIX_PATH:
         - "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages"
+        - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages"
       ENV{PATH}:
-        - "/home/kjames13/Code/QuIRK/.venvquirk/bin"
+        - "/tmp/pip-build-env-9buc93f6/overlay/bin"
+        - "/tmp/pip-build-env-9buc93f6/normal/bin"
         - "/home/kjames13/Code/QuIRK/.venvquirk/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
@@ -1842,7 +1919,7 @@ events:
         - "/usr/local"
         - "/usr"
         - "/"
-        - "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data"
+        - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data"
         - "/home/kjames13/Code/QuIRK/build/install/platlib"
         - "/usr/X11R6"
         - "/usr/pkg"
@@ -1850,9 +1927,9 @@ events:
   -
     kind: "find-v1"
     backtrace:
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/FindPython/Support.cmake:3113 (find_program)"
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/FindPython.cmake:749 (include)"
-      - "CMakeLists.txt:55 (find_package)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/FindPython/Support.cmake:3123 (find_program)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/FindPython.cmake:749 (include)"
+      - "CMakeLists.txt:54 (find_package)"
     mode: "program"
     variable: "_Python_CONFIG"
     description: "Path to a program."
@@ -2182,8 +2259,10 @@ events:
     search_context:
       CMAKE_PREFIX_PATH:
         - "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages"
+        - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages"
       ENV{PATH}:
-        - "/home/kjames13/Code/QuIRK/.venvquirk/bin"
+        - "/tmp/pip-build-env-9buc93f6/overlay/bin"
+        - "/tmp/pip-build-env-9buc93f6/normal/bin"
         - "/home/kjames13/Code/QuIRK/.venvquirk/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
@@ -2201,7 +2280,7 @@ events:
         - "/usr/local"
         - "/usr"
         - "/"
-        - "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data"
+        - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data"
         - "/home/kjames13/Code/QuIRK/build/install/platlib"
         - "/usr/X11R6"
         - "/usr/pkg"
@@ -2209,9 +2288,9 @@ events:
   -
     kind: "find-v1"
     backtrace:
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/FindPython/Support.cmake:3389 (find_library)"
-      - ".venvquirk/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/FindPython.cmake:749 (include)"
-      - "CMakeLists.txt:55 (find_package)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/FindPython/Support.cmake:3399 (find_library)"
+      - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/FindPython.cmake:749 (include)"
+      - "CMakeLists.txt:54 (find_package)"
     mode: "library"
     variable: "_Python_LIBRARY_RELEASE"
     description: "Path to a library."
@@ -2245,6 +2324,24 @@ events:
       - "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/lib/python3.12/config-3.12-x86_64-linux-gnu/"
       - "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/lib/python3.12/config-3.12/"
       - "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/x86_64-linux-gnu/lib/x86_64-linux-gnu/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/x86_64-linux-gnu/lib/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/x86_64-linux-gnu/libs/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/x86_64-linux-gnu/lib/python3.12/config-3.12-x86_64-linux-gnu/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/x86_64-linux-gnu/lib/python3.12/config-3.12/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/x86_64-linux-gnu/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/lib/x86_64-linux-gnu/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/lib/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/libs/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/lib/python3.12/config-3.12-x86_64-linux-gnu/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/lib/python3.12/config-3.12/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/x86_64-linux-gnu/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/libs/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/python3.12/config-3.12-x86_64-linux-gnu/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/python3.12/config-3.12/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/"
       - "/usr/lib/x86_64-linux-gnu/"
       - "/usr/lib/"
       - "/usr/libs/"
@@ -2294,13 +2391,51 @@ events:
       - "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/lib/python3.12/config-3.12/"
       - "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/"
       - "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/x86_64-linux-gnu/lib/x86_64-linux-gnu/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/x86_64-linux-gnu/lib/x86_64-linux-gnu/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/x86_64-linux-gnu/lib/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/x86_64-linux-gnu/lib/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/x86_64-linux-gnu/libs/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/x86_64-linux-gnu/libs/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/x86_64-linux-gnu/lib/python3.12/config-3.12-x86_64-linux-gnu/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/x86_64-linux-gnu/lib/python3.12/config-3.12-x86_64-linux-gnu/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/x86_64-linux-gnu/lib/python3.12/config-3.12/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/x86_64-linux-gnu/lib/python3.12/config-3.12/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/x86_64-linux-gnu/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/x86_64-linux-gnu/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/lib/x86_64-linux-gnu/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/lib/x86_64-linux-gnu/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/lib/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/lib/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/libs/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/libs/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/lib/python3.12/config-3.12-x86_64-linux-gnu/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/lib/python3.12/config-3.12-x86_64-linux-gnu/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/lib/python3.12/config-3.12/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/lib/python3.12/config-3.12/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/x86_64-linux-gnu/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/x86_64-linux-gnu/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/libs/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/libs/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/python3.12/config-3.12-x86_64-linux-gnu/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/python3.12/config-3.12-x86_64-linux-gnu/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/python3.12/config-3.12/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/lib/python3.12/config-3.12/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/"
+      - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages/"
       - "/usr/lib/x86_64-linux-gnu/"
     found: "/usr/lib/x86_64-linux-gnu/libpython3.12.so"
     search_context:
       CMAKE_PREFIX_PATH:
         - "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages"
+        - "/tmp/pip-build-env-9buc93f6/overlay/lib/python3.12/site-packages"
       ENV{PATH}:
-        - "/home/kjames13/Code/QuIRK/.venvquirk/bin"
+        - "/tmp/pip-build-env-9buc93f6/overlay/bin"
+        - "/tmp/pip-build-env-9buc93f6/normal/bin"
         - "/home/kjames13/Code/QuIRK/.venvquirk/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
@@ -2318,7 +2453,7 @@ events:
         - "/usr/local"
         - "/usr"
         - "/"
-        - "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data"
+        - "/tmp/pip-build-env-9buc93f6/normal/lib/python3.12/site-packages/cmake/data"
         - "/home/kjames13/Code/QuIRK/build/install/platlib"
         - "/usr/X11R6"
         - "/usr/pkg"

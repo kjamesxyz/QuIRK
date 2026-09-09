@@ -72,22 +72,44 @@ include src/quirk_core/CMakeFiles/quirk_core.dir/flags.make
 src/quirk_core/CMakeFiles/quirk_core.dir/codegen:
 .PHONY : src/quirk_core/CMakeFiles/quirk_core.dir/codegen
 
+src/quirk_core/CMakeFiles/quirk_core.dir/bindings/bindings.cpp.o: src/quirk_core/CMakeFiles/quirk_core.dir/flags.make
+src/quirk_core/CMakeFiles/quirk_core.dir/bindings/bindings.cpp.o: /home/kjames13/Code/QuIRK/src/quirk_core/bindings/bindings.cpp
+src/quirk_core/CMakeFiles/quirk_core.dir/bindings/bindings.cpp.o: src/quirk_core/CMakeFiles/quirk_core.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/kjames13/Code/QuIRK/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object src/quirk_core/CMakeFiles/quirk_core.dir/bindings/bindings.cpp.o"
+	cd /home/kjames13/Code/QuIRK/build/src/quirk_core && /usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/quirk_core/CMakeFiles/quirk_core.dir/bindings/bindings.cpp.o -MF CMakeFiles/quirk_core.dir/bindings/bindings.cpp.o.d -o CMakeFiles/quirk_core.dir/bindings/bindings.cpp.o -c /home/kjames13/Code/QuIRK/src/quirk_core/bindings/bindings.cpp
+
+src/quirk_core/CMakeFiles/quirk_core.dir/bindings/bindings.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/quirk_core.dir/bindings/bindings.cpp.i"
+	cd /home/kjames13/Code/QuIRK/build/src/quirk_core && /usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/kjames13/Code/QuIRK/src/quirk_core/bindings/bindings.cpp > CMakeFiles/quirk_core.dir/bindings/bindings.cpp.i
+
+src/quirk_core/CMakeFiles/quirk_core.dir/bindings/bindings.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/quirk_core.dir/bindings/bindings.cpp.s"
+	cd /home/kjames13/Code/QuIRK/build/src/quirk_core && /usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/kjames13/Code/QuIRK/src/quirk_core/bindings/bindings.cpp -o CMakeFiles/quirk_core.dir/bindings/bindings.cpp.s
+
+src/quirk_core/CMakeFiles/quirk_core.dir/bindings/bindPlayaPreconditioner.cpp.o: src/quirk_core/CMakeFiles/quirk_core.dir/flags.make
+src/quirk_core/CMakeFiles/quirk_core.dir/bindings/bindPlayaPreconditioner.cpp.o: /home/kjames13/Code/QuIRK/src/quirk_core/bindings/bindPlayaPreconditioner.cpp
+src/quirk_core/CMakeFiles/quirk_core.dir/bindings/bindPlayaPreconditioner.cpp.o: src/quirk_core/CMakeFiles/quirk_core.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/kjames13/Code/QuIRK/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object src/quirk_core/CMakeFiles/quirk_core.dir/bindings/bindPlayaPreconditioner.cpp.o"
+	cd /home/kjames13/Code/QuIRK/build/src/quirk_core && /usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/quirk_core/CMakeFiles/quirk_core.dir/bindings/bindPlayaPreconditioner.cpp.o -MF CMakeFiles/quirk_core.dir/bindings/bindPlayaPreconditioner.cpp.o.d -o CMakeFiles/quirk_core.dir/bindings/bindPlayaPreconditioner.cpp.o -c /home/kjames13/Code/QuIRK/src/quirk_core/bindings/bindPlayaPreconditioner.cpp
+
+src/quirk_core/CMakeFiles/quirk_core.dir/bindings/bindPlayaPreconditioner.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/quirk_core.dir/bindings/bindPlayaPreconditioner.cpp.i"
+	cd /home/kjames13/Code/QuIRK/build/src/quirk_core && /usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/kjames13/Code/QuIRK/src/quirk_core/bindings/bindPlayaPreconditioner.cpp > CMakeFiles/quirk_core.dir/bindings/bindPlayaPreconditioner.cpp.i
+
+src/quirk_core/CMakeFiles/quirk_core.dir/bindings/bindPlayaPreconditioner.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/quirk_core.dir/bindings/bindPlayaPreconditioner.cpp.s"
+	cd /home/kjames13/Code/QuIRK/build/src/quirk_core && /usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/kjames13/Code/QuIRK/src/quirk_core/bindings/bindPlayaPreconditioner.cpp -o CMakeFiles/quirk_core.dir/bindings/bindPlayaPreconditioner.cpp.s
+
 # Object files for target quirk_core
-quirk_core_OBJECTS =
+quirk_core_OBJECTS = \
+"CMakeFiles/quirk_core.dir/bindings/bindings.cpp.o" \
+"CMakeFiles/quirk_core.dir/bindings/bindPlayaPreconditioner.cpp.o"
 
 # External object files for target quirk_core
-quirk_core_EXTERNAL_OBJECTS = \
-"/home/kjames13/Code/QuIRK/build/src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindings.cpp.o" \
-"/home/kjames13/Code/QuIRK/build/src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindPlayaPreconditioner.cpp.o" \
-"/home/kjames13/Code/QuIRK/build/src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindSundanceLinearProblem.cpp.o" \
-"/home/kjames13/Code/QuIRK/build/src/quirk_core/tests/CMakeFiles/quirk_tests.dir/test_rcp.cpp.o" \
-"/home/kjames13/Code/QuIRK/build/src/quirk_core/trampolines/CMakeFiles/quirk_trampolines.dir/trampolines.cpp.o"
+quirk_core_EXTERNAL_OBJECTS =
 
-src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindings.cpp.o
-src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindPlayaPreconditioner.cpp.o
-src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/bindSundanceLinearProblem.cpp.o
-src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: src/quirk_core/tests/CMakeFiles/quirk_tests.dir/test_rcp.cpp.o
-src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: src/quirk_core/trampolines/CMakeFiles/quirk_trampolines.dir/trampolines.cpp.o
+src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: src/quirk_core/CMakeFiles/quirk_core.dir/bindings/bindings.cpp.o
+src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: src/quirk_core/CMakeFiles/quirk_core.dir/bindings/bindPlayaPreconditioner.cpp.o
 src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: src/quirk_core/CMakeFiles/quirk_core.dir/build.make
 src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: src/quirk_core/CMakeFiles/quirk_core.dir/compiler_depend.ts
 src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: /usr/lib/x86_64-linux-gnu/libnetcdf.so
@@ -95,7 +117,7 @@ src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: /usr/lib/x86_64-linux
 src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: /usr/lib/x86_64-linux-gnu/liblapack.so
 src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: /usr/lib/x86_64-linux-gnu/libblas.so
 src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: src/quirk_core/CMakeFiles/quirk_core.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/kjames13/Code/QuIRK/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Linking CXX shared module quirk_core.cpython-312-x86_64-linux-gnu.so"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/kjames13/Code/QuIRK/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Linking CXX shared module quirk_core.cpython-312-x86_64-linux-gnu.so"
 	cd /home/kjames13/Code/QuIRK/build/src/quirk_core && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/quirk_core.dir/link.txt --verbose=$(VERBOSE)
 	cd /home/kjames13/Code/QuIRK/build/src/quirk_core && /usr/bin/x86_64-linux-gnu-strip /home/kjames13/Code/QuIRK/build/src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so
 

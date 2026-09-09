@@ -48,30 +48,30 @@ set(CMAKE_INSTALL_RPATH_USE_LINK_PATH TRUE)
 
 set(CMAKE_INSTALL_RPATH "${Sundance_LIBRARY_DIRS}")
 
-
 #Import pybind11
-cmake_policy(SET CMP0148 OLD)
+# cmake_policy(SET CMP0148 OLD)
 find_package(pybind11 CONFIG REQUIRED)
 find_package(Python REQUIRED COMPONENTS Development)
 
-
 #grabbing quirk cpp source
 add_subdirectory(src/quirk_core)
+
+#Options for building tests
+option(QUIRK_BUILD_SUNDANCE_EXECS "Build Sundance codes?" OFF)
+if(QUIRK_BUILD_SUNDANCE_EXECS)
+    add_subdirectory(examples/cpp)
+endif()
+
+option(QUIRK_BUILD_CPP_TESTS "Build C++ test suite?" OFF)
+if(QUIRK_BUILD_CPP_TESTS)
+    enable_testing()    
+    add_subdirectory(tests/cpp)
+endif()
 
 #linking sundance to this target
 target_link_libraries(quirk_core PRIVATE ${CLEAN_SUNDANCE_LIBS})
 target_link_libraries(quirk_core PUBLIC pybind11::module)
 target_link_libraries(quirk_core PUBLIC pybind11::headers)
 
-
-#grabbing tests 
-add_subdirectory(tests/cpp)
-
-#linking sundance to this target
-target_link_libraries(quirk_cpp_tests PRIVATE ${CLEAN_SUNDANCE_LIBS})
-target_link_libraries(quirk_cpp_tests PUBLIC pybind11::module)
-target_link_libraries(quirk_cpp_tests PUBLIC pybind11::headers)
-
 #install
 install(TARGETS quirk_core DESTINATION .)
-install(TARGETS quirk_cpp_tests DESTINATION .)
