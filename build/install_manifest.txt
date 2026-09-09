@@ -1,1 +1,2 @@
 /home/kjames13/Code/QuIRK/build/install/platlib/quirk_core.cpython-312-x86_64-linux-gnu.so
+/home/kjames13/Code/QuIRK/build/install/platlib/examples/HelloSundance
