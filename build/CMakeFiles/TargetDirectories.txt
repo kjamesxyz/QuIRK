@@ -32,3 +32,10 @@
 /home/kjames13/Code/QuIRK/build/src/quirk_core/trampolines/CMakeFiles/install.dir
 /home/kjames13/Code/QuIRK/build/src/quirk_core/trampolines/CMakeFiles/install/local.dir
 /home/kjames13/Code/QuIRK/build/src/quirk_core/trampolines/CMakeFiles/install/strip.dir
+/home/kjames13/Code/QuIRK/build/tests/cpp/CMakeFiles/quirk_cpp_tests.dir
+/home/kjames13/Code/QuIRK/build/tests/cpp/CMakeFiles/edit_cache.dir
+/home/kjames13/Code/QuIRK/build/tests/cpp/CMakeFiles/rebuild_cache.dir
+/home/kjames13/Code/QuIRK/build/tests/cpp/CMakeFiles/list_install_components.dir
+/home/kjames13/Code/QuIRK/build/tests/cpp/CMakeFiles/install.dir
+/home/kjames13/Code/QuIRK/build/tests/cpp/CMakeFiles/install/local.dir
+/home/kjames13/Code/QuIRK/build/tests/cpp/CMakeFiles/install/strip.dir

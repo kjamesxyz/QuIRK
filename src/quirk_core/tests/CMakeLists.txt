@@ -1,7 +1,7 @@
 #CMAKE FOR BINDINGS DIRECTORY
 
 #define bindings as an object library
-add_library(quirk_tests OBJECT 
+add_library(quirk_tests OBJECT
     test_rcp.cpp
 )
 #link the objects to pybind11 headers

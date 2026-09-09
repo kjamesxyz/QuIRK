@@ -64,18 +64,22 @@ CMAKE_BINARY_DIR = /home/kjames13/Code/QuIRK/build
 
 # The main recursive "all" target.
 all: src/quirk_core/all
+all: tests/cpp/all
 .PHONY : all
 
 # The main recursive "codegen" target.
 codegen: src/quirk_core/codegen
+codegen: tests/cpp/codegen
 .PHONY : codegen
 
 # The main recursive "preinstall" target.
 preinstall: src/quirk_core/preinstall
+preinstall: tests/cpp/preinstall
 .PHONY : preinstall
 
 # The main recursive "clean" target.
 clean: src/quirk_core/clean
+clean: tests/cpp/clean
 .PHONY : clean
 
 #=============================================================================
@@ -166,6 +170,25 @@ src/quirk_core/trampolines/clean: src/quirk_core/trampolines/CMakeFiles/quirk_tr
 .PHONY : src/quirk_core/trampolines/clean
 
 #=============================================================================
+# Directory level rules for directory tests/cpp
+
+# Recursive "all" directory target.
+tests/cpp/all: tests/cpp/CMakeFiles/quirk_cpp_tests.dir/all
+.PHONY : tests/cpp/all
+
+# Recursive "codegen" directory target.
+tests/cpp/codegen: tests/cpp/CMakeFiles/quirk_cpp_tests.dir/codegen
+.PHONY : tests/cpp/codegen
+
+# Recursive "preinstall" directory target.
+tests/cpp/preinstall:
+.PHONY : tests/cpp/preinstall
+
+# Recursive "clean" directory target.
+tests/cpp/clean: tests/cpp/CMakeFiles/quirk_cpp_tests.dir/clean
+.PHONY : tests/cpp/clean
+
+#=============================================================================
 # Target rules for target src/quirk_core/CMakeFiles/quirk_core.dir
 
 # All Build rule for target.
@@ -238,7 +261,7 @@ src/quirk_core/bindings/CMakeFiles/quirk_bindings.dir/clean:
 src/quirk_core/tests/CMakeFiles/quirk_tests.dir/all:
 	$(MAKE) $(MAKESILENT) -f src/quirk_core/tests/CMakeFiles/quirk_tests.dir/build.make src/quirk_core/tests/CMakeFiles/quirk_tests.dir/depend
 	$(MAKE) $(MAKESILENT) -f src/quirk_core/tests/CMakeFiles/quirk_tests.dir/build.make src/quirk_core/tests/CMakeFiles/quirk_tests.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kjames13/Code/QuIRK/build/CMakeFiles --progress-num=5 "Built target quirk_tests"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kjames13/Code/QuIRK/build/CMakeFiles --progress-num=6 "Built target quirk_tests"
 .PHONY : src/quirk_core/tests/CMakeFiles/quirk_tests.dir/all
 
 # Build rule for subdir invocation for target.
@@ -255,7 +278,7 @@ quirk_tests: src/quirk_core/tests/CMakeFiles/quirk_tests.dir/rule
 # codegen rule for target.
 src/quirk_core/tests/CMakeFiles/quirk_tests.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f src/quirk_core/tests/CMakeFiles/quirk_tests.dir/build.make src/quirk_core/tests/CMakeFiles/quirk_tests.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kjames13/Code/QuIRK/build/CMakeFiles --progress-num=5 "Finished codegen for target quirk_tests"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kjames13/Code/QuIRK/build/CMakeFiles --progress-num=6 "Finished codegen for target quirk_tests"
 .PHONY : src/quirk_core/tests/CMakeFiles/quirk_tests.dir/codegen
 
 # clean rule for target.
@@ -270,7 +293,7 @@ src/quirk_core/tests/CMakeFiles/quirk_tests.dir/clean:
 src/quirk_core/trampolines/CMakeFiles/quirk_trampolines.dir/all:
 	$(MAKE) $(MAKESILENT) -f src/quirk_core/trampolines/CMakeFiles/quirk_trampolines.dir/build.make src/quirk_core/trampolines/CMakeFiles/quirk_trampolines.dir/depend
 	$(MAKE) $(MAKESILENT) -f src/quirk_core/trampolines/CMakeFiles/quirk_trampolines.dir/build.make src/quirk_core/trampolines/CMakeFiles/quirk_trampolines.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kjames13/Code/QuIRK/build/CMakeFiles --progress-num=6 "Built target quirk_trampolines"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kjames13/Code/QuIRK/build/CMakeFiles --progress-num=7 "Built target quirk_trampolines"
 .PHONY : src/quirk_core/trampolines/CMakeFiles/quirk_trampolines.dir/all
 
 # Build rule for subdir invocation for target.
@@ -287,13 +310,45 @@ quirk_trampolines: src/quirk_core/trampolines/CMakeFiles/quirk_trampolines.dir/r
 # codegen rule for target.
 src/quirk_core/trampolines/CMakeFiles/quirk_trampolines.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f src/quirk_core/trampolines/CMakeFiles/quirk_trampolines.dir/build.make src/quirk_core/trampolines/CMakeFiles/quirk_trampolines.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kjames13/Code/QuIRK/build/CMakeFiles --progress-num=6 "Finished codegen for target quirk_trampolines"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kjames13/Code/QuIRK/build/CMakeFiles --progress-num=7 "Finished codegen for target quirk_trampolines"
 .PHONY : src/quirk_core/trampolines/CMakeFiles/quirk_trampolines.dir/codegen
 
 # clean rule for target.
 src/quirk_core/trampolines/CMakeFiles/quirk_trampolines.dir/clean:
 	$(MAKE) $(MAKESILENT) -f src/quirk_core/trampolines/CMakeFiles/quirk_trampolines.dir/build.make src/quirk_core/trampolines/CMakeFiles/quirk_trampolines.dir/clean
 .PHONY : src/quirk_core/trampolines/CMakeFiles/quirk_trampolines.dir/clean
+
+#=============================================================================
+# Target rules for target tests/cpp/CMakeFiles/quirk_cpp_tests.dir
+
+# All Build rule for target.
+tests/cpp/CMakeFiles/quirk_cpp_tests.dir/all:
+	$(MAKE) $(MAKESILENT) -f tests/cpp/CMakeFiles/quirk_cpp_tests.dir/build.make tests/cpp/CMakeFiles/quirk_cpp_tests.dir/depend
+	$(MAKE) $(MAKESILENT) -f tests/cpp/CMakeFiles/quirk_cpp_tests.dir/build.make tests/cpp/CMakeFiles/quirk_cpp_tests.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kjames13/Code/QuIRK/build/CMakeFiles --progress-num=5 "Built target quirk_cpp_tests"
+.PHONY : tests/cpp/CMakeFiles/quirk_cpp_tests.dir/all
+
+# Build rule for subdir invocation for target.
+tests/cpp/CMakeFiles/quirk_cpp_tests.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/kjames13/Code/QuIRK/build/CMakeFiles 1
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tests/cpp/CMakeFiles/quirk_cpp_tests.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/kjames13/Code/QuIRK/build/CMakeFiles 0
+.PHONY : tests/cpp/CMakeFiles/quirk_cpp_tests.dir/rule
+
+# Convenience name for target.
+quirk_cpp_tests: tests/cpp/CMakeFiles/quirk_cpp_tests.dir/rule
+.PHONY : quirk_cpp_tests
+
+# codegen rule for target.
+tests/cpp/CMakeFiles/quirk_cpp_tests.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f tests/cpp/CMakeFiles/quirk_cpp_tests.dir/build.make tests/cpp/CMakeFiles/quirk_cpp_tests.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kjames13/Code/QuIRK/build/CMakeFiles --progress-num=5 "Finished codegen for target quirk_cpp_tests"
+.PHONY : tests/cpp/CMakeFiles/quirk_cpp_tests.dir/codegen
+
+# clean rule for target.
+tests/cpp/CMakeFiles/quirk_cpp_tests.dir/clean:
+	$(MAKE) $(MAKESILENT) -f tests/cpp/CMakeFiles/quirk_cpp_tests.dir/build.make tests/cpp/CMakeFiles/quirk_cpp_tests.dir/clean
+.PHONY : tests/cpp/CMakeFiles/quirk_cpp_tests.dir/clean
 
 #=============================================================================
 # Special targets to cleanup operation of make.

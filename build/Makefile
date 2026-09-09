@@ -213,6 +213,19 @@ quirk_trampolines/fast:
 	$(MAKE) $(MAKESILENT) -f src/quirk_core/trampolines/CMakeFiles/quirk_trampolines.dir/build.make src/quirk_core/trampolines/CMakeFiles/quirk_trampolines.dir/build
 .PHONY : quirk_trampolines/fast
 
+#=============================================================================
+# Target rules for targets named quirk_cpp_tests
+
+# Build rule for target.
+quirk_cpp_tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 quirk_cpp_tests
+.PHONY : quirk_cpp_tests
+
+# fast build rule for target.
+quirk_cpp_tests/fast:
+	$(MAKE) $(MAKESILENT) -f tests/cpp/CMakeFiles/quirk_cpp_tests.dir/build.make tests/cpp/CMakeFiles/quirk_cpp_tests.dir/build
+.PHONY : quirk_cpp_tests/fast
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -227,6 +240,7 @@ help:
 	@echo "... rebuild_cache"
 	@echo "... quirk_bindings"
 	@echo "... quirk_core"
+	@echo "... quirk_cpp_tests"
 	@echo "... quirk_tests"
 	@echo "... quirk_trampolines"
 .PHONY : help
