@@ -81,4 +81,5 @@ set(CMAKE_MAKEFILE_PRODUCTS
 set(CMAKE_DEPEND_INFO_FILES
   "src/quirk_core/CMakeFiles/quirk_core.dir/DependInfo.cmake"
   "examples/cpp/CMakeFiles/HelloSundance.dir/DependInfo.cmake"
+  "examples/cpp/CMakeFiles/HelloQuIRK.dir/DependInfo.cmake"
   )

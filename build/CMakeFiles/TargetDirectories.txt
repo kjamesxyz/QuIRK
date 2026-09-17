@@ -12,6 +12,7 @@
 /home/kjames13/Code/QuIRK/build/src/quirk_core/CMakeFiles/install/local.dir
 /home/kjames13/Code/QuIRK/build/src/quirk_core/CMakeFiles/install/strip.dir
 /home/kjames13/Code/QuIRK/build/examples/cpp/CMakeFiles/HelloSundance.dir
+/home/kjames13/Code/QuIRK/build/examples/cpp/CMakeFiles/HelloQuIRK.dir
 /home/kjames13/Code/QuIRK/build/examples/cpp/CMakeFiles/edit_cache.dir
 /home/kjames13/Code/QuIRK/build/examples/cpp/CMakeFiles/rebuild_cache.dir
 /home/kjames13/Code/QuIRK/build/examples/cpp/CMakeFiles/list_install_components.dir

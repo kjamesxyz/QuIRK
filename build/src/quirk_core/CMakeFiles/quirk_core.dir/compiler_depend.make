@@ -56,6 +56,7 @@ src/quirk_core/CMakeFiles/quirk_core.dir/bindings/bindPlayaPreconditioner.cpp.o:
   /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/PlayaPreconditionerBase.hpp \
   /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/PlayaPreconditionerFactory.hpp \
   /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/PlayaPreconditionerFactoryBase.hpp \
+  /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/PlayaPreconditionerSettingsBase.hpp \
   /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/PlayaPrintable.hpp \
   /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/PlayaRowAccessibleOp.hpp \
   /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/PlayaVectorBaseDecl.hpp \
@@ -1748,12 +1749,6 @@ src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: /home/kjames13/Code/T
 
 /usr/lib/x86_64-linux-gnu/libm.so:
 
-/usr/include/x86_64-linux-gnu/bits/stdlib.h:
-
-/usr/include/x86_64-linux-gnu/bits/getopt_core.h:
-
-/usr/include/c++/13/bits/stl_vector.h:
-
 /usr/include/x86_64-linux-gnu/bits/statx-generic.h:
 
 /usr/include/wchar.h:
@@ -1799,6 +1794,12 @@ src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: /home/kjames13/Code/T
 /usr/include/x86_64-linux-gnu/bits/locale.h:
 
 /usr/include/x86_64-linux-gnu/bits/libm-simd-decl-stubs.h:
+
+/usr/include/x86_64-linux-gnu/bits/getopt_core.h:
+
+/usr/include/c++/13/bits/stl_vector.h:
+
+/usr/include/x86_64-linux-gnu/bits/stdlib.h:
 
 /usr/include/x86_64-linux-gnu/bits/fp-logb.h:
 
@@ -2218,6 +2219,8 @@ src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: /home/kjames13/Code/T
 
 /usr/include/c++/13/cctype:
 
+/usr/include/c++/13/optional:
+
 /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/Teuchos_toString.hpp:
 
 /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/Teuchos_GlobalMPISession.hpp:
@@ -2231,26 +2234,6 @@ src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: /home/kjames13/Code/T
 /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/Teuchos_XMLParameterListReader.hpp:
 
 /usr/include/c++/13/bits/invoke.h:
-
-/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/Teuchos_as.hpp:
-
-/usr/include/c++/13/initializer_list:
-
-/usr/include/python3.12/cpython/sysmodule.h:
-
-/usr/include/c++/13/bits/stl_stack.h:
-
-/usr/include/x86_64-linux-gnu/bits/string_fortified.h:
-
-/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/SundanceClosedNewtonCotes.hpp:
-
-/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/SundanceMixedDOFMap.hpp:
-
-/usr/include/c++/13/bits/std_thread.h:
-
-/usr/include/python3.12/cpython/code.h:
-
-/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/SundanceMeshTransformation.hpp:
 
 /usr/include/pthread.h:
 
@@ -2520,6 +2503,18 @@ src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: /home/kjames13/Code/T
 
 /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/PlayaICCFactorizableOp.hpp:
 
+/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/Epetra_SerialDenseVector.h:
+
+/usr/include/python3.12/cpython/bytearrayobject.h:
+
+/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/PlayaLinearSolverBuilder.hpp:
+
+/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/lib/libanasaziepetra.so:
+
+/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/Teuchos_BLAS_types.hpp:
+
+/usr/include/c++/13/bits/stl_iterator_base_funcs.h:
+
 /usr/include/x86_64-linux-gnu/bits/types/locale_t.h:
 
 /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/Teuchos_Array.hpp:
@@ -2644,8 +2639,6 @@ src/quirk_core/CMakeFiles/quirk_core.dir/bindings/bindPlayaPreconditioner.cpp.o:
 
 /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/PlayaPreconditioner.hpp:
 
-/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/pybind11/include/pybind11/attr.h:
-
 /usr/include/c++/13/iostream:
 
 /usr/include/c++/13/bits/hash_bytes.h:
@@ -2659,6 +2652,44 @@ src/quirk_core/CMakeFiles/quirk_core.dir/bindings/bindPlayaPreconditioner.cpp.o:
 /home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/pybind11/include/pybind11/detail/holder_caster_foreign_helpers.h:
 
 /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/SundanceTriangleMeshReader.hpp:
+
+/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/Teuchos_as.hpp:
+
+/usr/include/c++/13/initializer_list:
+
+/usr/include/python3.12/cpython/sysmodule.h:
+
+/usr/include/c++/13/bits/stl_stack.h:
+
+/usr/include/x86_64-linux-gnu/bits/string_fortified.h:
+
+/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/SundanceClosedNewtonCotes.hpp:
+
+/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/SundanceMixedDOFMap.hpp:
+
+/usr/include/c++/13/bits/std_thread.h:
+
+/usr/include/python3.12/cpython/code.h:
+
+/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/SundanceMeshTransformation.hpp:
+
+/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/pybind11/include/pybind11/attr.h:
+
+/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/ml_config.h:
+
+/usr/include/c++/13/bits/functexcept.h:
+
+/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/Epetra_LinearProblem.h:
+
+/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/ml_agg_METIS.h:
+
+/usr/include/c++/13/ext/numeric_traits.h:
+
+/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/NOX_StatusTest_Generic.H:
+
+/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/Teuchos_ParameterList.hpp:
+
+/usr/include/c++/13/bits/stl_iterator.h:
 
 /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/Teuchos_config.h:
 
@@ -2757,18 +2788,6 @@ src/quirk_core/CMakeFiles/quirk_core.dir/bindings/bindPlayaPreconditioner.cpp.o:
 /usr/include/x86_64-linux-gnu/bits/long-double.h:
 
 /usr/include/c++/13/bits/algorithmfwd.h:
-
-/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/Epetra_SerialDenseVector.h:
-
-/usr/include/python3.12/cpython/bytearrayobject.h:
-
-/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/PlayaLinearSolverBuilder.hpp:
-
-/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/lib/libanasaziepetra.so:
-
-/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/Teuchos_BLAS_types.hpp:
-
-/usr/include/c++/13/bits/stl_iterator_base_funcs.h:
 
 /usr/include/python3.12/pystrtod.h:
 
@@ -3002,20 +3021,6 @@ src/quirk_core/CMakeFiles/quirk_core.dir/bindings/bindPlayaPreconditioner.cpp.o:
 
 /usr/include/x86_64-linux-gnu/bits/types/struct_statx.h:
 
-/usr/include/c++/13/bits/functexcept.h:
-
-/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/Epetra_LinearProblem.h:
-
-/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/ml_agg_METIS.h:
-
-/usr/include/c++/13/ext/numeric_traits.h:
-
-/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/NOX_StatusTest_Generic.H:
-
-/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/Teuchos_ParameterList.hpp:
-
-/usr/include/c++/13/bits/stl_iterator.h:
-
 /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/SundanceCToAInterpolator.hpp:
 
 /usr/include/python3.12/cpython/fileutils.h:
@@ -3125,8 +3130,6 @@ src/quirk_core/CMakeFiles/quirk_core.dir/bindings/bindPlayaPreconditioner.cpp.o:
 /home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/pybind11/include/pybind11/stl.h:
 
 /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/lib/libbelos.so:
-
-/usr/include/c++/13/optional:
 
 /usr/include/x86_64-linux-gnu/bits/struct_mutex.h:
 
@@ -3284,11 +3287,11 @@ src/quirk_core/CMakeFiles/quirk_core.dir/bindings/bindPlayaPreconditioner.cpp.o:
 
 /home/kjames13/Code/QuIRK/src/quirk_core/bindings/bindings.cpp:
 
+/usr/include/c++/13/bits/vector.tcc:
+
 /usr/include/python3.12/exports.h:
 
 /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/SundanceArrayOfTuples.hpp:
-
-/usr/include/c++/13/bits/vector.tcc:
 
 /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/EpetraExt_ConfigDefs.h:
 
@@ -3343,6 +3346,14 @@ src/quirk_core/CMakeFiles/quirk_core.dir/bindings/bindPlayaPreconditioner.cpp.o:
 /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/SundanceRefinementClass.hpp:
 
 /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/SundanceUnknownFuncDataStub.hpp:
+
+/usr/include/c++/13/bits/postypes.h:
+
+/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/PlayaPreconditionerSettingsBase.hpp:
+
+/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/SundanceUserDefOp.hpp:
+
+/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/Epetra_IntSerialDenseMatrix.h:
 
 /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/Epetra_MultiVector.h:
 
@@ -3531,16 +3542,6 @@ src/quirk_core/CMakeFiles/quirk_core.dir/bindings/bindPlayaPreconditioner.cpp.o:
 /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/Teuchos_CommandLineProcessor.hpp:
 
 /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/PlayaParameterListPreconditionerFactory.hpp:
-
-/usr/include/c++/13/bits/postypes.h:
-
-/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/SundanceUserDefOp.hpp:
-
-/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/Epetra_IntSerialDenseMatrix.h:
-
-/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/PlayaPreconditionerSettingsBase.hpp:
-
-/home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/ml_config.h:
 
 /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/PlayaRand.hpp:
 

@@ -87,10 +87,12 @@ clean: examples/cpp/clean
 
 # Recursive "all" directory target.
 examples/cpp/all: examples/cpp/CMakeFiles/HelloSundance.dir/all
+examples/cpp/all: examples/cpp/CMakeFiles/HelloQuIRK.dir/all
 .PHONY : examples/cpp/all
 
 # Recursive "codegen" directory target.
 examples/cpp/codegen: examples/cpp/CMakeFiles/HelloSundance.dir/codegen
+examples/cpp/codegen: examples/cpp/CMakeFiles/HelloQuIRK.dir/codegen
 .PHONY : examples/cpp/codegen
 
 # Recursive "preinstall" directory target.
@@ -99,6 +101,7 @@ examples/cpp/preinstall:
 
 # Recursive "clean" directory target.
 examples/cpp/clean: examples/cpp/CMakeFiles/HelloSundance.dir/clean
+examples/cpp/clean: examples/cpp/CMakeFiles/HelloQuIRK.dir/clean
 .PHONY : examples/cpp/clean
 
 #=============================================================================
@@ -127,7 +130,7 @@ src/quirk_core/clean: src/quirk_core/CMakeFiles/quirk_core.dir/clean
 src/quirk_core/CMakeFiles/quirk_core.dir/all:
 	$(MAKE) $(MAKESILENT) -f src/quirk_core/CMakeFiles/quirk_core.dir/build.make src/quirk_core/CMakeFiles/quirk_core.dir/depend
 	$(MAKE) $(MAKESILENT) -f src/quirk_core/CMakeFiles/quirk_core.dir/build.make src/quirk_core/CMakeFiles/quirk_core.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kjames13/Code/QuIRK/build/CMakeFiles --progress-num=3,4,5 "Built target quirk_core"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kjames13/Code/QuIRK/build/CMakeFiles --progress-num=5,6,7 "Built target quirk_core"
 .PHONY : src/quirk_core/CMakeFiles/quirk_core.dir/all
 
 # Build rule for subdir invocation for target.
@@ -144,7 +147,7 @@ quirk_core: src/quirk_core/CMakeFiles/quirk_core.dir/rule
 # codegen rule for target.
 src/quirk_core/CMakeFiles/quirk_core.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f src/quirk_core/CMakeFiles/quirk_core.dir/build.make src/quirk_core/CMakeFiles/quirk_core.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kjames13/Code/QuIRK/build/CMakeFiles --progress-num=3,4,5 "Finished codegen for target quirk_core"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kjames13/Code/QuIRK/build/CMakeFiles --progress-num=5,6,7 "Finished codegen for target quirk_core"
 .PHONY : src/quirk_core/CMakeFiles/quirk_core.dir/codegen
 
 # clean rule for target.
@@ -159,7 +162,7 @@ src/quirk_core/CMakeFiles/quirk_core.dir/clean:
 examples/cpp/CMakeFiles/HelloSundance.dir/all:
 	$(MAKE) $(MAKESILENT) -f examples/cpp/CMakeFiles/HelloSundance.dir/build.make examples/cpp/CMakeFiles/HelloSundance.dir/depend
 	$(MAKE) $(MAKESILENT) -f examples/cpp/CMakeFiles/HelloSundance.dir/build.make examples/cpp/CMakeFiles/HelloSundance.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kjames13/Code/QuIRK/build/CMakeFiles --progress-num=1,2 "Built target HelloSundance"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kjames13/Code/QuIRK/build/CMakeFiles --progress-num=3,4 "Built target HelloSundance"
 .PHONY : examples/cpp/CMakeFiles/HelloSundance.dir/all
 
 # Build rule for subdir invocation for target.
@@ -176,13 +179,45 @@ HelloSundance: examples/cpp/CMakeFiles/HelloSundance.dir/rule
 # codegen rule for target.
 examples/cpp/CMakeFiles/HelloSundance.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f examples/cpp/CMakeFiles/HelloSundance.dir/build.make examples/cpp/CMakeFiles/HelloSundance.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kjames13/Code/QuIRK/build/CMakeFiles --progress-num=1,2 "Finished codegen for target HelloSundance"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kjames13/Code/QuIRK/build/CMakeFiles --progress-num=3,4 "Finished codegen for target HelloSundance"
 .PHONY : examples/cpp/CMakeFiles/HelloSundance.dir/codegen
 
 # clean rule for target.
 examples/cpp/CMakeFiles/HelloSundance.dir/clean:
 	$(MAKE) $(MAKESILENT) -f examples/cpp/CMakeFiles/HelloSundance.dir/build.make examples/cpp/CMakeFiles/HelloSundance.dir/clean
 .PHONY : examples/cpp/CMakeFiles/HelloSundance.dir/clean
+
+#=============================================================================
+# Target rules for target examples/cpp/CMakeFiles/HelloQuIRK.dir
+
+# All Build rule for target.
+examples/cpp/CMakeFiles/HelloQuIRK.dir/all:
+	$(MAKE) $(MAKESILENT) -f examples/cpp/CMakeFiles/HelloQuIRK.dir/build.make examples/cpp/CMakeFiles/HelloQuIRK.dir/depend
+	$(MAKE) $(MAKESILENT) -f examples/cpp/CMakeFiles/HelloQuIRK.dir/build.make examples/cpp/CMakeFiles/HelloQuIRK.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kjames13/Code/QuIRK/build/CMakeFiles --progress-num=1,2 "Built target HelloQuIRK"
+.PHONY : examples/cpp/CMakeFiles/HelloQuIRK.dir/all
+
+# Build rule for subdir invocation for target.
+examples/cpp/CMakeFiles/HelloQuIRK.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/kjames13/Code/QuIRK/build/CMakeFiles 2
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 examples/cpp/CMakeFiles/HelloQuIRK.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/kjames13/Code/QuIRK/build/CMakeFiles 0
+.PHONY : examples/cpp/CMakeFiles/HelloQuIRK.dir/rule
+
+# Convenience name for target.
+HelloQuIRK: examples/cpp/CMakeFiles/HelloQuIRK.dir/rule
+.PHONY : HelloQuIRK
+
+# codegen rule for target.
+examples/cpp/CMakeFiles/HelloQuIRK.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f examples/cpp/CMakeFiles/HelloQuIRK.dir/build.make examples/cpp/CMakeFiles/HelloQuIRK.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kjames13/Code/QuIRK/build/CMakeFiles --progress-num=1,2 "Finished codegen for target HelloQuIRK"
+.PHONY : examples/cpp/CMakeFiles/HelloQuIRK.dir/codegen
+
+# clean rule for target.
+examples/cpp/CMakeFiles/HelloQuIRK.dir/clean:
+	$(MAKE) $(MAKESILENT) -f examples/cpp/CMakeFiles/HelloQuIRK.dir/build.make examples/cpp/CMakeFiles/HelloQuIRK.dir/clean
+.PHONY : examples/cpp/CMakeFiles/HelloQuIRK.dir/clean
 
 #=============================================================================
 # Special targets to cleanup operation of make.
