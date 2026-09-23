@@ -42,6 +42,18 @@ class PreconditionerFactory(NamedObject, ABC):
     To answer these questions, I think i need to redesign the vision of a user-level code.
     '''
 
+class Preconditioner(LinearOperator):
+    def __new__(cls, **kwargs):
+        return super().__new__(cls)
+
+    def __init__(self, name="Some Preconditioner", dtype=None, shape=None, **kwargs):
+        super().__init__(name, dtype, shape, **kwargs)
+
+    def get_parameter_list(self):
+        preconditioner = ET.Element("Preconditioner")
+        add_parameter(preconditioner, name="Type", type="string", value="QuIRK")
+        return preconditioner 
+    
 
 '''
 Below this point are some built-in preconditioners with their
@@ -59,7 +71,7 @@ class GaussSeidelPreconditionerFactory(PreconditionerFactory):
         rtn = GaussSeidelPreconditioner(A)
         return rtn 
 
-class GaussSeidelPreconditioner(LinearOperator):
+class GaussSeidelPreconditioner(Preconditioner):
     def __new__(cls, A, **kwargs):
         return super().__new__(cls) 
 
@@ -76,12 +88,7 @@ class GaussSeidelPreconditioner(LinearOperator):
                     rtn[i] += self._A[i,j]*vec[j]
         return rtn 
 
-    def _get_parameter_list(self):
-
-        preconditioner = ET.Element("Preconditioner")
-        add_parameter(preconditioner, name="Type", type="string", value="QuIRK")
-        add_parameter(preconditioner, name="Restart Size", type="int", value=100)
-        return preconditioner 
+        
 
 
 
