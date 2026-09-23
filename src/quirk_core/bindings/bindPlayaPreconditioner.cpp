@@ -4,6 +4,7 @@
 #include "PlayaHandle.hpp"
 #include "PlayaPreconditioner.hpp"
 #include "PlayaPreconditionerFactory.hpp"
+#include "PlayaPreconditionerSettingsBase.hpp"
 #include "Teuchos_ParameterList.hpp"
 #include "Teuchos_XMLParameterListHelpers.hpp"
 
@@ -64,5 +65,10 @@ void bind_PlayaPreconditioner(py::module_& m){
           &build_precond_factory_from_params, 
           py::arg("xml"), 
           "Parses xml file to build a Playa::PreconditionerFactory.");
+    
+}
+
+void bind_toPList(py::module_& m){
+    using Playa::PreconditionerSettingsBase;
     
 }

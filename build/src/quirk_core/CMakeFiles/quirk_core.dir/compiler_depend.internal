@@ -57,6 +57,7 @@ src/quirk_core/CMakeFiles/quirk_core.dir/bindings/bindPlayaPreconditioner.cpp.o
  /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/PlayaPreconditionerBase.hpp
  /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/PlayaPreconditionerFactory.hpp
  /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/PlayaPreconditionerFactoryBase.hpp
+ /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/PlayaPreconditionerSettingsBase.hpp
  /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/PlayaPrintable.hpp
  /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/PlayaRowAccessibleOp.hpp
  /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/include/PlayaVectorBaseDecl.hpp
