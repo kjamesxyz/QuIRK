@@ -4,11 +4,11 @@ I will use this markdown file for taking notes on the workflow of development. I
 
 ## Most Recent Developments
 
-Most recently, I have created full bindings for Playa's preconditioners and their interfaces. They are passing smoke tests, though dispatch has not been set up yet. 
+Most recently, I have established bi-directional communication between Sundance C++ and QuIRK Python code. I can call a hello function in Sundance's namespace from Python and I can call a hello function in QuIRK from a Sundance code. 
 
 ## Next Steps
 
-I'm less concerned with getting dispatch set up for existing preconditioners because the whole point is to write new ones. Instead, the next step is going to be to see if I can call in the Gauss-Seidel preconditioner I made into C++ at all. 
+I believe my next step is to add a designation to LinearSolverBuilder::createSolver (found in PlayaLinearSolverBuilder.cpp) for QuIRK methods. At the moment. I think I will add a `solverType=="QuIRK"` designation that just dispatches to `solverMethod=="FGMRES"`, since this is the case I most immediately care about. 
 
 ## Workflow for Bindings
 

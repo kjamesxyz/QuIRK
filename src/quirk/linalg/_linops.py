@@ -1,11 +1,13 @@
 #source for linops submodule
 from abc import ABC, abstractmethod 
 from quirk.utils.interfaces import NamedObject
+from quirk.utils.parameter_lists import add_parameter, add_parameter_list
 
 import scipy.sparse as sp 
 import scipy.sparse.linalg as spla
 import numpy as np 
 import numpy.linalg as npla
+import xml.etree.ElementTree as ET
 
 
 
