@@ -4,11 +4,11 @@ I will use this markdown file for taking notes on the workflow of development. I
 
 ## Most Recent Developments
 
-Most recently, I have established bi-directional communication between Sundance C++ and QuIRK Python code. I can call a hello function in Sundance's namespace from Python and I can call a hello function in QuIRK from a Sundance code. 
+I can now generate the parameter lists from a preconditioner using a member function of the preconditioner class. This means that, I should be able to extract all of the information from the Python code I need for C++... I think... 
 
 ## Next Steps
 
-I believe my next step is to add a designation to LinearSolverBuilder::createSolver (found in PlayaLinearSolverBuilder.cpp) for QuIRK methods. At the moment. I think I will add a `solverType=="QuIRK"` designation that just dispatches to `solverMethod=="FGMRES"`, since this is the case I most immediately care about. 
+The moment of truth. I need to see if I can build a QuIRK preconditioner from entirely within C++. 
 
 ## Workflow for Bindings
 
