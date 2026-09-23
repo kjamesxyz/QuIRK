@@ -1,6 +1,7 @@
 import scipy.sparse.linalg as spla 
 import scipy.sparse as sp 
 import numpy as np 
+import xml.etree.ElementTree as ET
 
 from abc import ABC, abstractmethod
 
@@ -34,13 +35,6 @@ class PreconditionerFactory(NamedObject, ABC):
         '''
         pass
 
-    '''
-    DEV-NOTES: I feel like I should set up the preconditioners to carry the information 
-    necessary for building their own parameter lists. I'm not sure if that should happen
-    at the factory level (I'm leaning toward it should). I also don't know if I should be 
-    making a write-out method instead of a build method, or if both are necessary yet. 
-    To answer these questions, I think i need to redesign the vision of a user-level code.
-    '''
 
 class Preconditioner(LinearOperator):
     def __new__(cls, **kwargs):
@@ -53,6 +47,15 @@ class Preconditioner(LinearOperator):
         preconditioner = ET.Element("Preconditioner")
         add_parameter(preconditioner, name="Type", type="string", value="QuIRK")
         return preconditioner 
+
+    def export_parameter_list(self, path="untitled-precond.xml"):
+        print(f"Writing preconditioner {self.name} to {path}")
+        plist = self.get_parameter_list()
+        ET.indent(plist, space="  ")
+        tree = ET.ElementTree(plist)
+        tree.write(path, encoding="unicode", xml_declaration=False)
+
+
     
 
 '''

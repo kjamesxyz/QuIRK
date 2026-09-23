@@ -2,6 +2,7 @@ import quirk
 import pytest
 
 import numpy as np 
+import xml.etree.ElementTree as ET 
 
 def test_precond_symbols():
     """Smoke test for Preconditioners"""
@@ -43,3 +44,4 @@ def test_param_list():
     GSLPrec = GSLFac._build_preconditioner(A)
 
     plist = GSLPrec.get_parameter_list()
+    GSLPrec.export_parameter_list(path="tests/python/test-GSL-prec.xml")
