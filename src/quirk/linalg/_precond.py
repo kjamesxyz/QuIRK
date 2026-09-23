@@ -77,8 +77,10 @@ class GaussSeidelPreconditioner(LinearOperator):
         return rtn 
 
     def _get_parameter_list(self):
-        preconditioner = ET.Element("Parameter List")
-        add_parameter(preconditioner, name="Type", type="string", value="GSL")
+
+        preconditioner = ET.Element("Preconditioner")
+        add_parameter(preconditioner, name="Type", type="string", value="QuIRK")
+        add_parameter(preconditioner, name="Restart Size", type="int", value=100)
         return preconditioner 
 
 
