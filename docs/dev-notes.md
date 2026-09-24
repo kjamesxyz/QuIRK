@@ -8,7 +8,7 @@ I can now generate the parameter lists from a preconditioner using a member func
 
 ## Next Steps
 
-The moment of truth. I need to see if I can build a QuIRK preconditioner from entirely within C++. 
+Not the moment of truth yet! It may be better to just do the full LinearSolver in python so I can generate an entire solver params. 
 
 ## Workflow for Bindings
 

@@ -11,17 +11,17 @@ from ..utils.parameter_lists import *
 
 class PreconditionerFactory(NamedObject, ABC):
     '''
-    This is mean to be an interface to assign parameters to preconditioners
+    This is meant to be an interface to assign parameters to preconditioners
     in preparation to generate XML files. All preconditioners must be constructed 
     from a factory. Users may define their own subfactories to design classes 
     of similar preconditioners.
     '''
-    def __init__(self, name="An unnamed preconditioner factory.", **kwargs):
+    def __init__(self, name="Untitled PreconditionerFactory", **kwargs):
         super().__init__(name,**kwargs)
         self.name = name 
 
     def __str__(self): 
-        return f'Preconditioner factory {self.name}.'
+        return f'PreconditionerFactory: {self.name}.'
 
     def build_preconditioner(self, **kwargs):
         return self._build_preconditioner(self,**kwargs)

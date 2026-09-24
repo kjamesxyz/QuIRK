@@ -17,7 +17,7 @@ class LinearOperator(NamedObject, ABC):
     Base class for all linear operators
     '''
     
-    def __init__(self,name="SomeLinOp", dtype=None, shape=None, **kwargs):
+    def __init__(self,name="Untitled LinearOperator", dtype=None, shape=None, **kwargs):
         super().__init__(name,**kwargs)
         self.name = name
         self.dtype = dtype
@@ -37,6 +37,7 @@ class LinearOperator(NamedObject, ABC):
         Whatever math these need to do should be described by the children.
         '''
         pass 
+
 
     
 

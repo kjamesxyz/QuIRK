@@ -1,8 +1,8 @@
 {
   "source_dir": "/home/kjames13/Code/QuIRK",
   "build_dir": "/home/kjames13/Code/QuIRK/build",
-  "cmake_path": "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/cmake/data/bin/cmake",
-  "skbuild_path": "/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.12/site-packages/scikit_build_core",
+  "cmake_path": "/tmp/pip-build-env-l_d7a8p8/normal/lib/python3.12/site-packages/cmake/data/bin/cmake",
+  "skbuild_path": "/tmp/pip-build-env-l_d7a8p8/overlay/lib/python3.12/site-packages/scikit_build_core",
   "skbuild_version": "1.0.3",
   "python_executable": "/home/kjames13/Code/QuIRK/.venvquirk/bin/python3"
 }

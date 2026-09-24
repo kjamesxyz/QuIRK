@@ -174,6 +174,45 @@ quirk_core/fast:
 	$(MAKE) $(MAKESILENT) -f src/quirk_core/CMakeFiles/quirk_core.dir/build.make src/quirk_core/CMakeFiles/quirk_core.dir/build
 .PHONY : quirk_core/fast
 
+#=============================================================================
+# Target rules for targets named HelloSundance
+
+# Build rule for target.
+HelloSundance: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 HelloSundance
+.PHONY : HelloSundance
+
+# fast build rule for target.
+HelloSundance/fast:
+	$(MAKE) $(MAKESILENT) -f examples/cpp/CMakeFiles/HelloSundance.dir/build.make examples/cpp/CMakeFiles/HelloSundance.dir/build
+.PHONY : HelloSundance/fast
+
+#=============================================================================
+# Target rules for targets named HelloQuIRK
+
+# Build rule for target.
+HelloQuIRK: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 HelloQuIRK
+.PHONY : HelloQuIRK
+
+# fast build rule for target.
+HelloQuIRK/fast:
+	$(MAKE) $(MAKESILENT) -f examples/cpp/CMakeFiles/HelloQuIRK.dir/build.make examples/cpp/CMakeFiles/HelloQuIRK.dir/build
+.PHONY : HelloQuIRK/fast
+
+#=============================================================================
+# Target rules for targets named test_linear_solver
+
+# Build rule for target.
+test_linear_solver: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_linear_solver
+.PHONY : test_linear_solver
+
+# fast build rule for target.
+test_linear_solver/fast:
+	$(MAKE) $(MAKESILENT) -f tests/cpp/CMakeFiles/test_linear_solver.dir/build.make tests/cpp/CMakeFiles/test_linear_solver.dir/build
+.PHONY : test_linear_solver/fast
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -186,7 +225,10 @@ help:
 	@echo "... install/strip"
 	@echo "... list_install_components"
 	@echo "... rebuild_cache"
+	@echo "... HelloQuIRK"
+	@echo "... HelloSundance"
 	@echo "... quirk_core"
+	@echo "... test_linear_solver"
 .PHONY : help
 
 

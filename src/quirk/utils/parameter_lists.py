@@ -15,3 +15,9 @@ def add_parameter_list(parent: ET.Element, name: str) -> ET.Element:
         "ParameterList",
         {"name": name}
     )
+
+def export_parameter_list(plist: ET.Element, path="untitled.xml"):
+        print(f'Writing parameter list to {path}')
+        ET.indent(plist, space="  ")
+        tree = ET.ElementTree(plist)
+        tree.write(path, encoding="unicode", xml_declaration=False)
