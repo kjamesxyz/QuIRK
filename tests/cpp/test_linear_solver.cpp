@@ -8,7 +8,7 @@ int main(int argc, char** argv){
     try{
         
         // Now I see. I need to do the full solver architecture.
-        std::ifstream file("tests/cpp/quirk-fgmres.xml");
+        std::ifstream file("quirk-fgmres.xml");
         LinearSolver<double> solver = LinearSolverBuilder::createSolver("quirk-fgmres.xml"); 
 
     }
