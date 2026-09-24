@@ -2,10 +2,13 @@
 #include "Sundance.hpp"
 
 namespace py = pybind11;
+using namespace Sundance;
 
 int main(int argc, char** argv){
     try{
-        Out::root() << "We made it." << std::endl;
+        
+        // Now I see. I need to do the full solver architecture. 
+
     }
     catch (std::exception& e) {
         Sundance::handleException(e);

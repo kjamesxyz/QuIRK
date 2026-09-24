@@ -38,6 +38,7 @@ class LinearOperator(NamedObject, ABC):
         '''
         pass 
 
+
     
 
 class WrappedLinearOperator(LinearOperator):
