@@ -263,22 +263,22 @@ Python_NumPy_INCLUDE_DIR:PATH=/home/kjames13/Code/QuIRK/.venvquirk/lib/python3.1
 Python_ROOT_DIR:PATH=/usr
 
 //Build C++ test suite?
-QUIRK_BUILD_CPP_TESTS:BOOL=OFF
+QUIRK_BUILD_CPP_TESTS:BOOL=ON
 
 //Build Sundance codes?
-QUIRK_BUILD_SUNDANCE_EXECS:BOOL=OFF
+QUIRK_BUILD_SUNDANCE_EXECS:BOOL=ON
 
 SKBUILD:STRING=2
 
 SKBUILD_CORE_VERSION:STRING=1.0.3
 
-SKBUILD_DATA_DIR:PATH=/tmp/tmpz20a_np9/wheel/data
+SKBUILD_DATA_DIR:PATH=/tmp/tmpk_x7h8ec/wheel/data
 
-SKBUILD_HEADERS_DIR:PATH=/tmp/tmpz20a_np9/wheel/headers
+SKBUILD_HEADERS_DIR:PATH=/tmp/tmpk_x7h8ec/wheel/headers
 
-SKBUILD_METADATA_DIR:PATH=/tmp/tmpz20a_np9/wheel/metadata
+SKBUILD_METADATA_DIR:PATH=/tmp/tmpk_x7h8ec/wheel/metadata
 
-SKBUILD_NULL_DIR:PATH=/tmp/tmpz20a_np9/wheel/null
+SKBUILD_NULL_DIR:PATH=/tmp/tmpk_x7h8ec/wheel/null
 
 SKBUILD_PLATLIB_DIR:PATH=/home/kjames13/Code/QuIRK/build/install/platlib
 
@@ -292,7 +292,7 @@ SKBUILD_SABI_COMPONENT:STRING=
 
 SKBUILD_SABI_VERSION:STRING=
 
-SKBUILD_SCRIPTS_DIR:PATH=/tmp/tmpz20a_np9/wheel/scripts
+SKBUILD_SCRIPTS_DIR:PATH=/tmp/tmpk_x7h8ec/wheel/scripts
 
 SKBUILD_SOABI:STRING=cpython-312-x86_64-linux-gnu
 
@@ -420,7 +420,7 @@ CMAKE_MODULE_LINKER_FLAGS_RELWITHDEBINFO-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_NM
 CMAKE_NM-ADVANCED:INTERNAL=1
 //number of local generators
-CMAKE_NUMBER_OF_MAKEFILES:INTERNAL=2
+CMAKE_NUMBER_OF_MAKEFILES:INTERNAL=4
 //ADVANCED property for variable: CMAKE_OBJCOPY
 CMAKE_OBJCOPY-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_OBJDUMP

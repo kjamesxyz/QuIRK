@@ -57,12 +57,7 @@ class SundanceLinearSolver(ABC, NamedObject):
         '''
         pass 
 
-    def export_parameter_list(self, path="untitled-linear-solver.xml"):
-        print(f'Writing parameter list for {self.name} to {path}')
-        plist = self.get_parameter_list()
-        ET.indent(plist, space="  ")
-        tree = ET.ElementTree(plist)
-        tree.write(path, encoding="unicode", xml_declaration=False)
+    
 
 
 '''
@@ -95,7 +90,7 @@ class SundanceFGMRESSolver(SundanceLinearSolver):
         add_parameter(ml_settings_branch, name="output", type="int", value="10")
 
         add_parameter(solver_branch, name="Tolerance", type="double", value=str(self.tol))
-        add_parameter(solver_branch, name="Type", type="string", value="Aztec")
+        add_parameter(solver_branch, name="Type", type="string", value="Playa")
 
         return plist 
 

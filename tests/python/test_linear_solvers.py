@@ -27,4 +27,4 @@ def test_SundanceLinearSolver_get_parameter_list():
     '''
     fgmres_solver = quirk.linalg.SundanceFGMRESSolver()
     fgmres_plist = fgmres_solver.get_parameter_list()
-    quirk.export_parameter_list(plist=fgmres_plist)
+    quirk.export_parameter_list(plist=fgmres_plist, path="../cpp/quirk-fgmres.xml")
