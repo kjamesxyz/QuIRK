@@ -1686,7 +1686,8 @@ src/quirk_core/CMakeFiles/quirk_core.dir/bindings/bindings.cpp.o: /home/kjames13
   /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h \
   /usr/lib/gcc/x86_64-linux-gnu/13/include/syslimits.h
 
-src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/lib/libModeLaplace.so \
+src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: src/lib/libquirk_lib.a \
+  /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/lib/libModeLaplace.so \
   /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/lib/libamesos.so \
   /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/lib/libanasazi.so \
   /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/lib/libanasaziepetra.so \
@@ -1748,6 +1749,8 @@ src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: /home/kjames13/Code/T
 /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o:
 
 /usr/lib/x86_64-linux-gnu/libm.so:
+
+/usr/lib/x86_64-linux-gnu/libgcc_s.so.1:
 
 /usr/include/x86_64-linux-gnu/bits/statx-generic.h:
 
@@ -2785,6 +2788,8 @@ src/quirk_core/CMakeFiles/quirk_core.dir/bindings/bindPlayaPreconditioner.cpp.o:
 
 /usr/include/libintl.h:
 
+src/lib/libquirk_lib.a:
+
 /usr/include/x86_64-linux-gnu/bits/long-double.h:
 
 /usr/include/c++/13/bits/algorithmfwd.h:
@@ -3090,8 +3095,6 @@ src/quirk_core/CMakeFiles/quirk_core.dir/bindings/bindPlayaPreconditioner.cpp.o:
 /usr/include/x86_64-linux-gnu/bits/fp-fast.h:
 
 /usr/include/x86_64-linux-gnu/gnu/stubs.h:
-
-/usr/lib/x86_64-linux-gnu/libgcc_s.so.1:
 
 /usr/include/c++/13/bits/stl_numeric.h:
 

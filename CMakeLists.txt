@@ -2,7 +2,7 @@
 
 #Generic cmake stuff
 cmake_minimum_required(VERSION 3.18)
-project(quirk_core LANGUAGES C CXX)
+project(quirk LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -55,6 +55,7 @@ find_package(Python REQUIRED COMPONENTS Development)
 
 #grabbing quirk cpp source
 add_subdirectory(src/quirk_core)
+add_subdirectory(src/lib)
 
 #Options for building tests
 option(QUIRK_BUILD_SUNDANCE_EXECS "Build Sundance codes?" OFF)

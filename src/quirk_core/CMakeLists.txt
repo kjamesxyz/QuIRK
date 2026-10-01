@@ -1,12 +1,12 @@
 #CMAKELISTS FOR QUIRK_CORE
 
 # # grab things from lib when appropriate
-# add_library(quirk_core_lib STATIC 
-#     lib/bindings.cpp
+# add_executable(quirk_core_lib STATIC 
+#     QuIRKLinearSolverBuilder.cpp
 # )
 
 # # include lib code in the project
-# target_include_directories(quirk_core_lib PUBLIC lib)
+# target_include_directories(quirk_core_lib PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/lib)
 
 # # link lib code with Sundance
 # target_link_libraries(quirk_core_lib PUBLIC ${CLEAN_SUNDANCE_LIBS})
@@ -22,6 +22,6 @@ pybind11_add_module(quirk_core
 # target_link_libraries(quirk_core PRIVATE quirk_core_lib)
 target_link_libraries(quirk_core PRIVATE pybind11::module)
 target_link_libraries(quirk_core PRIVATE pybind11::headers)
-
+target_link_libraries(quirk_core PRIVATE quirk_lib)
 
 set_target_properties(quirk_core PROPERTIES POSITION_INDEPENDENT_CODE ON)

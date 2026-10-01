@@ -112,6 +112,7 @@ src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: src/quirk_core/CMakeF
 src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: src/quirk_core/CMakeFiles/quirk_core.dir/bindings/bindPlayaPreconditioner.cpp.o
 src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: src/quirk_core/CMakeFiles/quirk_core.dir/build.make
 src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: src/quirk_core/CMakeFiles/quirk_core.dir/compiler_depend.ts
+src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: src/lib/libquirk_lib.a
 src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: /usr/lib/x86_64-linux-gnu/libnetcdf.so
 src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: /usr/lib/x86_64-linux-gnu/libmetis.so
 src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so: /usr/lib/x86_64-linux-gnu/liblapack.so

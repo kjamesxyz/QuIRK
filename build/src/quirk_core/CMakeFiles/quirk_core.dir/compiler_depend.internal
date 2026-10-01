@@ -1689,6 +1689,7 @@ src/quirk_core/CMakeFiles/quirk_core.dir/bindings/bindings.cpp.o
  /usr/lib/gcc/x86_64-linux-gnu/13/include/syslimits.h
 
 src/quirk_core/quirk_core.cpython-312-x86_64-linux-gnu.so
+ /home/kjames13/Code/QuIRK/build/src/lib/libquirk_lib.a
  /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/lib/libModeLaplace.so
  /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/lib/libamesos.so
  /home/kjames13/Code/TTUTrilinos/BUILDS/OPT/lib/libanasazi.so

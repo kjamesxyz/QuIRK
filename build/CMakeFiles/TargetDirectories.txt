@@ -11,3 +11,10 @@
 /home/kjames13/Code/QuIRK/build/src/quirk_core/CMakeFiles/install.dir
 /home/kjames13/Code/QuIRK/build/src/quirk_core/CMakeFiles/install/local.dir
 /home/kjames13/Code/QuIRK/build/src/quirk_core/CMakeFiles/install/strip.dir
+/home/kjames13/Code/QuIRK/build/src/lib/CMakeFiles/quirk_lib.dir
+/home/kjames13/Code/QuIRK/build/src/lib/CMakeFiles/edit_cache.dir
+/home/kjames13/Code/QuIRK/build/src/lib/CMakeFiles/rebuild_cache.dir
+/home/kjames13/Code/QuIRK/build/src/lib/CMakeFiles/list_install_components.dir
+/home/kjames13/Code/QuIRK/build/src/lib/CMakeFiles/install.dir
+/home/kjames13/Code/QuIRK/build/src/lib/CMakeFiles/install/local.dir
+/home/kjames13/Code/QuIRK/build/src/lib/CMakeFiles/install/strip.dir
