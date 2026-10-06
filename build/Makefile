@@ -187,6 +187,32 @@ quirk_lib/fast:
 	$(MAKE) $(MAKESILENT) -f src/lib/CMakeFiles/quirk_lib.dir/build.make src/lib/CMakeFiles/quirk_lib.dir/build
 .PHONY : quirk_lib/fast
 
+#=============================================================================
+# Target rules for targets named test_linear_solver
+
+# Build rule for target.
+test_linear_solver: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_linear_solver
+.PHONY : test_linear_solver
+
+# fast build rule for target.
+test_linear_solver/fast:
+	$(MAKE) $(MAKESILENT) -f tests/cpp/CMakeFiles/test_linear_solver.dir/build.make tests/cpp/CMakeFiles/test_linear_solver.dir/build
+.PHONY : test_linear_solver/fast
+
+#=============================================================================
+# Target rules for targets named test_createQuIRKSolver
+
+# Build rule for target.
+test_createQuIRKSolver: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_createQuIRKSolver
+.PHONY : test_createQuIRKSolver
+
+# fast build rule for target.
+test_createQuIRKSolver/fast:
+	$(MAKE) $(MAKESILENT) -f tests/cpp/CMakeFiles/test_createQuIRKSolver.dir/build.make tests/cpp/CMakeFiles/test_createQuIRKSolver.dir/build
+.PHONY : test_createQuIRKSolver/fast
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -201,6 +227,8 @@ help:
 	@echo "... rebuild_cache"
 	@echo "... quirk_core"
 	@echo "... quirk_lib"
+	@echo "... test_createQuIRKSolver"
+	@echo "... test_linear_solver"
 .PHONY : help
 
 

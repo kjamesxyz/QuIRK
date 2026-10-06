@@ -40,18 +40,18 @@ class SundanceLinearSolver(ABC, NamedObject):
     Base class for all linear solvers
     '''
 
-    def __init__(self, name='Untitled LinearSolver', **kwargs):
+    def __init__(self, name='Sundance LinearSolver', **kwargs):
         super().__init__(name, **kwargs)
         self.name = name 
 
     def __str__(self):
         return f'LinearSolver: {self.name}'
 
-    def get_parameter_list(self,**kwargs):
-        return self._get_parameter_list(**kwargs)
+    def write_parameter_list(self,**kwargs):
+        self._write_parameter_list(**kwargs)
 
     @abstractmethod 
-    def _get_parameter_list(self,**kwargs):
+    def _write_parameter_list(self,**kwargs):
         '''
         Each solver will need to specify how to design its own parameter list.
         '''
@@ -75,10 +75,10 @@ class SundanceFGMRESSolver(SundanceLinearSolver):
         self.maxiters = maxiters 
         self.tol = tol 
 
-    def _get_parameter_list(self):
-        plist = ET.Element("ParameterList")
+    def _write_parameter_list(self):
+        root = ET.Element("ParameterList")
 
-        solver_branch = add_parameter_list(plist, "Linear Solver")
+        solver_branch = add_parameter_list(root, "Linear Solver")
         add_parameter(solver_branch, name="Max Iterations", type="int", value=str(self.maxiters))
         add_parameter(solver_branch, name="Method", type="string", value="FGMRES")
 
@@ -92,5 +92,8 @@ class SundanceFGMRESSolver(SundanceLinearSolver):
         add_parameter(solver_branch, name="Tolerance", type="double", value=str(self.tol))
         add_parameter(solver_branch, name="Type", type="string", value="Playa")
 
-        return plist 
+        ET.indent(root, space="  ")
+        plist = ET.ElementTree(root)
+        output_name = self.name + "-solver.xml"
+        plist.write(output_name, encoding="unicode", xml_declaration=False)
 

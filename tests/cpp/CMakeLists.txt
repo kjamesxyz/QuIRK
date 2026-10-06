@@ -5,6 +5,7 @@ find_package(pybind11 REQUIRED)
 
 #collect all executables
 add_executable(test_linear_solver test_linear_solver.cpp)
+add_executable(test_createQuIRKSolver test_createQuIRKSolver.cpp)
 
 #collect all other files
 configure_file(
@@ -15,7 +16,15 @@ configure_file(
 
 #linking ... 
 target_link_libraries(test_linear_solver PRIVATE 
-    # quirk_core_lib          # QuIRK
+    quirk_lib          # QuIRK
+    pybind11::headers
+    pybind11::embed         # allows for python imports in C++
+    ${CLEAN_SUNDANCE_LIBS}  # Sundance
+)
+
+#linking ... 
+target_link_libraries(test_createQuIRKSolver PRIVATE 
+    quirk_lib          # QuIRK
     pybind11::headers
     pybind11::embed         # allows for python imports in C++
     ${CLEAN_SUNDANCE_LIBS}  # Sundance

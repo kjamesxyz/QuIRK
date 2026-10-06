@@ -63,7 +63,7 @@ if(QUIRK_BUILD_SUNDANCE_EXECS)
     add_subdirectory(examples/cpp)
 endif()
 
-option(QUIRK_BUILD_CPP_TESTS "Build C++ test suite?" OFF)
+option(QUIRK_BUILD_CPP_TESTS "Build C++ test suite?" ON)
 if(QUIRK_BUILD_CPP_TESTS)  
     add_subdirectory(tests/cpp)
 endif()
