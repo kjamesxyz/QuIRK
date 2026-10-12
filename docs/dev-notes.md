@@ -4,11 +4,11 @@ I will use this markdown file for taking notes on the workflow of development. I
 
 ## Most Recent Developments
 
-Sundance LinearSolvers can now be instantiated using the parameter lists generated from QuIRK. 
+A full dummy build pattern is working. I have created a wrapper in python for Sundance's FGMRES solver that verifies communication works Python <- C++. I have been able to write a C++ createQuIRKSolver() method that verifies communication works C++ <- Python. I have been able to verify that the solver generated through QuIRK can obtain the same solution as a native solver!  
 
 ## Next Steps
 
-So far I have just made a hacky solver in QuIRK that builds a native Sundance FGMRES solver without a preconditioner. I need to test this first to get the hang of the workflow here. I don't anticipate this to be very difficult, but following this change, I need to find a way to get Playa's FGMRES solver to read in a linear operator from QuIRK. 
+The next step I need before I'm ready to go fully general and start cleaning this thing up is to make sure that I can use a custom preconditioner to do a solve with. 
 
 ## Workflow for Bindings
 

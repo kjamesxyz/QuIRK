@@ -13,6 +13,11 @@ configure_file(
     ${CMAKE_CURRENT_BINARY_DIR}/quirk-fgmres.xml
     COPYONLY
 )
+configure_file(
+    ${CMAKE_CURRENT_SOURCE_DIR}/aztec-ml.xml
+    ${CMAKE_CURRENT_BINARY_DIR}/aztec-ml.xml
+    COPYONLY
+)
 
 #linking ... 
 target_link_libraries(test_linear_solver PRIVATE 
