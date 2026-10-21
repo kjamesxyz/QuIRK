@@ -1,5 +1,4 @@
 file(REMOVE_RECURSE
-  "CMakeFiles/quirk_core.dir/link.d"
   "CMakeFiles/quirk_core.dir/bindings/bindPlayaPreconditioner.cpp.o"
   "CMakeFiles/quirk_core.dir/bindings/bindPlayaPreconditioner.cpp.o.d"
   "CMakeFiles/quirk_core.dir/bindings/bindings.cpp.o"

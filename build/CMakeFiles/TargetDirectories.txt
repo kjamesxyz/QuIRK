@@ -20,6 +20,7 @@
 /home/kjames13/Code/QuIRK/build/src/lib/CMakeFiles/install/strip.dir
 /home/kjames13/Code/QuIRK/build/tests/cpp/CMakeFiles/test_linear_solver.dir
 /home/kjames13/Code/QuIRK/build/tests/cpp/CMakeFiles/test_createQuIRKSolver.dir
+/home/kjames13/Code/QuIRK/build/tests/cpp/CMakeFiles/test_QuIRKPrecond.dir
 /home/kjames13/Code/QuIRK/build/tests/cpp/CMakeFiles/edit_cache.dir
 /home/kjames13/Code/QuIRK/build/tests/cpp/CMakeFiles/rebuild_cache.dir
 /home/kjames13/Code/QuIRK/build/tests/cpp/CMakeFiles/list_install_components.dir
