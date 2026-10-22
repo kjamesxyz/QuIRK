@@ -23,7 +23,7 @@ test=["pytest"]
 [tool.scikit-build]
 cmake.source-dir="."
 build-dir="build"
-wheel.packages=["pythin/quirk"]
+wheel.packages=["python/quirk"]
 
 [tool.scikit-build.editable]
 mode="redirect"

@@ -51,16 +51,29 @@ set(CMAKE_INSTALL_RPATH "${Sundance_LIBRARY_DIRS}")
 find_package(pybind11 CONFIG REQUIRED)
 find_package(Python REQUIRED COMPONENTS Development)
 
-# Assemble the python module
-pybind11_add_module(quirk_core
-    bindings/module.cpp    
+# Get project info from scikit
+if(DEFINED SKBUILD_PROJECT_VERSION)
+    set(QUIRK_VERSION_TEXT "${SKBUILD_PROJECT_VERSION}")
+else()
+    set(QUIRK_VERSION_TEXT "0.0.0-dev")
+endif()
 
-    src/py_apply_operator.cpp 
-    src/py_precond.cpp 
-    src/py_runtime.cpp
+
+# Assemble the python module
+pybind11_add_module(_quirk
+    bindings/module.cpp  
+    
+    bindings/bind_playa.cpp
 )
+
+# Compile the definitions
+target_compile_definitions(_quirk PRIVATE QUIRK_VERSION="${QUIRK_VERSION_TEXT}")
 
 
 # Link everything to the source core
-target_link_libraries(quirk_core PRIVATE pybind11::module)
-target_link_libraries(quirk_core PRIVATE pybind11::headers)
+target_link_libraries(_quirk PRIVATE ${CLEAN_SUNDANCE_LIBS})
+target_link_libraries(_quirk PRIVATE pybind11::module)
+target_link_libraries(_quirk PRIVATE pybind11::headers)
+
+# Install to python source 
+install(TARGETS _quirk DESTINATION quirk)
