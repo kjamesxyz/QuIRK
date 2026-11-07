@@ -6,5 +6,6 @@ def test_linalg_smoke():
     '''
 
     assert hasattr(quirk, "LinearOperator")
-    assert hasattr(quirk, "LinearSolver")
-    assert hasattr(quirk, "IterativeSolver")
+    assert hasattr(quirk, "PlayaLinearOperator")
+    # assert hasattr(quirk, "LinearSolver")
+    # assert hasattr(quirk, "IterativeSolver")

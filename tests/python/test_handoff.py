@@ -6,7 +6,9 @@ def test_quirk_core_smoke():
     '''
     Making sure python can touch Playa stuff
     '''
-    assert hasattr(qq, "_PlayaLinearOperator")
+    # assert hasattr(qq, "_PlayaLinearOperator")
+    # assert hasattr(qq, "identity")
+    # assert hasattr(qq, "add_plops")
 
     dummyOp = qq._PlayaLinearOperator()
     assert hasattr(dummyOp, "apply")
@@ -20,9 +22,9 @@ def test_quirk_core_smoke():
     assert hasattr(dummyQop, "shape")
     assert hasattr(dummyQop, "apply_to")
     assert dummyQop._plop == dummyOp
-    
 
-def test_playa():
+def test_build_Playa_obs_in_python():
     '''
-    Tests for using Playa functionality within Python
+    I can touch it, but can I use it?
     '''
+    

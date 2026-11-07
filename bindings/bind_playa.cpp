@@ -3,18 +3,87 @@
 
 #include "PlayaLinearOperatorDecl.hpp"
 #include "PlayaSimpleAddedOpDecl.hpp"
+#include "PlayaSimpleIdentityOpDecl.hpp"
+#include "PlayaSimpleIdentityOpImpl.hpp"
 
 namespace py = pybind11;
 
 // Bind LinearOperator to quirk._quirk._PlayaLinearOperator
 void bind_Playa_LinearOperator(py::module_& m){
     py::class_<Playa::LinearOperator<double>>(m, "_PlayaLinearOperator")
-        .def(py::init<>())
-        .def("domain", &Playa::LinearOperator<double>::domain)
-        .def("range", &Playa::LinearOperator<double>::range)
-        .def("apply", &Playa::LinearOperator<double>::apply)
-        .def("apply_transpose", &Playa::LinearOperator<double>::applyTranspose);
+        .def(
+            "domain",
+            [](const Playa::LinearOpeartor<double>& A){
+                return A.domain();
+            }
+        )
+        .def(
+            "range",
+            [](const Playa::LinearOperator<double>& A){
+                return A.range();
+            }
+        )
+        .def(
+            "apply",
+            [](const Playa::LinearOperator<double>& A, const Playa::Vector<double>& x, Playa::Vector<double>& y){
+                return A.apply(x,y);
+            },
+            py::arg("A"), py::arg("x"), py::arg("y"),
+            py::call_guard<py::gil_scoped_release>()
+        );
+    // .def("domain", &Playa::LinearOperator<double>::domain)
+        // .def("range", &Playa::LinearOperator<double>::range)
+        // .def("apply", &Playa::LinearOperator<double>::apply)
+        // .def("apply_transpose", &Playa::LinearOperator<double>::applyTranspose);
 }
+
+// Binding VectorSpace to quirk._quirk._PlayaVectorSpace
+void bind_Playa_VectorSpace(py::module_& m){
+    py::class_<Playa::VectorSpace<double>>(m, "_PlayaVectorSpace")
+        .def("dim", 
+            [](const Playa::VectorSpace<double>& s){
+                return s.dim();
+            }, "Length of vectors in this space.")
+        .def("create_member",
+            [](const Playa::VectorSpace<double>& s){
+                return s.createMember();
+            }, "Create a new vector in this space.");
+}
+
+// Binding Vector to quirk._quirk._PlayaVector
+void bind_Playa_Vector(py::module_& m){
+    py::class_<Playa::Vector<double>>(m, "_PlayaVector")
+        .def(
+            "random",
+            [](Playa::Vector<double>& v) {v.randomize();}, 
+            "Generate a random vector"
+        )
+        .def(
+            "fill_with_constant",
+            [](Playa::Vector<double>& v, double c) { v.setToConstant(c);}, 
+            py::arg("value"),
+            "Overrides all entries in vector with value.")
+        .def(
+            "copy",
+            [](const Playa::Vector<double>& v){return v.copy();},
+            "Creates a deep copy of v."
+        )
+        .def(
+            "update",
+            [](Playa::Vector<double>& v, double alpha, const Playa::Vector<double>& x, double gamma){
+                return v.update(alpha, x, gamma);
+            },
+            py::arg("alpha"), py::arg("x"), py::arg("gamma")
+        )
+        .def(
+            "norm2", 
+            [](const Playa::Vector<double>& v) {
+                return v.norm2();
+            }
+        );
+
+}
+
 
 void bind_Playa_operations(py::module_& m){
     m.def("add_plops",
@@ -22,5 +91,17 @@ void bind_Playa_operations(py::module_& m){
             Teuchos::Array<Playa::LinearOperator<double>> ops = Teuchos::tuple(A,B);
             return Playa::addedOperator(ops);
         }
+    );
+}
+
+
+void bind_Playa_operators(py::module_& m){
+    m.def(
+        "build_identity", 
+        [](const Playa::VectorSpace<double>& vecSpace){
+            return Playa::identityOperator<double>(vecSpace);
+        },
+        py::arg("space"),
+        "Builds an identity operator given a vector space."
     );
 }

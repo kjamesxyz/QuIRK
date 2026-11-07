@@ -47,6 +47,12 @@ class PlayaLinearOperator(LinearOperator):
     def _apply_to(self,vec):
         return self._plop.apply()
 
+    def __add__(self, other_op):
+        sum_plop = add_plops(self._plop, other_op._plop)
+        return PlayaLinearOperator(sum_plop)
+        
+        
+
 # class LinearSolver(NamedObject, ABC):
 #     '''
 #     Base class for all QuIRK LinearOperators
