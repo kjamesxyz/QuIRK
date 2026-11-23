@@ -13,7 +13,7 @@ void bind_Playa_LinearOperator(py::module_& m){
     py::class_<Playa::LinearOperator<double>>(m, "_PlayaLinearOperator")
         .def(
             "domain",
-            [](const Playa::LinearOpeartor<double>& A){
+            [](const Playa::LinearOperator<double>& A){
                 return A.domain();
             }
         )
@@ -28,7 +28,7 @@ void bind_Playa_LinearOperator(py::module_& m){
             [](const Playa::LinearOperator<double>& A, const Playa::Vector<double>& x, Playa::Vector<double>& y){
                 return A.apply(x,y);
             },
-            py::arg("A"), py::arg("x"), py::arg("y"),
+            py::arg("x"), py::arg("y"),
             py::call_guard<py::gil_scoped_release>()
         );
     // .def("domain", &Playa::LinearOperator<double>::domain)

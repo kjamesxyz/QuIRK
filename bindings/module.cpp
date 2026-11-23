@@ -12,6 +12,8 @@ void bind_Playa_Vector(py::module_&);
 void bind_Playa_operations(py::module_&);
 void bind_Playa_operators(py::module_&);
 
+void bind_testing(py::module_&);
+
 PYBIND11_MODULE(_quirk, m){
     /* Make a new module (referenced by m) and do all of these things */
     bind_Playa_LinearOperator(m);
@@ -20,6 +22,8 @@ PYBIND11_MODULE(_quirk, m){
     
     bind_Playa_operations(m);
     bind_Playa_operators(m);
+
+    bind_testing(m);
     
     // bind_Sundance_LinearProblem(m);
 }
