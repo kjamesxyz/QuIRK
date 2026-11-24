@@ -11,7 +11,7 @@ class PreconditionerFactory(NamedObject, ABC):
         self.name = name 
 
 class Preconditioner(LinearOperator):
-    def __new__(cls, **kwargs):
+    def __new__(cls, name="Untitled Preconditioner", dtype=None, shape=None, **kwargs):
         return super().__new__(cls)
 
     def __init__(self, name="Untitled Preconditioner", dtype=None, shape=None, **kwargs):
@@ -23,7 +23,7 @@ class Preconditioner(LinearOperator):
         shape = A.shape
         return cls(name, dtype, shape)
 
-    def apply(self, vec, **kwargs):
+    def _apply_to(self, vec, **kwargs):
         return self._apply(vec,**kwargs)
 
     @abstractmethod

@@ -1,4 +1,6 @@
-from .linalg import LinearOperator
+from ..linalg import LinearOperator
+
+import scipy.sparse as sp
 
 class ZeroOperator(LinearOperator):
     '''
@@ -14,4 +16,4 @@ class ZeroOperator(LinearOperator):
         self.shape = shape 
 
     def _apply_to(self, vec):
-        
+        return sp.csr_array(vec.shape)

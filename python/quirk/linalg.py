@@ -8,6 +8,7 @@ import numpy.linalg as npla
 
 from .utils import NamedObject
 from .utils import default_iterative_solver_settings
+# import _quirk
 
 class LinearOperator(NamedObject, ABC):
     '''
@@ -26,7 +27,7 @@ class LinearOperator(NamedObject, ABC):
     #     A = self._handle 
     #     B = other_op._handle 
 
-    def apply_to(self,vec):
+    def apply_to(self, vec):
         return self._apply_to(vec)
 
     @abstractmethod 
@@ -45,60 +46,8 @@ class PlayaLinearOperator(LinearOperator):
         self._plop = plop
 
     def _apply_to(self,vec):
-        return self._plop.apply()
+        return self._plop.apply(vec)
 
-    def __add__(self, other_op):
-        sum_plop = add_plops(self._plop, other_op._plop)
-        return PlayaLinearOperator(sum_plop)
-        
-        
-
-# class LinearSolver(NamedObject, ABC):
-#     '''
-#     Base class for all QuIRK LinearOperators
-#     '''
-#     def __new__(cls, **kwargs):
-#         return super(LinearSolver, cls).__new__(cls)
-
-#     def __init__(self, name="Unnamed LinearSolver", **kwargs):
-#         super().__init__(name, **kwargs)
-#         self.name = name 
-
-#     def solve(self, A, b, P=None):
-#         self._solve(A,b,P)
-
-#     @abstractmethod
-#     def _solve(self, A, b, P=None):
-#         '''
-#         Each solver describes how to solve
-#         '''
-#         pass 
-
-# class IterativeSolver(NamedObject):
-#     '''
-#     Base class for any iterative solver
-#     '''
-#     def __init__(self, settings=default_iterative_solver_settings(), name="Unnamed Iterative Solver", **kwargs):
-#         super().__init__(name, **kwargs)
-#         self.name = name
-#         self._settings = settings
-
-#         self._maxiters = settings["maxiters"]
-#         self._tol = settings["tol"]
-#         self._show_iters = settings["show_iters"]
-#         self._show_summary = settings["show_summary"]
-#         self._report_interval = settings["report_interval"]
-
-#     def settings(self):
-#         return self._settings
-
-# class IterativeLinearSolver(IterativeSolver, LinearSolver):
-#     '''
-#     Base class for all iterative linear solvers
-#     '''
-#     def __init__(self, settings=default_iterative_solver_settings, name="Unnamed IterativeLinearSolver",**kwargs):
-#         super(LinearSolver).__init__(name,**kwargs)
-#         super(IterativeSolver).__init__(settings,name)
-
-#     def _solver(self, A, b, P):
-#         return 0 #come back to this
+    # def __add__(self, other_op):
+    #     sum_plop = _quirk.add_plops(self._plop, other_op._plop)
+    #     return PlayaLinearOperator(sum_plop)

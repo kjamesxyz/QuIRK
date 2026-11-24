@@ -51,6 +51,8 @@ set(CMAKE_INSTALL_RPATH "${Sundance_LIBRARY_DIRS}")
 find_package(pybind11 CONFIG REQUIRED)
 find_package(Python REQUIRED COMPONENTS Development)
 
+find_package(Eigen3 REQUIRED NO_MODULE)
+
 # Get project info from scikit
 if(DEFINED SKBUILD_PROJECT_VERSION)
     set(QUIRK_VERSION_TEXT "${SKBUILD_PROJECT_VERSION}")
@@ -58,13 +60,17 @@ else()
     set(QUIRK_VERSION_TEXT "0.0.0-dev")
 endif()
 
+include_directories(include/quirk)
 
 # Assemble the python module
 pybind11_add_module(_quirk
     bindings/module.cpp  
     
     bindings/bind_playa.cpp
+    bindings/bind_py_linalg.cpp
     bindings/bind_tests.cpp
+
+    src/py_linalg.cpp
 )
 
 # Compile the definitions
@@ -75,6 +81,7 @@ target_compile_definitions(_quirk PRIVATE QUIRK_VERSION="${QUIRK_VERSION_TEXT}")
 target_link_libraries(_quirk PRIVATE ${CLEAN_SUNDANCE_LIBS})
 target_link_libraries(_quirk PRIVATE pybind11::module)
 target_link_libraries(_quirk PRIVATE pybind11::headers)
+target_link_libraries(_quirk PRIVATE Eigen3::Eigen)
 
 # Install to python source 
 install(TARGETS _quirk DESTINATION quirk)
