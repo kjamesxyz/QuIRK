@@ -64,6 +64,7 @@ pybind11_add_module(_quirk
     bindings/module.cpp  
     
     bindings/bind_playa.cpp
+    bindings/bind_tests.cpp
 )
 
 # Compile the definitions

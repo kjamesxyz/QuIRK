@@ -34,7 +34,7 @@ def _docstring(obj):
 @pytest.fixture 
 def make_space():
     #pytest helper fixture to make a vector space of n entries
-    is_testing = getattr(_quirk,"testing",None)
+    is_testing = getattr(_quirk,"_testing",None)
     if is_testing is None or not hasattr(is_testing, "make_space"):
         pytest.skip("WARNING: Needs the pytest fixture quirk._quirk._testing.make_space(n)")
 
@@ -83,54 +83,62 @@ class TestVisibility:
     
 
 class TestCalls:
+    #Can we build a space quickly?
     def test_space_size(self, make_space):
         assert make_space(8).dim() == 8
 
+    #Can a space make a vector?
     def test_space_can_make_vectors(self, make_space):
         x = make_space(8).create_member()
         assert type(x).__name__ == "_PlayaVector"
 
+    #Can I call all vector methods?
     def test_vector_methods_run(self, make_space):
         space = make_space(8)
         x = space.create_member()
         y = space.create_member()
-        x.randomize()
-        y.set_to_constant(1.0)
+        x.random()
+        y.fill_with_constant(1.0)
         z = x.copy()
         z.update(2.0, y, 1.0)
         assert z.norm2() > 0.0
 
+    #Can I build an identity
     def test_identity_builds(self, make_space):
-        op = _quirk.make_identity(make_space(8))
+        op = _quirk.build_identity(make_space(8))
         assert type(op).__name__ == "_PlayaLinearOperator"
 
+    #Can I call op methods on the built identity?
     def test_op_reports_Space(self, make_space):
-        op = _quirk.make_identity(make_space(8))
+        op = _quirk.build_identity(make_space(8))
         assert op.domain().dim() == 8
         assert op.range().dim() == 8
 
+    #Can I apply?
     def test_op_apply(self,make_space):
         space = make_space(8)
-        op = _quirk.make_identity(space)
+        op = _quirk.build_identity(space)
         x = space.create_member()
-        x.set_to_constant(3.0)
+        x.fill_with_constant(3.0)
         y = space.create_member()
-        y.set_to_constant(0.0)
+        y.fill_with_constant(0.0)
         op.apply(x,y)
         assert y.norm2() == pytest.approx(x.norm2())
 
+    #Does the operator remember who it is after life-changing trauma?
     def test_viva_la_op(self,make_space):
         space = make_space(8)
-        op = _quirk.make_identity(space)
+        op = _quirk.build_identity(space)
         del space 
         gc.collect()
         assert op.domain().dim() == 8
 
+    #Does the interpreter get lost to the sauce?
     def test_no_mem_leak(self,make_space):
         space = make_space(64)
-        op = _quirk.make_identity(space)
-        x = space.creat_member()
-        x.randomize()
+        op = _quirk.build_identity(space)
+        x = space.create_member()
+        x.random()
         y = space.create_member()
         for _ in range(2000):
             op.apply(x,y)
