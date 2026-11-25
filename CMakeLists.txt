@@ -81,7 +81,6 @@ target_compile_definitions(_quirk PRIVATE QUIRK_VERSION="${QUIRK_VERSION_TEXT}")
 target_link_libraries(_quirk PRIVATE ${CLEAN_SUNDANCE_LIBS})
 target_link_libraries(_quirk PRIVATE pybind11::module)
 target_link_libraries(_quirk PRIVATE pybind11::headers)
-target_link_libraries(_quirk PRIVATE Eigen3::Eigen)
 
 # Install to python source 
 install(TARGETS _quirk DESTINATION quirk)

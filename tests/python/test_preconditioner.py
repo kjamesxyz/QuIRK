@@ -11,3 +11,4 @@ class TestApply:
         I = sp.eye_array(64, format="csr")
         A = sp.random(64,64,density=0.2,format="csr",rng=rng)
     
+        

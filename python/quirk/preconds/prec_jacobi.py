@@ -9,7 +9,7 @@ class JacobiPreconditioner(Preconditioner):
         super().__init__(name="Jacobi Preconditioner", dtype=float, shape=A.shpae, **kwargs)
         self._A = A
 
-    def apply(self, vec, **kwargs):
+    def _apply_to(self, vec, **kwargs):
         diag = self.A.diagonal()
         recip = 1/diag 
         return vec*recip

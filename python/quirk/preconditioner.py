@@ -17,17 +17,11 @@ class Preconditioner(LinearOperator):
     def __init__(self, name="Untitled Preconditioner", dtype=None, shape=None, **kwargs):
         super().__init__(name, dtype, shape, **kwargs)
 
-    @classmethod
-    def as_precond(cls, A, name="Untitled Preconditioner"):
-        dtype = A.dtype
-        shape = A.shape
-        return cls(name, dtype, shape)
-
-    def _apply_to(self, vec, **kwargs):
-        return self._apply(vec,**kwargs)
+    def _apply(self, vec, **kwargs):
+        return self._apply_to(vec,**kwargs)
 
     @abstractmethod
-    def _apply(self, vec, **kwargs):
+    def _apply_to(self, vec, **kwargs):
         pass
 
 
