@@ -5,6 +5,8 @@ from .linalg import LinearOperator
 
 from .utils import NamedObject
 
+from . import _quirk
+
 class PreconditionerFactory(NamedObject, ABC):
     def __init__(self, name="Untitled Preconditioner Factory", **kwargs):
         super().__init(name, **kwargs)
@@ -23,6 +25,11 @@ class Preconditioner(LinearOperator):
     @abstractmethod
     def _apply_to(self, vec, **kwargs):
         pass
+
+    @classmethod
+    def from_op(cls, A):
+        return cls(name=f"Preconditioner built from {A.name}", dtype=A.dtype, shape=A.shape)
+    
 
 
 

@@ -29,4 +29,11 @@ void bind_QuirkyLinearOperator(py::module_& m){
         &qlop::apply,
         py::arg("x")
     );
+
+    m.def(
+        "wrap_qlop",
+        &quirk::buildFromQuIRK,
+        py::arg("op"), py::arg("domain"), py::arg("range"), py::arg("method") = "apply",
+        "wraps a Quirky LinearOperator as a Playa LinearOperator."
+    );
 }

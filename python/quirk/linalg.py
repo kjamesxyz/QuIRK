@@ -8,7 +8,7 @@ import numpy.linalg as npla
 
 from .utils import NamedObject
 from .utils import default_iterative_solver_settings
-# import _quirk
+import _quirk
 
 class LinearOperator(NamedObject, ABC):
     '''
@@ -23,15 +23,11 @@ class LinearOperator(NamedObject, ABC):
         self.dtype = dtype 
         self.shape = shape 
 
-    # def __add__(self, other_op):
-    #     A = self._handle 
-    #     B = other_op._handle 
-
-    def apply_to(self, vec):
+    def apply(self, vec):
         return self._apply_to(vec)
 
     @abstractmethod 
-    def _apply_to(self,vec):
+    def _apply(self,vec):
         '''
         Each individual LinearOperator must define its own matvec
         '''
@@ -45,7 +41,7 @@ class PlayaLinearOperator(LinearOperator):
         super().__init__(name, dtype, shape, **kwargs)
         self._plop = plop
 
-    def _apply_to(self,vec):
+    def _apply(self,vec):
         return self._plop.apply(vec)
 
     # def __add__(self, other_op):

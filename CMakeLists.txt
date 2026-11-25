@@ -71,6 +71,7 @@ pybind11_add_module(_quirk
     bindings/bind_tests.cpp
 
     src/py_linalg.cpp
+    src/py_operations.cpp
 )
 
 # Compile the definitions
