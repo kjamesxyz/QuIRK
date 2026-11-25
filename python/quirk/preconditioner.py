@@ -1,36 +1,41 @@
 #code for preconditioners
 from abc import ABC, abstractmethod
 
-from .linalg import LinearOperator
-
-from .utils import NamedObject
-
 from . import _quirk
+from .linalg import LinearOperator
+from .preconditioner_registry import build
 
-class PreconditionerFactory(NamedObject, ABC):
-    def __init__(self, name="Untitled Preconditioner Factory", **kwargs):
-        super().__init(name, **kwargs)
-        self.name = name 
+class Preconditioner: 
+    '''
+    Users will subclass this and describe their own apply() method. 
+    '''
 
-class Preconditioner(LinearOperator):
-    def __new__(cls, name="Untitled Preconditioner", dtype=None, shape=None, **kwargs):
-        return super().__new__(cls)
+    def __init__(self, A=None):
+        self._A = A
 
-    def __init__(self, name="Untitled Preconditioner", dtype=None, shape=None, **kwargs):
-        super().__init__(name, dtype, shape, **kwargs)
+    @property
+    def _handle(self):
+        return _quirk.wrap_qlop(self, self._A.range(), self._A.domain(), "apply")
 
-    def _apply(self, vec, **kwargs):
-        return self._apply_to(vec,**kwargs)
+    def apply(self, vec):
+        return self._apply(vec)
 
     @abstractmethod
-    def _apply_to(self, vec, **kwargs):
-        pass
-
-    @classmethod
-    def from_op(cls, A):
-        return cls(name=f"Preconditioner built from {A.name}", dtype=A.dtype, shape=A.shape)
-    
+    def _apply(self, vec):
+        pass 
 
 
+# Builds a handle for a Playa LinearOperator (plop)
+def build_precond_handle(name, plop, params=None):
+    A = LinearOperator._from_handle(plop)
+    precond = build(name, A, **(params or {}))
 
-    
+    if hasattr(precond, "_handle"):
+        return precond._handle 
+
+    if not callable(getattr(precond, "apply", None)):
+        raise TypeError(
+            f"The receipe for {name!r} returned {type(precond).__name__}, which has no apply() method."
+        )
+
+    return _quirk.wrap_qlop(precond, A.domain(), A.range(), "apply")

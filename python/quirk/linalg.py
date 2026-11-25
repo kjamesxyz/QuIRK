@@ -23,6 +23,10 @@ class LinearOperator(NamedObject, ABC):
         self.dtype = dtype 
         self.shape = shape 
 
+    @classmethod
+    def _from_handle(cls,plop):
+        return cls(name=plop.name, dtype=plop.dtype, shape=plop.shape)
+
     def apply(self, vec):
         return self._apply_to(vec)
 

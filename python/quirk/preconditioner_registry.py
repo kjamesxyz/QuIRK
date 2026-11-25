@@ -1,3 +1,6 @@
+from . import _quirk
+from .linalg import LinearOperator
+
 _PRECONDITIONER_REGISTRY = {}
 
 # Add a preconditioner to the registry
@@ -28,3 +31,18 @@ def _lookup(name):
 # Build a preconditioner of type name
 def build(name, **params):
     return _lookup(name)(**params)
+
+# 
+def build_handle(name, plop, params=None):
+    A = LinearOperator._from_handle(plop)
+    precond = build(name, A, **(params or {}))
+
+    if hasattr(precond, "_handle"):
+        return precond._handle 
+
+    if not callable(getattr(precond, "apply", None)):
+        raise TypeError(
+            f"The receipe for {name!r} returned {type(precond).__name__}, which has no apply() method."
+        )
+
+    return _quirk.wrap_qlop(precond, A.domain(), A.range(), "apply")
