@@ -51,7 +51,7 @@ set(CMAKE_INSTALL_RPATH "${Sundance_LIBRARY_DIRS}")
 find_package(pybind11 CONFIG REQUIRED)
 find_package(Python REQUIRED COMPONENTS Development)
 
-find_package(Eigen3 REQUIRED NO_MODULE)
+find_package(Catch2 3 REQUIRED)
 
 # Get project info from scikit
 if(DEFINED SKBUILD_PROJECT_VERSION)
@@ -59,6 +59,15 @@ if(DEFINED SKBUILD_PROJECT_VERSION)
 else()
     set(QUIRK_VERSION_TEXT "0.0.0-dev")
 endif()
+
+add_library(quirk_lib src/py_preconditioner.cpp)
+target_include_directories(quirk_lib PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_link_libraries(quirk_lib PUBLIC pybind11::module)
+target_link_libraries(quirk_lib PUBLIC pybind11::headers)
+target_link_libraries(quirk_lib PUBLIC pybind11::embed)
+target_compile_definitions(quirk_lib PUBLIC PLUGIN_FEATURE=1)
+
+
 
 include_directories(include/quirk)
 
@@ -68,20 +77,36 @@ pybind11_add_module(_quirk
     
     bindings/bind_playa.cpp
     bindings/bind_py_linalg.cpp
+    bindings/bind_py_operations.cpp
+    # bindings/bind_py_preconditioner.cpp
     bindings/bind_tests.cpp
 
     src/py_linalg.cpp
     src/py_operations.cpp
+    src/py_preconditioner.cpp
 )
-
-# Compile the definitions
-target_compile_definitions(_quirk PRIVATE QUIRK_VERSION="${QUIRK_VERSION_TEXT}")
-
 
 # Link everything to the source core
 target_link_libraries(_quirk PRIVATE ${CLEAN_SUNDANCE_LIBS})
 target_link_libraries(_quirk PRIVATE pybind11::module)
 target_link_libraries(_quirk PRIVATE pybind11::headers)
+target_link_libraries(_quirk PRIVATE quirk_lib)
+
+
+# Compile the definitions
+target_compile_definitions(_quirk PRIVATE QUIRK_VERSION="${QUIRK_VERSION_TEXT}")
+
+
+
+add_executable(quirk_tests tests/cpp/test_preconds.cpp)
+target_link_libraries(quirk_tests PRIVATE ${CLEAN_SUNDANCE_LIBS})
+target_link_libraries(quirk_tests PRIVATE pybind11::module)
+target_link_libraries(quirk_tests PRIVATE pybind11::headers)
+target_link_libraries(quirk_tests PRIVATE pybind11::embed)
+target_link_libraries(quirk_tests PRIVATE Catch2::Catch2WithMain)
+target_link_libraries(quirk_tests PRIVATE quirk_lib)
+
+add_test(NAME preconds COMMAND quirk_tests "[preconds]")
 
 # Install to python source 
 install(TARGETS _quirk DESTINATION quirk)

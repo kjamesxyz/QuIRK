@@ -38,7 +38,7 @@ namespace quirk {
                     throw std::runtime_error(
                         "QuIRK could not start Python or import quirk: \n" + error + 
                         "\nIs the virtual environment where quirk is installed active?"
-                    )
+                    );
                 }
             }
 
@@ -49,6 +49,6 @@ namespace quirk {
         
         private:
             pybind11::scoped_interpreter interpreter_;
-    }
+    };
 
 } // end namespace quirk

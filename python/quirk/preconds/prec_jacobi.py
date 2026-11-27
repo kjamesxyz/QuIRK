@@ -1,6 +1,10 @@
 #Jacobi (diagonal) preconditioner
 from ..preconditioner import Preconditioner
-from ..preconditioner_registry import register_preconditioner 
+from ..preconditioner_registry import register_preconditioner, register_preconditioner_factory
+
+@register_preconditioner_factory("Jacobi")
+def build_JacobiPreconditioner(A):
+    return JacobiPreconditioner(A)
 
 @register_preconditioner("Jacobi")
 class JacobiPreconditioner(Preconditioner):
@@ -12,3 +16,4 @@ class JacobiPreconditioner(Preconditioner):
         diag = self.A.diagonal()
         recip = 1/diag 
         return vec*recip
+

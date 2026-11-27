@@ -1,6 +1,3 @@
-from . import _quirk
-from .linalg import LinearOperator
-
 _PRECONDITIONER_REGISTRY = {}
 
 # Add a preconditioner to the registry
@@ -17,9 +14,13 @@ def _register(name, recipe):
     _PRECONDITIONER_REGISTRY[name] = recipe
     return recipe 
 
-# Users can register by simply adding a class decorator
+# Users can register specific preconditioners with a class decorator.
 def register_preconditioner(name):
     return lambda cls: _register(name, cls)
+
+# Users can register preconditioner factories with a class decorator.
+def register_preconditioner_factory(name):
+    return lambda fn: _register(name, fn)
 
 # Find a preconditioner
 def _lookup(name):
@@ -32,17 +33,4 @@ def _lookup(name):
 def build(name, **params):
     return _lookup(name)(**params)
 
-# 
-def build_handle(name, plop, params=None):
-    A = LinearOperator._from_handle(plop)
-    precond = build(name, A, **(params or {}))
 
-    if hasattr(precond, "_handle"):
-        return precond._handle 
-
-    if not callable(getattr(precond, "apply", None)):
-        raise TypeError(
-            f"The receipe for {name!r} returned {type(precond).__name__}, which has no apply() method."
-        )
-
-    return _quirk.wrap_qlop(precond, A.domain(), A.range(), "apply")

@@ -10,7 +10,7 @@ namespace py = pybind11;
 
 namespace quirk {
 
-// namespace {
+namespace {
     class PyApply : public Playa::LinearOpWithSpaces<double> {
         public: 
             PyApply(py::object obj, const Playa::VectorSpace<double>& domain, const Playa::VectorSpace<double>& range, const std::string& method) :
@@ -63,12 +63,12 @@ namespace quirk {
             std::string method_;    //Name of bound apply method used for readability in error messages
             py::object callable_;   //Actual bound method of user's python object.
     };
-// }// end anonymous namespace
+}// end anonymous namespace
 
-
-    // Public-facing "bridge"
     Playa::LinearOperator<double> buildFromQuIRK(py::object obj, const Playa::VectorSpace<double>& domain, const Playa::VectorSpace<double>& range, const std::string& method){
-        return Teuchos::rcp(new PyApply(std::move(obj), domain, range, method));
+        Teuchos::RCP<Playa::LinearOperatorBase<double>> impl = Teuchos::rcp(new PyApply(std::move(obj), domain, range, method));
+        return Playa::LinearOperator<double>(impl);
     }
+
 
 } // end namespace quirk

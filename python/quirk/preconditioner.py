@@ -10,12 +10,12 @@ class Preconditioner:
     Users will subclass this and describe their own apply() method. 
     '''
 
-    def __init__(self, A=None):
+    def __init__(self, name="Unnamed preconditioner", A=None):
         self._A = A
 
     @property
     def _handle(self):
-        return _quirk.wrap_qlop(self, self._A.range(), self._A.domain(), "apply")
+        return _quirk.wrapQuirkyLinearOperator(self, self._A.range(), self._A.domain(), "apply")
 
     def apply(self, vec):
         return self._apply(vec)
@@ -25,7 +25,7 @@ class Preconditioner:
         pass 
 
 
-# Builds a handle for a Playa LinearOperator (plop)
+# Build the preconditioner for a Playa LinearOperator (plop)
 def build_precond_handle(name, plop, params=None):
     A = LinearOperator._from_handle(plop)
     precond = build(name, A, **(params or {}))

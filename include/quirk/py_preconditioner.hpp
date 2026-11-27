@@ -4,6 +4,9 @@
 
 #include "PlayaPreconditionerFactory.hpp"
 
+namespace py = pybind11;
+
 namespace quirk {
-    Playa::PreconditionerFactory<double> buildFromQuIRK(const std::string& name, pybind11::dict params = pybind11::dict());
+    Playa::PreconditionerFactory<double> wrapQuirkyPreconditionerFactory(const std::string& name, const py::dict& params);
+    Playa::PreconditionerFactory<double> wrapQuirkyPreconditionerFactory(const std::string& name);
 }
