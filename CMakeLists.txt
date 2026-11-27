@@ -5,6 +5,8 @@ project(quirk LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+include(CTest)
+
 #Configuring Sundance/Trilinos
 set(TRILINOS_ROOT_DIR /home/kjames13/Code/TTUTrilinos/BUILDS/OPT) #USERS CHANGE THIS
 include("${TRILINOS_ROOT_DIR}/lib/cmake/Sundance/SundanceConfig.cmake")
@@ -60,7 +62,10 @@ else()
     set(QUIRK_VERSION_TEXT "0.0.0-dev")
 endif()
 
-add_library(quirk_lib src/py_preconditioner.cpp)
+add_library(quirk_lib 
+    src/py_preconditioner.cpp
+    src/py_operations.cpp
+)
 target_include_directories(quirk_lib PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_link_libraries(quirk_lib PUBLIC pybind11::module)
 target_link_libraries(quirk_lib PUBLIC pybind11::headers)
@@ -78,7 +83,7 @@ pybind11_add_module(_quirk
     bindings/bind_playa.cpp
     bindings/bind_py_linalg.cpp
     bindings/bind_py_operations.cpp
-    # bindings/bind_py_preconditioner.cpp
+    bindings/bind_py_preconditioner.cpp
     bindings/bind_tests.cpp
 
     src/py_linalg.cpp
@@ -97,7 +102,6 @@ target_link_libraries(_quirk PRIVATE quirk_lib)
 target_compile_definitions(_quirk PRIVATE QUIRK_VERSION="${QUIRK_VERSION_TEXT}")
 
 
-
 add_executable(quirk_tests tests/cpp/test_preconds.cpp)
 target_link_libraries(quirk_tests PRIVATE ${CLEAN_SUNDANCE_LIBS})
 target_link_libraries(quirk_tests PRIVATE pybind11::module)
@@ -106,7 +110,7 @@ target_link_libraries(quirk_tests PRIVATE pybind11::embed)
 target_link_libraries(quirk_tests PRIVATE Catch2::Catch2WithMain)
 target_link_libraries(quirk_tests PRIVATE quirk_lib)
 
-add_test(NAME preconds COMMAND quirk_tests "[preconds]")
+add_test(NAME preconds COMMAND quirk_tests)
 
 # Install to python source 
 install(TARGETS _quirk DESTINATION quirk)

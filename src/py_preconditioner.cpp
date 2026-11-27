@@ -24,8 +24,8 @@ namespace quirk {
                         // Take the scope lock
                         py::gil_scoped_acquire gil;
                         try {
-                            entry_ = py::module_::import("quirk._entry").attr("build_preconditioner_handle");
-                            py::module_::import("quirk.registry").attr("lookup")(name_);
+                            entry_ = py::module_::import("quirk.preconditioner").attr("build_precond_from_handle");
+                            py::module_::import("quirk.preconditioner_registry").attr("build_preconditioner")(name_);
                         } catch(py::error_already_set& e){
                             error = e.what();
                             

@@ -36,7 +36,7 @@ namespace {
     }
 
     // Helper for measuring errors
-    double distance(const Playa::Vector<double>& u, const Playa::Vector<double>& v) {
+    double abs_err(const Playa::Vector<double>& u, const Playa::Vector<double>& v) {
         Playa::Vector<double> diff = u.copy();
         diff.update(-1.0, v, 1.0);
         return diff.norm2();
@@ -48,7 +48,27 @@ TEST_CASE("QuIRK's IdentityPreconditioner test suite.", "[preconds]"){
     // Make sure Python is running
     ensureRuntime();
 
+    // Build vector space with helper.
     Playa::VectorSpace<double> space = makeTestSpace(8);
+    // Playa's native identity operator.
     Playa::LinearOperator<double> PlayaI = Playa::identityOperator<double>(space);
+
+    // Build a preconditioner factory from QuIRK code.
     Playa::PreconditionerFactory<double> QuirkyIFactory = quirk::wrapQuirkyPreconditionerFactory("identity");
+    // Use Quirky preconditioner factory to build a preconditioner.
+    Playa::Preconditioner<double> QuirkyP = QuirkyIFactory.createPreconditioner(PlayaI);
+    // Grap the LinearOperator out of the preconditioner.
+    Playa::LinearOperator<double> qlop = QuirkyP.right();
+
+
+    // Let's test.
+    Playa::Vector<double> x = space.createMember();
+    x.randomize();
+
+    Playa::Vector<double> y = space.createMember();
+    y.setToConstant(42.0);
+
+    qlop.apply(x,y);
+    // If y has been overwritten properly, it will be x.
+    REQUIRE(abs_err(x,y)==0.0);
 }

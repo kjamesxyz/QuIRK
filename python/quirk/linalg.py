@@ -8,46 +8,70 @@ import numpy.linalg as npla
 
 from .utils import NamedObject
 from .utils import default_iterative_solver_settings
-import _quirk
+import quirk
 
-class LinearOperator(NamedObject, ABC):
+class LinearOperator:
     '''
-    Base class for all QuIRK LinearOperators
+    Useres will subclass this and describe their own apply() method.
     '''
-    def __new__(cls, **kwargs):
-        return super(LinearOperator, cls).__new__(cls)
+    def __init__(self, name="Unnamed linear operator", A=None):
+        self._A = A
 
-    def __init__(self, name="Unnamed LinearOperator", dtype=None, shape=None, **kwargs):
-        super().__init__(name, **kwargs)
-        self.name = name 
-        self.dtype = dtype 
-        self.shape = shape 
-
-    @classmethod
-    def _from_handle(cls,plop):
-        return cls(name=plop.name, dtype=plop.dtype, shape=plop.shape)
+    @property
+    def _handle(self):
+        return quirk.wrap_plop(self, self.domain(), self.range(), "apply")
 
     def apply(self, vec):
-        return self._apply_to(vec)
+        return self._apply(vec)
 
-    @abstractmethod 
-    def _apply(self,vec):
-        '''
-        Each individual LinearOperator must define its own matvec
-        '''
+    @abstractmethod
+    def _apply(self, vec):
         pass
 
-class PlayaLinearOperator(LinearOperator):
-    def __new__(cls, plop, **kwargs):
-        return super(PlayaLinearOperator, cls).__new__(cls)
+    
+# class LinearOperator(NamedObject, ABC):
+#     '''
+#     Base class for all QuIRK LinearOperators
+#     '''
+#     def __new__(cls, name, dtype, shape, **kwargs):
+#         return super(LinearOperator, cls).__new__(cls)
 
-    def __init__(self, plop, name="Unnamed LinearOperator from Playa", dtype=None, shape=None, **kwargs):
-        super().__init__(name, dtype, shape, **kwargs)
-        self._plop = plop
+#     def __init__(self, name="Unnamed LinearOperator", dtype=None, shape=None, **kwargs):
+#         super().__init__(name, **kwargs)
+#         self.name = name 
+#         self.dtype = dtype 
+#         self.shape = shape 
 
-    def _apply(self,vec):
-        return self._plop.apply(vec)
+#     @classmethod
+#     def _from_handle(cls,plop):
+#         return cls("Untitled plop", float, plop.shape)
 
-    # def __add__(self, other_op):
-    #     sum_plop = _quirk.add_plops(self._plop, other_op._plop)
-    #     return PlayaLinearOperator(sum_plop)
+
+#     # @classmethod
+#     # def _from_handle(cls, plop):
+#     #     return cls("Unnamed plop", "double", (plop.domain().dim(), plop.range.dim()))
+
+#     def apply(self, vec):
+#         return self._apply_to(vec)
+
+#     @abstractmethod 
+#     def _apply(self,vec):
+#         '''
+#         Each individual LinearOperator must define its own matvec
+#         '''
+#         pass
+
+# class PlayaLinearOperator(LinearOperator):
+#     def __new__(cls, plop, **kwargs):
+#         return super(PlayaLinearOperator, cls).__new__(cls)
+
+#     def __init__(self, plop, name="Unnamed LinearOperator from Playa", dtype=None, shape=None, **kwargs):
+#         super().__init__(name, dtype, shape, **kwargs)
+#         self._plop = plop
+
+#     def _apply(self,vec):
+#         return self._plop.apply(vec)
+
+#     # def __add__(self, other_op):
+#     #     sum_plop = _quirk.add_plops(self._plop, other_op._plop)
+#     #     return PlayaLinearOperator(sum_plop)

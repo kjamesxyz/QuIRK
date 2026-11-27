@@ -11,5 +11,5 @@ namespace quirk{
     Playa::LinearOperator<double> wrapQuirkyLinearOperator(py::object qlop,
                                                 const Playa::VectorSpace<double>& domain,
                                                 const Playa::VectorSpace<double>& range,
-                                                const std::string& method="apply");
+                                                const std::string& method);
 }

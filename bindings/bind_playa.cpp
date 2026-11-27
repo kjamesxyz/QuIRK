@@ -30,11 +30,13 @@ void bind_Playa_LinearOperator(py::module_& m){
             },
             py::arg("x"), py::arg("y"),
             py::call_guard<py::gil_scoped_release>()
+        )
+        .def_property_readonly(
+            "shape",
+            [](const Playa::LinearOperator<double>& A){
+                return (A.domain().dim(), A.range().dim());
+            }
         );
-    // .def("domain", &Playa::LinearOperator<double>::domain)
-        // .def("range", &Playa::LinearOperator<double>::range)
-        // .def("apply", &Playa::LinearOperator<double>::apply)
-        // .def("apply_transpose", &Playa::LinearOperator<double>::applyTranspose);
 }
 
 // Binding VectorSpace to quirk._quirk._PlayaVectorSpace
@@ -54,7 +56,7 @@ void bind_Playa_VectorSpace(py::module_& m){
 void bind_Playa_Vector(py::module_& m){
     py::class_<Playa::Vector<double>>(m, "_PlayaVector")
         .def(
-            "random",
+            "randomize",
             [](Playa::Vector<double>& v) {v.randomize();}, 
             "Generate a random vector"
         )
@@ -97,7 +99,7 @@ void bind_Playa_operations(py::module_& m){
 
 void bind_Playa_operators(py::module_& m){
     m.def(
-        "build_identity", 
+        "build_Playa_identity", 
         [](const Playa::VectorSpace<double>& vecSpace){
             return Playa::identityOperator<double>(vecSpace);
         },

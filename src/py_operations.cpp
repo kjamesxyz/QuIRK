@@ -13,9 +13,9 @@ namespace quirk {
 namespace {
     class PyApply : public Playa::LinearOpWithSpaces<double> {
         public: 
-            PyApply(py::object obj, const Playa::VectorSpace<double>& domain, const Playa::VectorSpace<double>& range, const std::string& method) :
+            PyApply(py::object qlop, const Playa::VectorSpace<double>& domain, const Playa::VectorSpace<double>& range, const std::string& method) :
                 Playa::LinearOpWithSpaces<double>(domain, range), 
-                obj_(std::move(obj)),
+                obj_(std::move(qlop)),
                 method_(method){
                     // Take Python's scope lock
                     py::gil_scoped_acquire gil;
@@ -65,8 +65,8 @@ namespace {
     };
 }// end anonymous namespace
 
-    Playa::LinearOperator<double> buildFromQuIRK(py::object obj, const Playa::VectorSpace<double>& domain, const Playa::VectorSpace<double>& range, const std::string& method){
-        Teuchos::RCP<Playa::LinearOperatorBase<double>> impl = Teuchos::rcp(new PyApply(std::move(obj), domain, range, method));
+    Playa::LinearOperator<double> wrapQuirkyLinearOperator(py::object qlop, const Playa::VectorSpace<double>& domain, const Playa::VectorSpace<double>& range, const std::string& method){
+        Teuchos::RCP<Playa::LinearOperatorBase<double>> impl = Teuchos::rcp(new PyApply(std::move(qlop), domain, range, method));
         return Playa::LinearOperator<double>(impl);
     }
 
