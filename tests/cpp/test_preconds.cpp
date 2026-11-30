@@ -72,3 +72,35 @@ TEST_CASE("QuIRK's IdentityPreconditioner test suite.", "[preconds]"){
     // If y has been overwritten properly, it will be x.
     REQUIRE(abs_err(x,y)==0.0);
 }
+
+TEST_CASE("QuIRK's JacobiPreconditioner test suite", "[preconds]"){
+    // Make sure Python is running
+    ensureRuntime();
+
+    // Build vector space with helper.
+    Playa::VectorSpace<double> space = makeTestSpace(8);
+
+    // Building a plop to give as a parameter
+    Playa::LinearOperator<double> PlayaI = Playa::identityOperator<double>(space);
+    py::dict params; 
+    params["A"] = PlayaI;
+
+
+    // Build a preconditioner factory from QuIRK code.
+    Playa::PreconditionerFactory<double> QuirkyJFactory = quirk::wrapQuirkyPreconditionerFactory("Jacobi");
+    // Use Quirky preconditioner factory to build a preconditioner.
+    Playa::Preconditioner<double> QuirkyP = QuirkyJFactory.createPreconditioner(PlayaI);
+    // Extract the LinearOperator
+    Playa::LinearOperator<double> qlop = QuirkyP.right();
+
+
+
+    // Let's test.
+    Playa::Vector<double> x = space.createMember();
+    x.randomize();
+
+    Playa::Vector<double> y = space.createMember();
+    y.setToConstant(42.0);
+
+
+}

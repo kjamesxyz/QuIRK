@@ -66,7 +66,7 @@ add_library(quirk_lib
     src/py_preconditioner.cpp
     src/py_operations.cpp
 )
-target_include_directories(quirk_lib PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_include_directories(quirk_lib PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include/quirk)
 target_link_libraries(quirk_lib PUBLIC pybind11::module)
 target_link_libraries(quirk_lib PUBLIC pybind11::headers)
 target_link_libraries(quirk_lib PUBLIC pybind11::embed)
@@ -74,7 +74,7 @@ target_compile_definitions(quirk_lib PUBLIC PLUGIN_FEATURE=1)
 
 
 
-include_directories(include/quirk)
+
 
 # Assemble the python module
 pybind11_add_module(_quirk
