@@ -1,6 +1,6 @@
 #include <pybind11/pybind11.h>
 
-#include "py_preconditioner.hpp"
+#include "quirk/tramp_preconditioner.hpp"
 
 #include "PlayaGenericRightPreconditioner.hpp"
 #include "PlayaLinearOperatorDecl.hpp"
@@ -15,29 +15,31 @@ namespace quirk {
     namespace { 
         using Teuchos::rcp;
 
+        // Helper class to convert native python QuIRK PreconditionerFactories into Playa PreconditionerFactories
         class QuirkyPreconditionerFactory : public Playa::PreconditionerFactoryBase<double> {
             public:
-                QuirkyPreconditionerFactory(std::string name, const py::dict& params) : name_(std::move(name)), params_(params) {
+                QuirkyPreconditionerFactory(const std::string& name, const py::dict& params) : name_(std::move(name)), params_(params) {
                     // Collect python errors
                     std::string error;
                     {
                         // Take the scope lock
                         py::gil_scoped_acquire gil;
                         try {
-                            entry_ = py::module_::import("quirk.preconditioner").attr("build_precond_from_handle");
-                            py::module_::import("quirk.preconditioner_registry").attr("build_preconditioner")(name_);
+                            build_ = py::module_::import("quirk.preconditioner").attr("build_precond_from_handle");
+                            py::module_::import("quirk.preconditioner_registry").attr("build_preconditioner_factory");
+                            py::module_::import("quirk.preconditioner_registry").attr("build_preconditioner");
                         } catch(py::error_already_set& e){
                             error = e.what();
                             
                             // Hold lock for error message
-                            entry_ = py::object();
+                            build_ = py::object();
                             params_ = py::dict();
                         }
                     }
 
                     // Throw as C++ error
                     if (!error.empty()) {
-                        throw std::runtime_error("QuIRK cannot create a preconditioner factory '" + name_ + "': \n" + error);
+                        throw std::runtime_error("QuIRK cannot create a preconditioner factory with name " + name_ + ": \n" + error);
                     }
                 }
 
@@ -45,10 +47,10 @@ namespace quirk {
                     if (Py_IsInitialized()){
                         // Take the scope lock and drop references.
                         py::gil_scoped_acquire gil;
-                        entry_ = py::object();
+                        build_ = py::object();
                         params_ = py::dict();
                     } else {
-                        entry_.release();
+                        build_.release();
                         params_.release();
                     }
                 }
@@ -60,7 +62,9 @@ namespace quirk {
                         // Take scope lock
                         py::gil_scoped_acquire gil;
                         try{
-                            py::object result = entry_(name_, A, params_);
+                            py::module_::import("quirk.preconds.prec_identity");
+                            py::module_::import("quirk.preconds.prec_jacobi");
+                            py::object result = build_(name_, A, params_);
 
                             rtn = py::cast<Playa::LinearOperator<double>>(result);
                         } catch (py::error_already_set& e){
@@ -86,22 +90,25 @@ namespace quirk {
             private:
                 std::string name_;  // registry name
                 py::dict params_;   // keyword arguments for Python recipe
-                py::object entry_;  // handle
+                py::object build_;  // handle
 
         };
 
     } // end namespace anonymous
 
-    Playa::PreconditionerFactory<double> wrapQuirkyPreconditionerFactory(const std::string& name, const py::dict& params) {
+
+    // User-level function to get a PreconditionerFactory from QuIRK
+    __attribute__((visibility("default")))
+    Playa::PreconditionerFactory<double> getPreconditionerFactory(const std::string& name, const py::dict& params) {
         Teuchos::RCP<Playa::PreconditionerFactoryBase<double>> impl = Teuchos::rcp(new QuirkyPreconditionerFactory(name, std::move(params)));
         return Playa::PreconditionerFactory<double>(impl);
     }
 
-    Playa::PreconditionerFactory<double> wrapQuirkyPreconditionerFactory(const std::string& name) {
+    Playa::PreconditionerFactory<double> getPreconditionerFactory(const std::string& name) {
         // Take scope lock so we can make an empty dictionary
         py::gil_scoped_acquire gil;
         py::dict noParams;
-        return wrapQuirkyPreconditionerFactory(name, noParams);
+        return getPreconditionerFactory(name, noParams);
     }
 
 

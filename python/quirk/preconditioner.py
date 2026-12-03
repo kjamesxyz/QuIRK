@@ -28,8 +28,8 @@ class Preconditioner:
 
 
 # Build the preconditioner for a Playa LinearOperator (plop)
-def get_precond_handle(name, plop, params=dict):
-    A = quirk._quirk.wrap_plop(plop, plop.domain(), plop.range(), "apply")
+def build_precond_from_handle(name, plop, params=dict):
+    A = LinearOperator._from_plop(plop)
     precond = build_preconditioner(name=name, A=A, params=params)
 
     if hasattr(precond, "_handle"):
@@ -40,4 +40,4 @@ def get_precond_handle(name, plop, params=dict):
             f"The receipe for {name!r} returned {type(precond).__name__}, which has no apply() method."
         )
 
-    return quirk.wrap_qlop(precond, A.domain(), A.range(), "apply")
+    return quirk.wrap_plop(precond, plop.domain(), plop.range(), "apply")

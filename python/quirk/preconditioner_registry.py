@@ -61,7 +61,7 @@ def _lookup_preconditioner_factory(name):
     try:
         return _PRECONDITIONER_FACTORY_REGISTRY[name]
     except KeyError:
-        raise ValueError(f"Unknown preconditioner factory {name!r}.") from None 
+        raise ValueError(f"Unknown preconditioner factory {name}.") from None 
 
 # Build a preconditioner of type name
 def build_preconditioner_factory(name, **params):

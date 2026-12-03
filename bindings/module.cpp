@@ -9,7 +9,7 @@ void bind_Playa_LinearOperator(py::module_&);
 void bind_Playa_VectorSpace(py::module_&);
 void bind_Playa_Vector(py::module_&);
 
-void bind_QuirkyLinearOperator(py::module_&);
+// void bind_QuirkyLinearOperator(py::module_&);
 void bind_PyApply(py::module_&);
 void bind_QuirkyPreconditioners(py::module_&);
 
@@ -24,7 +24,7 @@ PYBIND11_MODULE(_quirk, m){
     bind_Playa_VectorSpace(m);
     bind_Playa_Vector(m);
 
-    bind_QuirkyLinearOperator(m);
+    // bind_QuirkyLinearOperator(m);
     bind_PyApply(m);
     bind_QuirkyPreconditioners(m);
     

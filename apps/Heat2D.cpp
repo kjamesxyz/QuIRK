@@ -7,6 +7,8 @@
 #include <pybind11/pybind11.h>
 #include <pybind11/embed.h>
 
+#include <quirk/quirk.hpp>
+
 #include "Sundance.hpp"
 
 namespace py = pybind11;
@@ -91,6 +93,12 @@ int main(int argc, char** argv){
         /* Construct linear problem */
         Expr uNext = copyDiscreteFunction(uPrev);
         LinearProblem prob(mesh, heat, bc, v, u, vecType);
+        LinearOperator<double> sop = prob.getOperator();
+        py::dict params;
+        // params["A"] = sop;
+
+        Playa::PreconditionerFactory<double> QuirkyIFactory = quirk::getPreconditionerFactory("identity");
+        Playa::Preconditioner<double> QuirkyP = QuirkyIFactory.createPreconditioner(sop);
 
 
     } catch (std::exception& e){

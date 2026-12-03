@@ -1,16 +1,12 @@
 #include <catch2/catch_test_macros.hpp>
 #include <pybind11/embed.h>
+#include <quirk_headers/quirk.hpp>
 
 #include "PlayaLinearOperatorDecl.hpp"
 #include "PlayaPreconditionerFactory.hpp"
 #include "PlayaSimpleIdentityOpDecl.hpp"
 #include "PlayaVectorDecl.hpp"
 
-#include "py_linalg.hpp"
-#include "py_operations.hpp"
-#include "py_preconditioner.hpp"
-#include "py_runtime.hpp"
-#include "utils_testing.hpp"
 
 namespace py = pybind11;
 
@@ -54,7 +50,7 @@ TEST_CASE("QuIRK's IdentityPreconditioner test suite.", "[preconds]"){
     Playa::LinearOperator<double> PlayaI = Playa::identityOperator<double>(space);
 
     // Build a preconditioner factory from QuIRK code.
-    Playa::PreconditionerFactory<double> QuirkyIFactory = quirk::wrapQuirkyPreconditionerFactory("identity");
+    Playa::PreconditionerFactory<double> QuirkyIFactory = quirk::getPreconditionerFactory("identity");
     // Use Quirky preconditioner factory to build a preconditioner.
     Playa::Preconditioner<double> QuirkyP = QuirkyIFactory.createPreconditioner(PlayaI);
     // Grap the LinearOperator out of the preconditioner.
@@ -87,12 +83,11 @@ TEST_CASE("QuIRK's JacobiPreconditioner test suite", "[preconds]"){
 
 
     // Build a preconditioner factory from QuIRK code.
-    Playa::PreconditionerFactory<double> QuirkyJFactory = quirk::wrapQuirkyPreconditionerFactory("Jacobi");
+    Playa::PreconditionerFactory<double> QuirkyJFactory = quirk::getPreconditionerFactory("Jacobi");
     // Use Quirky preconditioner factory to build a preconditioner.
     Playa::Preconditioner<double> QuirkyP = QuirkyJFactory.createPreconditioner(PlayaI);
     // Extract the LinearOperator
     Playa::LinearOperator<double> qlop = QuirkyP.right();
-
 
 
     // Let's test.
@@ -102,5 +97,6 @@ TEST_CASE("QuIRK's JacobiPreconditioner test suite", "[preconds]"){
     Playa::Vector<double> y = space.createMember();
     y.setToConstant(42.0);
 
-
+    qlop.apply(x,y);
+    REQUIRE(abs_err(x,y) == 0.0);
 }

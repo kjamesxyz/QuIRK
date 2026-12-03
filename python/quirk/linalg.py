@@ -21,6 +21,11 @@ class LinearOperator:
     def _handle(self):
         return quirk.wrap_plop(self, self.domain(), self.range(), "apply")
 
+    @classmethod
+    def _from_plop(cls, plop):
+        A = quirk.wrap_plop(plop, plop.domain(), plop.range(), "apply")
+        return cls(name="Quirky LinearOperator wrapped from Playa.", A=A)
+
     def apply(self, vec):
         return self._apply(vec)
 

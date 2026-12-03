@@ -1,4 +1,3 @@
-// header to start only one embedded interpreter.
 #pragma once 
 
 #include <pybind11/embed.h>

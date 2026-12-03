@@ -1,7 +1,7 @@
 #include <pybind11/pybind11.h>
 
 #include "PlayaLinearOperatorDecl.hpp"
-#include "py_linalg.hpp"
+#include "quirk/tramp_linalg.hpp"
 
 namespace py = pybind11;
 using qlop = quirk::QuirkyLinearOperator;

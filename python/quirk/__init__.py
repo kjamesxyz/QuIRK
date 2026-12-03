@@ -1,13 +1,18 @@
-from .linalg import *
-from .preconditioner import *
-from .utils import *
-
-from .linops.linop_zero import *
-
-from .preconds.prec_identity import *
-from .preconds.prec_jacobi import *
-
+from ._quirk import *
+from .preconds import *
 from .preconditioner_registry import *
+
+
+# from .linalg import *
+# from .preconditioner import *
+# from .utils import *
+
+# from .linops.linop_zero import *
+
+# from .preconds.prec_identity import *
+# from .preconds.prec_jacobi import *
+
+# from .preconditioner_registry import *
 
 # from . import _quirk 
 

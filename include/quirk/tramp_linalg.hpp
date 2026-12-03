@@ -10,6 +10,8 @@
 namespace py = pybind11;
 
 namespace quirk {
+
+    // Helper class to convert 
     class QuirkyLinearOperator{
         public:
             explicit QuirkyLinearOperator(Playa::LinearOperator<double> op);
