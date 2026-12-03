@@ -1,4 +1,2 @@
-.venvquirk
-build
-quirk.egg-info
-Testing
+.venvquirk/
+build/
