@@ -1,3 +1,0 @@
-<Preconditioner>
-  <Parameter name="Type" type="string" value="QuIRK" />
-</Preconditioner>
