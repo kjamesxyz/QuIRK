@@ -10,6 +10,8 @@
 #include <quirk/quirk.hpp>
 
 #include "Sundance.hpp"
+#include "Teuchos_ParameterList.hpp"
+#include "Teuchos_ParameterXMLFileReader.hpp"
 
 namespace py = pybind11;
 using namespace Sundance;
@@ -94,11 +96,30 @@ int main(int argc, char** argv){
         Expr uNext = copyDiscreteFunction(uPrev);
         LinearProblem prob(mesh, heat, bc, v, u, vecType);
         LinearOperator<double> sop = prob.getOperator();
-        py::dict params;
+        // py::dict params;
         // params["A"] = sop;
 
         Playa::PreconditionerFactory<double> QuirkyIFactory = quirk::getPreconditionerFactory("identity");
         Playa::Preconditioner<double> QuirkyP = QuirkyIFactory.createPreconditioner(sop);
+
+        // Playa::FGMRESSettings settings;
+        // Playa::FGMRESSolver solver = Playa::FGMRESSolver(settings);
+        // solver.setUserPrec(QuirkyIFactory);
+
+        Teuchos::ParameterXMLFileReader reader("quirk_gmres.xml");
+        Teuchos::ParameterList solverParams = reader.getParameters();
+        Teuchos::ParameterList innerSolverParams = solverParams.sublist("Inner Solve");
+        Teuchos::ParameterList outerSolverParams = solverParams.sublist("Outer Solve");
+        Playa::LinearSolver<double> innerSolver = Playa::LinearSolverBuilder::createSolver(innerSolverParams);
+        Playa::LinearSolver<double> outerSolver = Playa::LinearSolverBuilder::createSolver(outerSolverParams);
+        outerSolver.setUserPrec(sop, innerSolver);
+        LinearOperator<double> sopInv = inverse(sop, outerSolver);
+
+        // Teuchos::ParameterList params = new PreconditionerSettingsBase();
+        // Playa::FGMRESSettings(params) settings;
+        // Playa::FGMRESSolver(settings, "FGMRES") gmres;
+
+        
 
         
 

@@ -33,6 +33,7 @@ class LinearOperator:
     def _apply(self, vec):
         pass
 
+
     
 # class LinearOperator(NamedObject, ABC):
 #     '''

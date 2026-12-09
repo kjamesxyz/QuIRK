@@ -36,6 +36,12 @@ void bind_Playa_LinearOperator(py::module_& m){
             [](const Playa::LinearOperator<double>& A){
                 return (A.domain().dim(), A.range().dim());
             }
+        )
+        .def(
+            "matrix",
+            [](Playa::LinearOperator<double>& A){
+                return A.matrix();
+            }
         );
 }
 

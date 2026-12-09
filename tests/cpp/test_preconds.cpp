@@ -1,8 +1,13 @@
 #include <catch2/catch_test_macros.hpp>
 #include <pybind11/embed.h>
-#include <quirk_headers/quirk.hpp>
 
+#include "quirk/quirk.hpp"
+
+#include "Teuchos_ParameterList.hpp"
+#include "Teuchos_ParameterXMLFileReader.hpp"
 #include "PlayaLinearOperatorDecl.hpp"
+#include "PlayaLinearSolverBuilder.hpp"
+#include "PlayaMatrixLaplacian1D.hpp"
 #include "PlayaPreconditionerFactory.hpp"
 #include "PlayaSimpleIdentityOpDecl.hpp"
 #include "PlayaVectorDecl.hpp"
@@ -56,6 +61,8 @@ TEST_CASE("QuIRK's IdentityPreconditioner test suite.", "[preconds]"){
     // Grap the LinearOperator out of the preconditioner.
     Playa::LinearOperator<double> qlop = QuirkyP.right();
 
+    Teuchos::RCP<Playa::LoadableMatrix<double>> qmat = qlop.matrix();
+
 
     // Let's test.
     Playa::Vector<double> x = space.createMember();
@@ -67,6 +74,14 @@ TEST_CASE("QuIRK's IdentityPreconditioner test suite.", "[preconds]"){
     qlop.apply(x,y);
     // If y has been overwritten properly, it will be x.
     REQUIRE(abs_err(x,y)==0.0);
+
+    // Teuchos::ParameterXMLFileReader reader("../../quirk_gmres.xml");
+    // Teuchos::ParameterList solverParams = reader.getParameters();
+    // Teuchos::ParameterList innerSolverParams = solverParams.sublist("Inner Solve");
+    // Teuchos::ParameterList outerSolverParams = solverParams.sublist("Outer Solve");
+    // Playa::LinearSolver<double> innerSolver = Playa::LinearSolverBuilder::createSolver(innerSolverParams);
+    // Playa::LinearSolver<double> outerSolver = Playa::LinearSolverBuilder::createSolver(outerSolverParams);
+    // outerSolver.setUserPrec(PlayaI, innerSolver);
 }
 
 TEST_CASE("QuIRK's JacobiPreconditioner test suite", "[preconds]"){
@@ -83,7 +98,7 @@ TEST_CASE("QuIRK's JacobiPreconditioner test suite", "[preconds]"){
 
 
     // Build a preconditioner factory from QuIRK code.
-    Playa::PreconditionerFactory<double> QuirkyJFactory = quirk::getPreconditionerFactory("Jacobi");
+    Playa::PreconditionerFactory<double> QuirkyJFactory = quirk::getPreconditionerFactory("Jacobi", params);
     // Use Quirky preconditioner factory to build a preconditioner.
     Playa::Preconditioner<double> QuirkyP = QuirkyJFactory.createPreconditioner(PlayaI);
     // Extract the LinearOperator

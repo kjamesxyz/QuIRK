@@ -1,9 +1,11 @@
 #code for preconditioners
-from abc import ABC, abstractmethod
+from abc import abstractmethod
+import xml.etree.ElementTree as ET 
 
 import quirk
 from .linalg import LinearOperator
 from .preconditioner_registry import build_preconditioner
+from .parameter_list import *
 
 class Preconditioner: 
     '''
@@ -18,12 +20,19 @@ class Preconditioner:
     @property
     def _handle(self):
         return quirk._quirk.wrap_precond(self._A, self._A.domain(), self._A.range(), "apply")
-
-    def apply(self, vec):
-        return self._apply(vec)
+    
+    def get_parameter_list(self):
+        return _get_parameter_list()
 
     @abstractmethod
-    def _apply(self, vec):
+    def _get_parameter_list(self):
+        pass 
+
+    def apply(self, vec, **kwargs):
+        return self._apply(vec, **kwargs)
+
+    @abstractmethod
+    def _apply(self, vec, **kwargs):
         pass 
 
 
