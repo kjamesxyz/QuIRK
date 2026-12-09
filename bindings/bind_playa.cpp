@@ -1,6 +1,7 @@
 // registers Playa objects 
 #include <pybind11/pybind11.h>
 
+#include "PlayaDenseSerialMatrix.hpp"
 #include "PlayaLinearOperatorDecl.hpp"
 #include "PlayaSimpleAddedOpDecl.hpp"
 #include "PlayaSimpleIdentityOpDecl.hpp"
@@ -41,6 +42,19 @@ void bind_Playa_LinearOperator(py::module_& m){
             "matrix",
             [](Playa::LinearOperator<double>& A){
                 return A.matrix();
+            }
+        );
+}
+
+void bind_Playa_Matrix(py::module_& m){
+    py::class_<Playa::DenseSerialMatrix>(m, "_PlayaDenseSerialMatrix")
+        .def(
+            py::init<const Playa::VectorSpace<double>&, const Playa::VectorSpace<double>&>()
+        )
+        .def(
+            "apply",
+            [](const Playa::DenseSerialMatrix& A, const Playa::Vector<double>& in, Playa::Vector<double> out){
+                return A.apply()
             }
         );
 }
