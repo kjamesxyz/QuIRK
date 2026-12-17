@@ -71,6 +71,31 @@ TEST_CASE("QuIRK's IdentityPreconditioner test suite.", "[preconds]"){
     
 }
 
+TEST_CASE("QuIRK's JacobiPreconditioner test suite.", "[preconds]"){
+    ensureRuntime();
+    Playa::VectorSpace<double> space = makeTestSpace(8);
+    Playa::LinearOperator<double> PlayaI = Playa::identityOperator<double>(space);
+    Playa::Vector<double> x = space.createMember();
+    x.randomize();
+    Playa::Vector<double> y = space.createMember();
+    y.setToConstant(42.0);
+
+    Playa::PreconditionerFactory<double> QJacPrecFac = quirk::getPreconditionerFactory("Jacobi");
+    Playa::Preconditioner<double> QJacPrec = QJacPrecFac.createPreconditioner(PlayaI);
+    Playa::LinearOperator<double> QJac = QJacPrec.right();
+    Teuchos::RCP<Playa::LoadableMatrix<double>> QJacMat = QJac.matrix();
+
+    //Can I apply the linear operator?
+    QJac.apply(x,y);
+    //Does it do the right thing?
+    REQUIRE(abs_err(x,y)==0.0);
+
+    //Can I use the Preconditioner in a solver?
+    Playa::LinearSolver<double> solver = Playa::LinearSolverBuilder::createSolver("belos-ifpack.xml");
+    Teuchos::RCP<Playa::LinearSolverBase<double>> base = solver.ptr();
+    base->setUserPrec(QJacPrecFac);
+}
+
 // TEST_CASE("QuIRK's IdentityPreconditioner test suite.", "[preconds]"){
 //     // Make sure Python is running
 //     ensureRuntime();

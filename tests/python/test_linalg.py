@@ -32,28 +32,28 @@ class TestPloperations:
         y = A.apply(x)
 
 
-# class TestPythonLinopsApply:
-#     def test_linop_zero_apply(self):
-#         rng = np.random.default_rng(42)
+class TestPythonLinopsApply:
+    def test_linop_zero_apply(self):
+        rng = np.random.default_rng(42)
 
-#         x = sp.random(8,1,density=0.2,format="csr",rng=rng)
-#         zero_op = quirk.ZeroOperator()
-#         z = zero_op._apply_to(vec=x)
+        x = sp.random(8,1,density=0.2,format="csr",rng=rng)
+        zero_op = quirk.ZeroOperator()
+        z = zero_op._apply_to(vec=x)
 
-#         assert spla.norm(z) == 0
+        assert spla.norm(z) == 0
 
-# class TestPlopsApply:
-#     def test_playa_identity_apply(self, make_space):
-#         rng = np.random.default_rng(42)
+class TestPlopsApply:
+    def test_playa_identity_apply(self, make_space):
+        rng = np.random.default_rng(42)
 
-#         space = make_space(8)
-#         PI = qq.build_Playa_identity(space)
+        space = make_space(8)
+        PI = qq.build_Playa_identity(space)
 
-#         x = space.create_member()
-#         x.randomize()
+        x = space.create_member()
+        x.randomize()
 
-#         y = space.create_member()
-#         PI.apply(x,y)
-#         assert( y.norm2() == x.norm2())
+        y = space.create_member()
+        PI.apply_into(x,y)
+        assert( y.norm2() == x.norm2())
 
         

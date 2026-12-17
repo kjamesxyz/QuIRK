@@ -6,7 +6,7 @@ import weakref
 import quirk
 import quirk._quirk as qq
 import quirk.preconditioner_registry as registry
-from quirk.preconditioner_registry import register_preconditioner
+from quirk.preconditioner_registry import register_preconditioner, build_preconditioner
 from quirk.preconditioner import Preconditioner
 
 @pytest.fixture 
@@ -39,8 +39,8 @@ class DummyPrecond(Preconditioner):
 
 @register_preconditioner("counter")
 class CounterPreconditioner(Preconditioner):
-    def __init__(self,A,**kwargs):
-        super().__init__(name="counter", A=A)
+    def __init__(self,op,**kwargs):
+        super().__init__(name="counter", op=op)
         self.calls = 0
 
     def _apply(self, x):
@@ -49,10 +49,13 @@ class CounterPreconditioner(Preconditioner):
 
 class TestRegistry:
     def test_identity_is_registered(self):
-        assert "identity" in registry.registered_preconditioners()
+        assert "Identity" in registry.registered_preconditioners()
 
     def test_counter_is_registered(self):
         assert "counter" in registry.registered_preconditioners()
+
+    def test_jacobi_is_registered(self):
+        assert "Jacobi" in registry.registered_preconditioners()
 
     def test_unknown_name_error(self):
         with pytest.raises(ValueError, match="Unknown preconditioner"):
@@ -127,3 +130,9 @@ class TestRuntime:
         assert all(not t.is_alive() for t in threads), "A thread has gotten stuck."
         assert failures == []
         assert precond.calls == 800
+
+    def test_Jacobi_prec(self,make_space):
+        space = make_space(8)
+        PIden = quirk._quirk.build_Playa_identity(space)
+
+        J = build_preconditioner("Jacobi",PIden)

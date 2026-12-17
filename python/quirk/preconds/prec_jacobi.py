@@ -6,16 +6,19 @@ from ..preconditioner import *
 from ..preconditioner_registry import register_preconditioner, register_preconditioner_factory
 from ..parameter_list import * 
 
+from quirk import _quirk
+
+
 @register_preconditioner_factory("Jacobi")
-def build_JacobiPreconditionerFactory(A):
-    return JacobiPreconditioner(A)
+def build_JacobiPreconditioner(op, **kwargs):
+    return JacobiPreconditioner(op)
 
 @register_preconditioner("Jacobi")
 class JacobiPreconditioner(Preconditioner):
-    def __init__(self, A, **kwargs):
-        super().__init__(A)
+    def __init__(self, op, **kwargs):
+        J = _quirk.diagonal(op)
+        # J = _quirk.reciprocal(J)
+        super().__init__(name="Quirky Jacobi Preconditioner", op=J)
 
     def _apply(self, vec):
-        rtn = self._A.range().create_member()
-        self._A._apply()
-        
+        return self._op.apply(vec)
