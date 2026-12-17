@@ -6,6 +6,9 @@
 #include "PlayaSimpleAddedOpDecl.hpp"
 #include "PlayaSimpleIdentityOpDecl.hpp"
 #include "PlayaSimpleIdentityOpImpl.hpp"
+#include "Teuchos_Array.hpp"
+#include "Teuchos_RCP.hpp"
+#include "Teuchos_Describable.hpp"
 
 namespace py = pybind11;
 
@@ -25,11 +28,21 @@ void bind_Playa_LinearOperator(py::module_& m){
             }
         )
         .def(
-            "apply",
+            "apply_into",
             [](const Playa::LinearOperator<double>& A, const Playa::Vector<double>& x, Playa::Vector<double>& y){
                 return A.apply(x,y);
             },
             py::arg("x"), py::arg("y"),
+            py::call_guard<py::gil_scoped_release>()
+        )
+        .def(
+            "apply",
+            [](const Playa::LinearOperator<double>& A, const Playa::Vector<double>& x){
+                Playa::Vector<double> rtn = A.range().createMember();
+                A.apply(x,rtn);
+                return rtn;
+            },
+            py::arg("x"),
             py::call_guard<py::gil_scoped_release>()
         )
         .def_property_readonly(
@@ -54,8 +67,10 @@ void bind_Playa_Matrix(py::module_& m){
         .def(
             "apply",
             [](const Playa::DenseSerialMatrix& A, const Playa::Vector<double>& in, Playa::Vector<double> out){
-                return A.apply()
-            }
+                Teuchos::ETransp transApplyType;
+                return A.apply(transApplyType, in, out);
+            },
+            py::arg("in"), py::arg("out")
         );
 }
 
@@ -101,6 +116,12 @@ void bind_Playa_Vector(py::module_& m){
             "norm2", 
             [](const Playa::Vector<double>& v) {
                 return v.norm2();
+            }
+        )
+        .def(
+            "space",
+            [](const Playa::Vector<double>& v){
+                return v.space();
             }
         );
 

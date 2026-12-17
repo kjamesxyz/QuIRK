@@ -5,18 +5,21 @@ import quirk
 from quirk import _quirk
 
 EXPECTED_CLASSES = [
+    "_PlayaDenseSerialMatrix",
     "_PlayaLinearOperator",
     "_PlayaVectorSpace",
     "_PlayaVector"
 ]
 
 EXPECTED_METHODS = [
+    ("_PlayaDenseSerialMatrix", "apply"),
     ("_PlayaLinearOperator", "domain"),
     ("_PlayaLinearOperator", "range"),
     ("_PlayaLinearOperator", "apply"),
+    ("_PlayaLinearOperator", "apply_into"),
     ("_PlayaVectorSpace", "dim"),
     ("_PlayaVectorSpace", "create_member"),
-    ("_PlayaVector", "random"),
+    ("_PlayaVector", "randomize"),
     ("_PlayaVector", "fill_with_constant"),
     ("_PlayaVector", "copy"),
     ("_PlayaVector", "update"),
@@ -24,7 +27,7 @@ EXPECTED_METHODS = [
 ]
 
 EXPECTED_FUNCTIONS = [
-    "build_identity"
+    "build_Playa_identity"
 ]
 
 def _docstring(obj):
@@ -78,8 +81,8 @@ class TestVisibility:
 
     def test_argument_names(self):
         #Are there any arguments with unbound names? 
-        doc = _docstring(_quirk._PlayaLinearOperator.apply) 
-        assert "x:" in doc and "y:" in doc, f"apply arguments have missing names. Docstring was {doc}"
+        doc = _docstring(_quirk._PlayaLinearOperator.apply_into) 
+        assert "x:" in doc and "y:" in doc, f"apply_into arguments have missing names. Docstring was {doc}"
     
 
 class TestCalls:
@@ -97,7 +100,7 @@ class TestCalls:
         space = make_space(8)
         x = space.create_member()
         y = space.create_member()
-        x.random()
+        x.randomize()
         y.fill_with_constant(1.0)
         z = x.copy()
         z.update(2.0, y, 1.0)
@@ -105,30 +108,30 @@ class TestCalls:
 
     #Can I build an identity
     def test_identity_builds(self, make_space):
-        op = _quirk.build_identity(make_space(8))
+        op = _quirk.build_Playa_identity(make_space(8))
         assert type(op).__name__ == "_PlayaLinearOperator"
 
     #Can I call op methods on the built identity?
     def test_op_reports_Space(self, make_space):
-        op = _quirk.build_identity(make_space(8))
+        op = _quirk.build_Playa_identity(make_space(8))
         assert op.domain().dim() == 8
         assert op.range().dim() == 8
 
     #Can I apply?
-    def test_op_apply(self,make_space):
+    def test_op_apply_into(self,make_space):
         space = make_space(8)
-        op = _quirk.build_identity(space)
+        op = _quirk.build_Playa_identity(space)
         x = space.create_member()
         x.fill_with_constant(3.0)
         y = space.create_member()
         y.fill_with_constant(0.0)
-        op.apply(x,y)
+        op.apply_into(x,y)
         assert y.norm2() == pytest.approx(x.norm2())
 
     #Does the operator remember who it is after life-changing trauma?
     def test_viva_la_op(self,make_space):
         space = make_space(8)
-        op = _quirk.build_identity(space)
+        op = _quirk.build_Playa_identity(space)
         del space 
         gc.collect()
         assert op.domain().dim() == 8
@@ -136,10 +139,10 @@ class TestCalls:
     #Does the interpreter get lost to the sauce?
     def test_no_mem_leak(self,make_space):
         space = make_space(64)
-        op = _quirk.build_identity(space)
+        op = _quirk.build_Playa_identity(space)
         x = space.create_member()
-        x.random()
+        x.randomize()
         y = space.create_member()
         for _ in range(2000):
-            op.apply(x,y)
+            op.apply_into(x,y)
         assert y.norm2() == pytest.approx(x.norm2())

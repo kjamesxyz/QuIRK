@@ -12,14 +12,14 @@ class Preconditioner:
     Users will subclass this and describe their own apply() method. 
     '''
 
-    def __init__(self, name="Unnamed preconditioner", A=None, params=dict()):
+    def __init__(self, name="Unnamed preconditioner", op=None, params=dict()):
         self._name = name
         self._params = params
-        self._A = A
+        self._op = op
 
     @property
     def _handle(self):
-        return quirk._quirk.wrap_precond(self._A, self._A.domain(), self._A.range(), "apply")
+        return quirk._quirk.wrap_precond(self._op, self._op.domain(), self._op.range(), "apply")
     
     def get_parameter_list(self):
         return _get_parameter_list()

@@ -106,8 +106,8 @@ file(COPY "${CMAKE_CURRENT_SOURCE_DIR}/python/quirk" DESTINATION "${CMAKE_CURREN
 add_executable(Heat2D apps/Heat2D.cpp)
 
 configure_file(
-    ${CMAKE_CURRENT_SOURCE_DIR}/apps/quirk_gmres.xml
-    ${CMAKE_CURRENT_BINARY_DIR}/quirk_gmres.xml
+    ${CMAKE_CURRENT_SOURCE_DIR}/apps/belos-ifpack.xml
+    ${CMAKE_CURRENT_BINARY_DIR}/belos-ifpack.xml
     COPYONLY
 )
 

@@ -14,24 +14,29 @@ class LinearOperator:
     '''
     Useres will subclass this and describe their own apply() method.
     '''
-    def __init__(self, name="Unnamed linear operator", A=None):
-        self._A = A
+    def __init__(self, name="Unnamed linear operator", op=None):
+        self._op = op
 
     @property
     def _handle(self):
-        return quirk.wrap_plop(self, self.domain(), self.range(), "apply")
+        return quirk.wrap_plop(self._op, self._op.domain(), self._op.range(), "apply")
 
     @classmethod
     def _from_plop(cls, plop):
         A = quirk.wrap_plop(plop, plop.domain(), plop.range(), "apply")
-        return cls(name="Quirky LinearOperator wrapped from Playa.", A=A)
+        return cls(name="Quirky LinearOperator wrapped from Playa.", op=A)
 
     def apply(self, vec):
         return self._apply(vec)
+        # return self._apply(vec)
 
     @abstractmethod
     def _apply(self, vec):
         pass
+
+    def __add__(self, other):
+        plop = quirk._quirk.add_plops(self._handle,other._handle)
+        return LinearOperator._from_plop(plop)
 
 
     

@@ -1,6 +1,10 @@
 from ._quirk import *
-from .preconds import *
+from .linalg import *
+from .linops.linop_zero import ZeroOperator
+from .preconds.prec_identity import IdentityPreconditioner
+from .preconds.prec_jacobi import JacobiPreconditioner
 from .preconditioner_registry import *
+from .preconditioner import *
 
 
 # from .linalg import *

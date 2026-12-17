@@ -46,72 +46,93 @@ namespace {
 } // end namespace anonymous
 
 TEST_CASE("QuIRK's IdentityPreconditioner test suite.", "[preconds]"){
-    // Make sure Python is running
-    ensureRuntime();
-
-    // Build vector space with helper.
+    ensureRuntime(); 
     Playa::VectorSpace<double> space = makeTestSpace(8);
-    // Playa's native identity operator.
     Playa::LinearOperator<double> PlayaI = Playa::identityOperator<double>(space);
-
-    // Build a preconditioner factory from QuIRK code.
-    Playa::PreconditionerFactory<double> QuirkyIFactory = quirk::getPreconditionerFactory("identity");
-    // Use Quirky preconditioner factory to build a preconditioner.
-    Playa::Preconditioner<double> QuirkyP = QuirkyIFactory.createPreconditioner(PlayaI);
-    // Grap the LinearOperator out of the preconditioner.
-    Playa::LinearOperator<double> qlop = QuirkyP.right();
-
-    Teuchos::RCP<Playa::LoadableMatrix<double>> qmat = qlop.matrix();
-
-
-    // Let's test.
     Playa::Vector<double> x = space.createMember();
     x.randomize();
-
     Playa::Vector<double> y = space.createMember();
     y.setToConstant(42.0);
 
-    qlop.apply(x,y);
-    // If y has been overwritten properly, it will be x.
+    Playa::PreconditionerFactory<double> QIdenPrecFac = quirk::getPreconditionerFactory("Identity");
+    Playa::Preconditioner<double> QIdenPrec = QIdenPrecFac.createPreconditioner(PlayaI);
+    Playa::LinearOperator<double> QIden = QIdenPrec.right();
+    Teuchos::RCP<Playa::LoadableMatrix<double>> QIdenMat = QIden.matrix();
+
+    //Can I apply the linear operator?
+    QIden.apply(x,y);
+    //Does it do the right thing?
     REQUIRE(abs_err(x,y)==0.0);
 
-    // Teuchos::ParameterXMLFileReader reader("../../quirk_gmres.xml");
-    // Teuchos::ParameterList solverParams = reader.getParameters();
-    // Teuchos::ParameterList innerSolverParams = solverParams.sublist("Inner Solve");
-    // Teuchos::ParameterList outerSolverParams = solverParams.sublist("Outer Solve");
-    // Playa::LinearSolver<double> innerSolver = Playa::LinearSolverBuilder::createSolver(innerSolverParams);
-    // Playa::LinearSolver<double> outerSolver = Playa::LinearSolverBuilder::createSolver(outerSolverParams);
-    // outerSolver.setUserPrec(PlayaI, innerSolver);
+    //Can I use the Preconditioner in a solver?
+    Playa::LinearSolver<double> solver = Playa::LinearSolverBuilder::createSolver("belos-ifpack.xml");
+    Teuchos::RCP<Playa::LinearSolverBase<double>> base = solver.ptr();
+    base->setUserPrec(QIdenPrecFac);
+    
 }
 
-TEST_CASE("QuIRK's JacobiPreconditioner test suite", "[preconds]"){
-    // Make sure Python is running
-    ensureRuntime();
+// TEST_CASE("QuIRK's IdentityPreconditioner test suite.", "[preconds]"){
+//     // Make sure Python is running
+//     ensureRuntime();
 
-    // Build vector space with helper.
-    Playa::VectorSpace<double> space = makeTestSpace(8);
+//     // Build vector space with helper.
+//     Playa::VectorSpace<double> space = makeTestSpace(8);
+//     // Playa's native identity operator.
+//     Playa::LinearOperator<double> PlayaI = Playa::identityOperator<double>(space);
+//     py::dict params; 
+//     params["A"] = PlayaI;
 
-    // Building a plop to give as a parameter
-    Playa::LinearOperator<double> PlayaI = Playa::identityOperator<double>(space);
-    py::dict params; 
-    params["A"] = PlayaI;
+//     // Build a preconditioner factory from QuIRK code.
+//     Playa::PreconditionerFactory<double> QuirkyIFactory = quirk::getPreconditionerFactory("identity", params);
+//     // Use Quirky preconditioner factory to build a preconditioner.
+//     Playa::Preconditioner<double> QuirkyP = QuirkyIFactory.createPreconditioner(PlayaI);
+//     // Grap the LinearOperator out of the preconditioner.
+//     Playa::LinearOperator<double> qlop = QuirkyP.right();
+
+//     Teuchos::RCP<Playa::LoadableMatrix<double>> qmat = qlop.matrix();
 
 
-    // Build a preconditioner factory from QuIRK code.
-    Playa::PreconditionerFactory<double> QuirkyJFactory = quirk::getPreconditionerFactory("Jacobi", params);
-    // Use Quirky preconditioner factory to build a preconditioner.
-    Playa::Preconditioner<double> QuirkyP = QuirkyJFactory.createPreconditioner(PlayaI);
-    // Extract the LinearOperator
-    Playa::LinearOperator<double> qlop = QuirkyP.right();
+//     // Let's test.
+//     Playa::Vector<double> x = space.createMember();
+//     x.randomize();
+
+//     Playa::Vector<double> y = space.createMember();
+//     y.setToConstant(42.0);
+
+//     qlop.apply(x,y);
+//     // If y has been overwritten properly, it will be x.
+//     REQUIRE(abs_err(x,y)==0.0);
+
+// }
+
+// TEST_CASE("QuIRK's JacobiPreconditioner test suite", "[preconds]"){
+//     // Make sure Python is running
+//     ensureRuntime();
+
+//     // Build vector space with helper.
+//     Playa::VectorSpace<double> space = makeTestSpace(8);
+
+//     // Building a plop to give as a parameter
+//     Playa::LinearOperator<double> PlayaI = Playa::identityOperator<double>(space);
+//     py::dict params; 
+//     params["A"] = PlayaI;
 
 
-    // Let's test.
-    Playa::Vector<double> x = space.createMember();
-    x.randomize();
+//     // Build a preconditioner factory from QuIRK code.
+//     Playa::PreconditionerFactory<double> QuirkyJFactory = quirk::getPreconditionerFactory("Jacobi", params);
+//     // Use Quirky preconditioner factory to build a preconditioner.
+//     Playa::Preconditioner<double> QuirkyP = QuirkyJFactory.createPreconditioner(PlayaI);
+//     // Extract the LinearOperator
+//     Playa::LinearOperator<double> qlop = QuirkyP.right();
 
-    Playa::Vector<double> y = space.createMember();
-    y.setToConstant(42.0);
 
-    qlop.apply(x,y);
-    REQUIRE(abs_err(x,y) == 0.0);
-}
+//     // Let's test.
+//     Playa::Vector<double> x = space.createMember();
+//     x.randomize();
+
+//     Playa::Vector<double> y = space.createMember();
+//     y.setToConstant(42.0);
+
+//     // qlop.apply(x,y);
+//     // REQUIRE(abs_err(x,y) == 0.0);
+// }

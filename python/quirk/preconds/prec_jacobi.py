@@ -12,12 +12,10 @@ def build_JacobiPreconditionerFactory(A):
 
 @register_preconditioner("Jacobi")
 class JacobiPreconditioner(Preconditioner):
-    def __init__(self, A):
+    def __init__(self, A, **kwargs):
         super().__init__(A)
-        self._rtn = A.range().create_member()
 
     def _apply(self, vec):
-        A = self._A 
-        rtn = self._rtn 
-
-        y.copy_from(x)
+        rtn = self._A.range().create_member()
+        self._A._apply()
+        

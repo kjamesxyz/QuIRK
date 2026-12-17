@@ -63,7 +63,7 @@ class TestRuntime:
         space = make_space(8)
         PI = quirk._quirk.build_Playa_identity(space)
         x,y = _get_vectors(PI)
-        PI.apply(x,y)
+        PI.apply_into(x,y)
         assert _abs_err(x,y) == 0.0
 
     def test_only_one_cpp_call_per_apply(self,make_space):
@@ -86,7 +86,7 @@ class TestRuntime:
         x,y = _get_vectors(PI)
 
         handle = CounterPreconditioner(PI)._handle
-        handle.apply(x,y)
+        handle.apply_into(x,y)
         assert _abs_err(x,y) == 0.0
 
     def test_test_for_memory_leaks(self,make_space):
