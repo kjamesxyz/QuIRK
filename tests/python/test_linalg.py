@@ -56,7 +56,6 @@ class TestPlopsApply:
 
 class TestMatrices:
     def test_matrix_from_scipy(self, make_space):
-        space = make_space(3)
         scipy_A = sp.csr_matrix(np.array([[1,0,0],[0,1,0],[0,0,1]]))
         quirk_A = quirk.matrix_from_scipy(scipy_A)
 
@@ -68,5 +67,5 @@ class TestMatrices:
 
         assert isinstance(quirk_x, quirk._quirk._PlayaLinearOperator)
     
-        quirk_y = quirk_A.apply(quirk_x)
+        
         

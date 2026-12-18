@@ -16,10 +16,12 @@ class Preconditioner:
         self._name = name
         self._params = params
         self._op = op
+        self.domain = self._op.domain()
+        self.range = self._op.range()
 
     @property
     def _handle(self):
-        return quirk._quirk.wrap_precond(self._op, self._op.domain(), self._op.range(), "apply")
+        return quirk._quirk.wrap_precond(self._op, self.domain, self.range(), "apply")
     
     def get_parameter_list(self):
         return _get_parameter_list()

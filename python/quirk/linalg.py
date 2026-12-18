@@ -17,6 +17,8 @@ class LinearOperator:
     '''
     def __init__(self, name="Unnamed linear operator", op=None):
         self._op = op
+        self.domain = self._op.domain
+        self.range = self._op.range 
 
     @property
     def _handle(self):
@@ -57,6 +59,6 @@ def matrix_from_scipy(S):
     # All of the values for Playa::FVector<double> should be 64-bit
     data = S.data.astype(np.float64, copy=False)
 
-    return _quirk.matrix_from_csr(S.shape[0], indptr, indices, data)
+    return _quirk.matrix_from_csr(S.shape[0], S.shape[1], indptr, indices, data)
 
 
