@@ -17,6 +17,7 @@ void bind_QuirkyPreconditioners(py::module_&);
 void bind_Playa_operations(py::module_&);
 void bind_Playa_operators(py::module_&);
 
+void bind_matrix(py::module_&);
 void bind_diagonal(py::module_&);
 
 void bind_testing(py::module_&);
@@ -35,6 +36,7 @@ PYBIND11_MODULE(_quirk, m){
     bind_Playa_operations(m);
     bind_Playa_operators(m);
 
+    bind_matrix(m);
     bind_diagonal(m);
 
     bind_testing(m);

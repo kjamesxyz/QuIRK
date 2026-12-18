@@ -135,4 +135,4 @@ class TestRuntime:
         space = make_space(8)
         PIden = quirk._quirk.build_Playa_identity(space)
 
-        J = build_preconditioner("Jacobi",PIden)
+        J = build_preconditioner(name="Jacobi",A=PIden)

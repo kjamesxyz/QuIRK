@@ -44,8 +44,6 @@ class TestPythonLinopsApply:
 
 class TestPlopsApply:
     def test_playa_identity_apply(self, make_space):
-        rng = np.random.default_rng(42)
-
         space = make_space(8)
         PI = qq.build_Playa_identity(space)
 
@@ -56,4 +54,19 @@ class TestPlopsApply:
         PI.apply_into(x,y)
         assert( y.norm2() == x.norm2())
 
+class TestMatrices:
+    def test_matrix_from_scipy(self, make_space):
+        space = make_space(3)
+        scipy_A = sp.csr_matrix(np.array([[1,0,0],[0,1,0],[0,0,1]]))
+        quirk_A = quirk.matrix_from_scipy(scipy_A)
+
+        assert isinstance(quirk_A, quirk._quirk._PlayaLinearOperator)
+        
+        
+        scipy_x = sp.csr_matrix(np.array([[1],[0],[0]]))
+        quirk_x = quirk.matrix_from_scipy(scipy_x)
+
+        assert isinstance(quirk_x, quirk._quirk._PlayaLinearOperator)
+    
+        quirk_y = quirk_A.apply(quirk_x)
         

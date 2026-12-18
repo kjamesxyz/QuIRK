@@ -48,7 +48,7 @@ void bind_Playa_LinearOperator(py::module_& m){
         .def_property_readonly(
             "shape",
             [](const Playa::LinearOperator<double>& A){
-                return (A.domain().dim(), A.range().dim());
+                return py::make_tuple(A.domain().dim(), A.range().dim());
             }
         )
         .def(

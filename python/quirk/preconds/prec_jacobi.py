@@ -16,6 +16,7 @@ def build_JacobiPreconditioner(op, **kwargs):
 @register_preconditioner("Jacobi")
 class JacobiPreconditioner(Preconditioner):
     def __init__(self, op, **kwargs):
+        print(_quirk.cpp_type(op))
         J = _quirk.diagonal(op)
         # J = _quirk.reciprocal(J)
         super().__init__(name="Quirky Jacobi Preconditioner", op=J)

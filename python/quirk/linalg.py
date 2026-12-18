@@ -9,6 +9,7 @@ import numpy.linalg as npla
 from .utils import NamedObject
 from .utils import default_iterative_solver_settings
 import quirk
+from quirk import _quirk
 
 class LinearOperator:
     '''
@@ -38,51 +39,24 @@ class LinearOperator:
         plop = quirk._quirk.add_plops(self._handle,other._handle)
         return LinearOperator._from_plop(plop)
 
+def matrix_from_scipy(S):
+    '''
+    Builds a _PlayaLinearOperator out of a scipy.sparse.csr_matrix
+    '''
+    S = sp.csr_matrix(S)
 
-    
-# class LinearOperator(NamedObject, ABC):
-#     '''
-#     Base class for all QuIRK LinearOperators
-#     '''
-#     def __new__(cls, name, dtype, shape, **kwargs):
-#         return super(LinearOperator, cls).__new__(cls)
+    # Scipy double-counts diagonal entries. This fixes that problem.
+    S.sum_duplicates()
+    # Setup a nice pattern
+    S.sort_indices()
 
-#     def __init__(self, name="Unnamed LinearOperator", dtype=None, shape=None, **kwargs):
-#         super().__init__(name, **kwargs)
-#         self.name = name 
-#         self.dtype = dtype 
-#         self.shape = shape 
+    # Scipy uses a 64-bit index for large matrices, but C++'s kernel reads 32-bit indices. 
+    indptr = S.indptr.astype(np.int32, copy=False)
+    indices = S.indices.astype(np.int32, copy=False)
 
-#     @classmethod
-#     def _from_handle(cls,plop):
-#         return cls("Untitled plop", float, plop.shape)
+    # All of the values for Playa::FVector<double> should be 64-bit
+    data = S.data.astype(np.float64, copy=False)
+
+    return _quirk.matrix_from_csr(S.shape[0], indptr, indices, data)
 
 
-#     # @classmethod
-#     # def _from_handle(cls, plop):
-#     #     return cls("Unnamed plop", "double", (plop.domain().dim(), plop.range.dim()))
-
-#     def apply(self, vec):
-#         return self._apply_to(vec)
-
-#     @abstractmethod 
-#     def _apply(self,vec):
-#         '''
-#         Each individual LinearOperator must define its own matvec
-#         '''
-#         pass
-
-# class PlayaLinearOperator(LinearOperator):
-#     def __new__(cls, plop, **kwargs):
-#         return super(PlayaLinearOperator, cls).__new__(cls)
-
-#     def __init__(self, plop, name="Unnamed LinearOperator from Playa", dtype=None, shape=None, **kwargs):
-#         super().__init__(name, dtype, shape, **kwargs)
-#         self._plop = plop
-
-#     def _apply(self,vec):
-#         return self._plop.apply(vec)
-
-#     # def __add__(self, other_op):
-#     #     sum_plop = _quirk.add_plops(self._plop, other_op._plop)
-#     #     return PlayaLinearOperator(sum_plop)
