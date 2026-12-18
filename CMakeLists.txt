@@ -55,28 +55,28 @@ file(GLOB_RECURSE lib_sources CONFIGURE_DEPENDS
 )
 
 # Build a library for the source code
-# add_library(quirk_lib SHARED ${lib_sources})
+add_library(quirk_lib SHARED ${lib_sources})
 
-# target_include_directories(quirk_lib 
-#     PUBLIC 
-#         "${CMAKE_CURRENT_SOURCE_DIR}/include"
-# )
+target_include_directories(quirk_lib 
+    PUBLIC 
+        "${CMAKE_CURRENT_SOURCE_DIR}/include"
+)
 
-# target_link_directories(quirk_lib PRIVATE ${Sundance_LIBRARY_DIRS})
+target_link_directories(quirk_lib PRIVATE ${Sundance_LIBRARY_DIRS})
 
-# target_link_libraries(quirk_lib 
-#     PRIVATE 
-#         ${Sundance_LIBRARIES}
-#         ${Sundance_TPL_LIBRARIES}
-#         pybind11::pybind11
-# )
+target_link_libraries(quirk_lib 
+    PRIVATE 
+        ${Sundance_LIBRARIES}
+        ${Sundance_TPL_LIBRARIES}
+        pybind11::pybind11
+)
 
-# # Python linking requires position-independent code
-# set_target_properties(quirk_lib PROPERTIES 
-#     POSITION_INDEPENDENT_CODE ON
-#     CXX_VISIBILITY_PRESET default 
-#     VISIBILITY_INLINES_HIDDEN OFF 
-# )
+# Python linking requires position-independent code
+set_target_properties(quirk_lib PROPERTIES 
+    POSITION_INDEPENDENT_CODE ON
+    CXX_VISIBILITY_PRESET default 
+    VISIBILITY_INLINES_HIDDEN OFF 
+)
 
 # Grab all of the bindings
 file(GLOB_RECURSE bind_sources CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/bindings/*cpp")
@@ -85,7 +85,7 @@ file(GLOB_RECURSE bind_sources CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/bi
 pybind11_add_module(pyplaya MODULE ${bind_sources})
 
 # Link python extension to source code
-# target_link_libraries(pyplaya PRIVATE quirk_lib)
+target_link_libraries(pyplaya PRIVATE quirk_lib)
 
 set_target_properties(pyplaya PROPERTIES
     LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/python/quirk"
@@ -98,11 +98,21 @@ file(COPY "${CMAKE_CURRENT_SOURCE_DIR}/python/quirk" DESTINATION "${CMAKE_CURREN
 # Pick up the example apps
 add_executable(Heat2D apps/Heat2D.cpp)
 
+configure_file(
+    ${CMAKE_CURRENT_SOURCE_DIR}/apps/belos-ifpack.xml
+    ${CMAKE_CURRENT_BINARY_DIR}/belos-ifpack.xml
+    COPYONLY
+    FILE_PERMISSIONS
+        OWNER_READ OWNER_WRITE OWNER_EXECUTE
+        GROUP_READ GROUP_EXECUTE
+        WORLD_READ WORLD_EXECUTE
+)
+
 target_link_directories(Heat2D PRIVATE ${Sundance_LIBRARY_DIRS})
 
 target_link_libraries(Heat2D 
     PRIVATE 
-        # quirk_lib
+        quirk_lib
         ${Sundance_LIBRARIES}
         ${Sundance_TPL_LIBRARIES}
         pybind11::embed
@@ -119,7 +129,7 @@ install(TARGETS pyplaya
     RUNTIME DESTINATION quirk
 )
 
-# install(TARGETS quirk_lib
-#     LIBRARY DESTINATION quirk
-#     RUNTIME DESTINATION quirk
-# )
+install(TARGETS quirk_lib
+    LIBRARY DESTINATION quirk
+    RUNTIME DESTINATION quirk
+)

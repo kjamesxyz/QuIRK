@@ -1,1 +1,1 @@
-from .playa import *
+from .pyplaya import *
