@@ -1,3 +1,5 @@
+import quirk 
+
 _PRECONDITIONER_REGISTRY = {}
 
 # Add a preconditioner to the registry
@@ -27,10 +29,15 @@ def _lookup_preconditioner(name):
 
 # Build a preconditioner of type name
 def build_preconditioner(name, A, **params):
-    return _lookup_preconditioner(name)(A,**params)
+    py_prec = _lookup_preconditioner(name)(A,**params)
+    c_prec = quirk.pyplaya.wrap_preconditioner(qlop=py_prec._op, domain=py_prec._op.domain(), range=py_prec._op.range())
+    return c_prec
 
 def registered_preconditioners():
     return sorted(_PRECONDITIONER_REGISTRY)
+
+
+
 
 
 

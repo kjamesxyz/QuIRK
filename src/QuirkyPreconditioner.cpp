@@ -26,7 +26,8 @@ namespace quirk {
                         // Take Python's scope lock
                         py::gil_scoped_acquire gil;
                         try{
-                            build_method_ = py::module_::import("quirk.registry").attr("build_preconditioner_factory");
+                            // build_factory_method_ = py::module_::import("quirk.registry").attr("build_preconditioner_factory");
+                            build_method_ = py::module_::import("quirk.registry").attr("build_preconditioner");
                         } catch(py::error_already_set& e){
                             py_error = e.what();
 
@@ -48,9 +49,11 @@ namespace quirk {
                         // Take the scope lock and drop all references.
                         py::gil_scoped_acquire gil;
                         params_ = py::dict();
+                        // build_factory_method_ = py::object();
                         build_method_ = py::object();
                     } else {
                         params_.release();
+                        // build_factory_method_.release();
                         build_method_.release();
                     }
                 }
@@ -64,7 +67,7 @@ namespace quirk {
                     {
                         py::gil_scoped_acquire gil;
                         try{
-                            py::object py_prec = build_method_(name_, A, params_);
+                            py::object py_prec = build_method_(name_, A, **params_);
                             prec_op = py::cast<LinOp>(py_prec);
                         } catch (py::error_already_set& e) {
                             py_error = e.what();
@@ -90,6 +93,7 @@ namespace quirk {
             private:
                 std::string name_;
                 py::dict params_;
+                // py::object build_factory_method_;
                 py::object build_method_;
         };
 

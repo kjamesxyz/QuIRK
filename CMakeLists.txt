@@ -49,6 +49,10 @@ else()
 endif()
 
 
+add_library(pybind_detailed_errors INTERFACE)
+target_compile_definitions(pybind_detailed_errors INTERFACE PYBIND11_DETAILED_ERROR_MESSAGES)
+
+
 # Grab all source code
 file(GLOB_RECURSE lib_sources CONFIGURE_DEPENDS 
     "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp"
@@ -66,6 +70,7 @@ target_link_directories(quirk_lib PRIVATE ${Sundance_LIBRARY_DIRS})
 
 target_link_libraries(quirk_lib 
     PRIVATE 
+        pybind_detailed_errors
         ${Sundance_LIBRARIES}
         ${Sundance_TPL_LIBRARIES}
         pybind11::pybind11
@@ -85,7 +90,11 @@ file(GLOB_RECURSE bind_sources CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/bi
 pybind11_add_module(pyplaya MODULE ${bind_sources})
 
 # Link python extension to source code
-target_link_libraries(pyplaya PRIVATE quirk_lib)
+target_link_libraries(pyplaya 
+    PRIVATE 
+        pybind_detailed_errors
+        quirk_lib
+)
 
 set_target_properties(pyplaya PROPERTIES
     LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/python/quirk"
@@ -112,6 +121,7 @@ target_link_directories(Heat2D PRIVATE ${Sundance_LIBRARY_DIRS})
 
 target_link_libraries(Heat2D 
     PRIVATE 
+        pybind_detailed_errors
         quirk_lib
         ${Sundance_LIBRARIES}
         ${Sundance_TPL_LIBRARIES}
@@ -120,6 +130,11 @@ target_link_libraries(Heat2D
 
 # Install everything
 install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/python/quirk" 
+    DESTINATION quirk
+    FILES_MATCHING PATTERN "*.py"
+)
+
+install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/tests/python"
     DESTINATION quirk
     FILES_MATCHING PATTERN "*.py"
 )

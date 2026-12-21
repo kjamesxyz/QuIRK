@@ -87,11 +87,34 @@ int main(int argc, char** argv){
 
         LinearProblem prob(mesh, heat, bc, v, u, vecType);
 
-        Playa::PreconditionerFactory<double> QuirkIdenPrecFac = quirk::getPreconditionerFactory("Identity");
+        Playa::LinearSolver<double> solver = Playa::LinearSolverBuilder::createSolver("belos-ifpack.xml");
+        Expr soln = prob.solve(solver);
+        Expr soln_norm = L2Norm(mesh, interior, soln, quad);
 
-        Playa::LinearSolver<double> qsolver = Playa::LinearSolverBuilder::createSolver("belos-ifpack.xml");
-        Teuchos::RCP<Playa::LinearSolverBase<double>> base = qsolver.ptr();
-        base -> setUserPrec(QuirkIdenPrecFac);
+        Playa::PreconditionerFactory<double> QuirkIdenPrecFac = quirk::getPreconditionerFactory("Identity");
+        Playa::PreconditionerFactory<double> QuirkJacobiPrecFac = quirk::getPreconditionerFactory("Jacobi");
+        
+
+        Playa::LinearSolver<double> qi_solver = Playa::LinearSolverBuilder::createSolver("belos-ifpack.xml");
+        Teuchos::RCP<Playa::LinearSolverBase<double>> qi_base = qi_solver.ptr();
+        qi_base -> setUserPrec(QuirkIdenPrecFac);
+
+        
+        Expr qsoln = prob.solve(qi_solver);
+        Expr qsoln_norm = L2Norm(mesh, interior, soln, quad);
+
+        
+
+        Playa::LinearSolver<double> qj_solver = Playa::LinearSolverBuilder::createSolver("belos-ifpack.xml");
+        Teuchos::RCP<Playa::LinearSolverBase<double>> qj_base = qj_solver.ptr();
+        qj_base -> setUserPrec(QuirkJacobiPrecFac);
+
+        
+        Expr qj_soln = prob.solve(qj_solver);
+        // Expr qsoln_norm = L2Norm(mesh, interior, soln, quad);
+
+        Out::root() << "Norm of solution with control solver: " << soln_norm << std::endl;
+        Out::root() << "Norm of solution with quirky solver: " << qsoln_norm << std::endl;
 
         
 
