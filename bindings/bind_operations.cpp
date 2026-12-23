@@ -1,6 +1,8 @@
 #include <pybind11/pybind11.h>
 #include <pybind11/numpy.h>
 
+#include "quirk/QuirkyDiagonalOperator.hpp"
+
 #include "Epetra_Vector.h"
 #include "PlayaEpetraMatrix.hpp"
 #include "PlayaEpetraMatrixOps.hpp"
@@ -9,7 +11,7 @@
 #include "PlayaVectorDecl.hpp"
 
 namespace py = pybind11;
-using Vector = Playa::Vector<double>;
+using Vec = Playa::Vector<double>;
 using LinOp = Playa::LinearOperator<double>;
 using EpMat = Playa::EpetraMatrix;
 
@@ -57,33 +59,30 @@ void bind_read_in(py::module_& m){
 
 void bind_operations(py::module_& m){
     m.def(
-        "diagonal",
+        "diagonal", 
         [](const LinOp& A){
-            TEUCHOS_TEST_FOR_EXCEPTION(
-                A.ptr().is_null(), 
-                std::runtime_error, 
-                "quirk.pyplaya.diagonal(): Operator handle is empty."
-            );
+            TEUCHOS_TEST_FOR_EXCEPTION(A.ptr().is_null(), std::runtime_error, "Operator is empty.");
+            TEUCHOS_TEST_FOR_EXCEPTION(Teuchos::rcp_dynamic_cast<const EpMat>(A.ptr()).is_null(),
+                std::runtime_error, "diagonal() needs a stored Epetra matrix.");
 
-            TEUCHOS_TEST_FOR_EXCEPTION(
-                Teuchos::rcp_dynamic_cast<const EpMat>(A.ptr()).is_null(),
-                std::runtime_error,
-                "quirk.pyplaya.diagonal(): Need an Epetra matrix (not a matrix-free linear operator nor block matrix)."
-            );
-
-            Vector rtn = Playa::getEpetraDiagonal(A);
+            return Playa::getEpetraDiagonal(A);
         },
-        py::arg("A"),
-        "Extracts diagonal elements from a Playa::LinearOperator<double>"
+        py::arg("A")
     )
     .def(
         "reciprocal",
-        [](const Vector& v){
-            Vector rtn = v.copy();
-            Epetra_Vector& raw_rtn = Playa::EpetraVector::getConcrete(rtn);
-            int err = raw_rtn.Reciprocal(raw_rtn);
-            TEUCHOS_TEST_FOR_EXCEPTION(err != 0, std::runtime_error, "reciprocal() found a zero entry.");
+        [](const Vec& v){
+            Vec rtn = v.copy();
+            Epetra_Vector& raw = Playa::EpetraVector::getConcrete(rtn);
+            const int err = raw.Reciprocal(raw);
+            TEUCHOS_TEST_FOR_EXCEPTION(err != 0, std::runtime_error, "reciprocal() found a zero or small entry.");
             return rtn;
-        }
+        },
+        py::arg("v")
+    )
+    .def(
+        "diagonal_operator",
+        &quirk::makeDiagonalOperator,
+        py::arg("diag"), py::arg("space")
     );
 }

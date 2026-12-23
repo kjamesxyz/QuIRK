@@ -1,5 +1,5 @@
-from .pyplaya import *
-from .linear_operator import *
-from .preconditioner import *
-from .preconditioner_factory import *
+from . import pyplaya
+from . import preconds 
+
 from .registry import *
+
