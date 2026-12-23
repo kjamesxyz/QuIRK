@@ -91,30 +91,35 @@ int main(int argc, char** argv){
         Expr soln = prob.solve(solver);
         Expr soln_norm = L2Norm(mesh, interior, soln, quad);
 
-        Playa::PreconditionerFactory<double> QuirkIdenPrecFac = quirk::getPreconditionerFactory("Identity");
+        // Playa::PreconditionerFactory<double> QuirkIdenPrecFac = quirk::getPreconditionerFactory("Identity");
         Playa::PreconditionerFactory<double> QuirkJacobiPrecFac = quirk::getPreconditionerFactory("Jacobi");
         
-
-        Playa::LinearSolver<double> qi_solver = Playa::LinearSolverBuilder::createSolver("belos-ifpack.xml");
-        Teuchos::RCP<Playa::LinearSolverBase<double>> qi_base = qi_solver.ptr();
-        qi_base -> setUserPrec(QuirkIdenPrecFac);
-
-        
-        Expr qsoln = prob.solve(qi_solver);
-        Expr qsoln_norm = L2Norm(mesh, interior, soln, quad);
-
-        
-
-        Playa::LinearSolver<double> qj_solver = Playa::LinearSolverBuilder::createSolver("belos-ifpack.xml");
-        Teuchos::RCP<Playa::LinearSolverBase<double>> qj_base = qj_solver.ptr();
-        qj_base -> setUserPrec(QuirkJacobiPrecFac);
-
-        
+        Playa::LinearSolver<double> qj_solver = quirk::createSolver(QuirkJacobiPrecFac);
         Expr qj_soln = prob.solve(qj_solver);
+
+        // Teuchos::ParameterList qi_params = qi_solver.parameters();
+        // Out::root() << "qi_params are " << qi_params << std::endl;
+
+        // Teuchos::ParameterList qi_params = qi_solver.parameters(); 
+        // Out::root() << "qi_params are " << qi_params << std::endl;
+
+        
+        // Expr qsoln = prob.solve(qi_solver);
         // Expr qsoln_norm = L2Norm(mesh, interior, soln, quad);
 
-        Out::root() << "Norm of solution with control solver: " << soln_norm << std::endl;
-        Out::root() << "Norm of solution with quirky solver: " << qsoln_norm << std::endl;
+        
+
+        // Playa::LinearSolver<double> qj_solver = Playa::LinearSolverBuilder::createSolver("belos-ifpack.xml");
+        // Teuchos::RCP<Playa::LinearSolverBase<double>> qj_base = qj_solver.ptr();
+        // qj_base -> setUserPrec(QuirkJacobiPrecFac);
+
+        
+        // Expr qj_soln = prob.solve(qj_solver);
+        // Expr qj_soln_norm = L2Norm(mesh, interior, soln, quad);
+
+        // Out::root() << "Norm of solution with control solver: " << soln_norm << std::endl;
+        // Out::root() << "Norm of solution with quirky iden solver: " << qsoln_norm << std::endl;
+        // Out::root() << "Norm of solution with quirky Jacobi solver: " << qj_soln_norm << std::endl;
 
         
 

@@ -25,3 +25,11 @@ class LinearOperator:
     @abstractmethod
     def _apply(self, A):
         pass 
+
+def wrap_scipy_csr(A):
+    '''
+    User-level function to wrap a scipy matirx to a _PlayaLinearOperator
+    '''
+    return quirk.pyplaya.wrapScipyCSR(A.shape[0], A.shape[1], A.indptr, A.indices, A.data)
+
+        

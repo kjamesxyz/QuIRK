@@ -30,8 +30,12 @@ def _lookup_preconditioner(name):
 # Build a preconditioner of type name
 def build_preconditioner(name, A, **params):
     py_prec = _lookup_preconditioner(name)(A,**params)
-    c_prec = quirk.pyplaya.wrap_preconditioner(qlop=py_prec._op, domain=py_prec._op.domain(), range=py_prec._op.range())
-    return c_prec
+
+    if type(A)==quirk.pyplaya._LinearOperator:
+        c_prec = quirk.pyplaya.wrap_preconditioner(qlop=py_prec._op, domain=py_prec._op.domain(), range=py_prec._op.range())
+        return c_prec
+    else:
+        return py_prec
 
 def registered_preconditioners():
     return sorted(_PRECONDITIONER_REGISTRY)

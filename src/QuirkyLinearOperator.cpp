@@ -77,15 +77,6 @@ namespace quirk {
                 py::object qlop_;
                 py::object apply_;
         };
-
-
-        const Epetra_CrsMatrix& stored_matrix(const Plop& op){
-            const auto* wrapper = dynamic_cast<const Playa::EpetraMatrix*>(op.ptr().get());
-            if (wrapper == nullptr){
-                throw py::type_error("This operator has no stored Epetra matrix to read.");
-            }
-            return *wrapper ->crsMatrix();
-        }
     } // end anonymous namespace
 
     __attribute__((visibility("default")))

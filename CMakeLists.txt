@@ -84,10 +84,17 @@ set_target_properties(quirk_lib PROPERTIES
 )
 
 # Grab all of the bindings
-file(GLOB_RECURSE bind_sources CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/bindings/*cpp")
-
+file(GLOB_RECURSE bind_sources CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/bindings/*.cpp")
+message(STATUS "Sources found:\n ${bind_sources}")
 # Build python extension
 pybind11_add_module(pyplaya MODULE ${bind_sources})
+
+
+set_target_properties(pyplaya PROPERTIES
+    INSTALL_RPATH "$ORIGIN"
+    LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/python/quirk"
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/python/quirk"
+)
 
 # Link python extension to source code
 target_link_libraries(pyplaya 
@@ -96,10 +103,6 @@ target_link_libraries(pyplaya
         quirk_lib
 )
 
-set_target_properties(pyplaya PROPERTIES
-    LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/python/quirk"
-    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/python/quirk"
-)
 
 # Grab all of the python code
 file(COPY "${CMAKE_CURRENT_SOURCE_DIR}/python/quirk" DESTINATION "${CMAKE_CURRENT_BINARY_DIR}")

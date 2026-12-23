@@ -1,4 +1,6 @@
+import numpy as np
 import quirk 
+import scipy.sparse as sp
 
 from abc import abstractmethod
 from .registry import register_preconditioner
@@ -13,12 +15,23 @@ class Preconditioner(LinearOperator):
         super().__init__(name, op, **kwargs)
         self._params = params
 
-    def apply(self, A):
-        return self._apply(A)
+    def apply(self, x):
+        return self._apply(x)
 
-    @abstractmethod
-    def _apply(self, A):
-        pass
+    def _apply(self, x):
+        rtn = x.domain().create_member()
+        self._op.apply(x,rtn)
+        return rtn
+
+    # def apply(self, x):
+    #     if type(self._op) == quirk.pyplaya._LinearOperator:
+    #         rtn = x.copy()
+    #         self._apply(x, rtn)
+    #         return rtn
+
+    # @abstractmethod
+    # def _apply(self, vec, rtn):
+    #     pass
 
 
 # Premade Preconditioners
@@ -26,19 +39,15 @@ class Preconditioner(LinearOperator):
 class IdentityPreconditioner(Preconditioner):
     def __init__(self, op=None, params=dict(), **kwargs):
         super().__init__(name="Quirky Identity Preconditioner", op=op, params=params, **kwargs)
-        
-    def _apply(self, op, **kwargs):
-        return op
 
 @register_preconditioner("Jacobi")
 class JacobiPreconditioner(Preconditioner):
     def __init__(self, op=None, params=dict(), **kwargs):
         super().__init__(name="Quirky Jacobi Preconditioner", op=op, params=params, **kwargs)
 
-    def _apply(self, op, **kwargs):
-        A = quirk.pyplaya.read_in(op)
-        print("Type of A is: ",type(A))
+        if type(self._op) != quirk.pyplaya._LinearOperator:
+            diag = self._op.diagonal()
+            self._op = sp.diags(1/diag, format="csr")
+            self._op = quirk.wrap_scipy_csr(self._op)
 
-        # diag = quirk.pyplaya.diagonal(op)
-        # recip = quirk.pyplaya.reciprocal(diag)
-
+        
