@@ -2,6 +2,7 @@
 
 #include <pybind11/pybind11.h>
 
+#include "QuirkyDiagonalOperator.hpp"
 #include "QuirkyLinearOperator.hpp"
 #include "QuirkyLinearSolverBuilder.hpp"
 #include "QuirkyPreconditioner.hpp"

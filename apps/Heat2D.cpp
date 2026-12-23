@@ -1,8 +1,6 @@
 #include <pybind11/pybind11.h>
 #include <pybind11/embed.h>
 
-// Testing
-
 #include <quirk/quirk.hpp>
 #include "Sundance.hpp"
 #include "Teuchos_ParameterList.hpp"
@@ -24,9 +22,9 @@ Expr forcing(const Expr& r, const Expr& t){
 }
 
 int main(int argc, char** argv){
-    py::scoped_interpreter guard{};
 
     try{
+        quirk::PythonRuntime python;
         /* We can add command line arguments to change properties of the problem on run */
         int nx = 16; 
         int ny = 16;
@@ -91,41 +89,26 @@ int main(int argc, char** argv){
 
         LinearProblem prob(mesh, heat, bc, v, u, vecType);
 
-        Playa::LinearSolver<double> solver = Playa::LinearSolverBuilder::createSolver("belos-ifpack.xml");
+        LinearSolver<double> solver = LinearSolverBuilder::createSolver("belos-ifpack.xml");
         Expr soln = prob.solve(solver);
-        Expr soln_norm = L2Norm(mesh, interior, soln, quad);
 
-        // Playa::PreconditionerFactory<double> QuirkIdenPrecFac = quirk::getPreconditionerFactory("Identity");
-        // Playa::PreconditionerFactory<double> QuirkJacobiPrecFac = quirk::getPreconditionerFactory("Jacobi");
-        
-        // Playa::LinearSolver<double> qj_solver = quirk::createSolver(QuirkJacobiPrecFac);
-        // Expr qj_soln = prob.solve(qj_solver);
+        PreconditionerFactory<double> pf = quirk::getPreconditionerFactory("Jacobi");
 
-        // Teuchos::ParameterList qi_params = qi_solver.parameters();
-        // Out::root() << "qi_params are " << qi_params << std::endl;
+        quirk::resetDiagonalApplyCount();
+        LinearSolver<double> qj_solver = quirk::createSolver(pf);
+        Expr qj_soln = prob.solve(qj_solver);
+        Out::root() << "The Jacobi preconditioner was applied " << quirk::diagonalApplyCount() << " times." << std::endl;
 
-        // Teuchos::ParameterList qi_params = qi_solver.parameters(); 
-        // Out::root() << "qi_params are " << qi_params << std::endl;
+        double diff = L2Norm(mesh, interior, soln - qj_soln, quad);
+        Out::root() << "Absolute L2 error with Jacobi preconditioner: " << diff << std::endl;
 
-        
-        // Expr qsoln = prob.solve(qi_solver);
-        // Expr qsoln_norm = L2Norm(mesh, interior, soln, quad);
+        LinearSolver<double> qi_solver = quirk::createSolver(quirk::getPreconditionerFactory("Identity"));
+        quirk::resetDiagonalApplyCount();
+        Expr qi_soln = prob.solve(qi_solver);
+        Out::root() << "The Identity preconditioner was applied " << quirk::diagonalApplyCount() << " times." << std::endl;
 
-        
-
-        // Playa::LinearSolver<double> qj_solver = Playa::LinearSolverBuilder::createSolver("belos-ifpack.xml");
-        // Teuchos::RCP<Playa::LinearSolverBase<double>> qj_base = qj_solver.ptr();
-        // qj_base -> setUserPrec(QuirkJacobiPrecFac);
-
-        
-        // Expr qj_soln = prob.solve(qj_solver);
-        // Expr qj_soln_norm = L2Norm(mesh, interior, soln, quad);
-
-        // Out::root() << "Norm of solution with control solver: " << soln_norm << std::endl;
-        // Out::root() << "Norm of solution with quirky iden solver: " << qsoln_norm << std::endl;
-        // Out::root() << "Norm of solution with quirky Jacobi solver: " << qj_soln_norm << std::endl;
-
-        
+        double diff2 = L2Norm(mesh, interior, soln - qi_soln, quad);
+        Out::root() << "Absolute L2 error with Identity preconditioner: " << diff2 << std::endl;
 
     } catch (std::exception& e){
         Sundance::handleException(e);

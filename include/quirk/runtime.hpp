@@ -16,7 +16,7 @@ namespace quirk {
                         import os, sys, site 
                         venv = os.environ.get("VIRTUAL_ENV")
                         if venv:
-                            site.addsitedir(os.path.join(venv, "lib", "pyhon%d.%d" % sys.version_info[:2], "site-packages"))
+                            site.addsitedir(os.path.join(venv, "lib", "python%d.%d" % sys.version_info[:2], "site-packages"))
                             )"
                         );
 

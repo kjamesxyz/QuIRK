@@ -1,3 +1,5 @@
+#include <atomic>
+
 #include "quirk/QuirkyDiagonalOperator.hpp"
 
 #include "Epetra_Vector.h"
@@ -8,6 +10,8 @@
 
 namespace {
 
+    std::atomic<long> applyCount{0};
+
     class QuirkyDiagonalOperator : public Playa::LinearOpWithSpaces<double> {
         public:
             QuirkyDiagonalOperator(const Playa::Vector<double>& diag, const Playa::VectorSpace<double>& space)
@@ -15,6 +19,7 @@ namespace {
                 diag_(diag) {}
 
             void apply(Teuchos::ETransp, const Playa::Vector<double>& in, Playa::Vector<double> out) const override {
+                applyCount.fetch_add(1, std::memory_order_relaxed);
                 const Epetra_Vector& diag = Playa::EpetraVector::getConcrete(diag_);
                 const Epetra_Vector& x = Playa::EpetraVector::getConcrete(in);
                 Epetra_Vector& y = Playa::EpetraVector::getConcrete(out);
@@ -36,5 +41,13 @@ namespace quirk {
     ) {
         Teuchos::RCP<Playa::LinearOperatorBase<double>> op = Teuchos::rcp(new QuirkyDiagonalOperator(diag, space));
         return Playa::LinearOperator<double>(op);
+    }
+
+    long diagonalApplyCount() {
+        return applyCount.load();
+    }
+
+    void resetDiagonalApplyCount() {
+        applyCount.store(0);
     }
 } // end namespace quirk
