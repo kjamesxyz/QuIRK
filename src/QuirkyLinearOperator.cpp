@@ -3,6 +3,18 @@
 
 #include "quirk/QuirkyLinearOperator.hpp"
 
+// #include "PlayaLinearOperatorDecl.hpp"
+
+// namespace py = pybind11;
+
+// class QuirkyLinearOperator : public Paya::LinearOperator<double> {
+//     public: 
+//         using Playa::LinearOperator<double>::LinearOperator;
+//         void apply(const Vector& x, Vector& out) const override {
+//             PYBIND11_OVERRIDE_PURE(void, Playa::LinearOperator<double>, apply, x, out);
+//         }
+// }
+
 #include "Epetra_Comm.h"
 #include "Epetra_CrsMatrix.h"
 #include "Epetra_Map.h"

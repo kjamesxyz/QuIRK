@@ -94,10 +94,10 @@ int main(int argc, char** argv){
         Expr soln_norm = L2Norm(mesh, interior, soln, quad);
 
         // Playa::PreconditionerFactory<double> QuirkIdenPrecFac = quirk::getPreconditionerFactory("Identity");
-        Playa::PreconditionerFactory<double> QuirkJacobiPrecFac = quirk::getPreconditionerFactory("Jacobi");
+        // Playa::PreconditionerFactory<double> QuirkJacobiPrecFac = quirk::getPreconditionerFactory("Jacobi");
         
-        Playa::LinearSolver<double> qj_solver = quirk::createSolver(QuirkJacobiPrecFac);
-        Expr qj_soln = prob.solve(qj_solver);
+        // Playa::LinearSolver<double> qj_solver = quirk::createSolver(QuirkJacobiPrecFac);
+        // Expr qj_soln = prob.solve(qj_solver);
 
         // Teuchos::ParameterList qi_params = qi_solver.parameters();
         // Out::root() << "qi_params are " << qi_params << std::endl;

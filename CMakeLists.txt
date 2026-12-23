@@ -131,6 +131,23 @@ target_link_libraries(Heat2D
         pybind11::embed
 )
 
+add_executable(test_conversions tests/cpp/test_conversions.cpp)
+
+target_link_libraries(test_conversions
+    PRIVATE
+        quirk_lib
+        Catch2::Catch2
+        ${Sundance_LIBRARIES}
+        ${Sundance_TPL_LIBRARIES}
+        pybind11::embed
+)
+
+target_include_directories(test_conversions PRIVATE ${Sundance_INCLUDE_DIRS})
+
+target_compile_definitions(test_conversions PRIVATE QUIRK_SITE_PACKAGES="${Python_SITELIB}")
+
+add_test(NAME conversions_cpp COMMAND test_conversions)
+
 # Install everything
 install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/python/quirk" 
     DESTINATION quirk

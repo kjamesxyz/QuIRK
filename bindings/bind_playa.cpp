@@ -6,36 +6,62 @@
 #include "PlayaVectorSpaceDecl.hpp"
 
 namespace py = pybind11;
-using Vector = Playa::Vector<double>;
-using VectorSpace = Playa::VectorSpace<double>;
+using Vec = Playa::Vector<double>;
+using VecSpc = Playa::VectorSpace<double>;
 using LinOp = Playa::LinearOperator<double>;
 
+
+void bind_Playa_VectorSpace(py::module_& m){
+    py::class_<VecSpc>(m, "_VectorSpace")
+    .def(
+        "create_member",
+        [](const VecSpc& space){
+            return space.createMember();
+        }
+    )
+    .def(
+        "dim",
+        [](const VecSpc& space){
+            return space.dim();
+        }
+    );
+}
+
 void bind_Playa_Vector(py::module_& m){
-    py::class_<Vector>(m, "_Vector")
+    py::class_<Vec>(m, "_Vector")
+    .def(py::init<>())
+    .def(
+        "accept_copy_of",
+        [](Vec& v, Vec other){
+            v.acceptCopyOf(other);
+        },
+        py::arg("other"),
+        "Exposes Playa::Vector's acceptCopyOf() member function."
+    )
     .def(
         "copy",
-        [](const Vector& v){
+        [](const Vec& v){
             return v.copy();
         },
         "Exposes Playa::Vector's copy() member function."
     )
     .def(
         "norm2",
-        [](const Vector& v){
+        [](const Vec& v){
             return v.norm2();
         },
         "Exposes Playa::Vector's norm2() member function."
     )
     .def(
         "randomize",
-        [](Vector& v){
+        [](Vec& v){
             return v.randomize();
         },
         "Exposes Playa::Vector's randomize() member function."
     )
     .def(
         "set_to_constant",
-        [](Vector& v, double c){
+        [](Vec& v, double c){
             v.setToConstant(c);
         },
         py::arg("c"),
@@ -43,37 +69,37 @@ void bind_Playa_Vector(py::module_& m){
     )
     .def(
         "zeros_like",
-        [](const Vector& v){
+        [](const Vec& v){
             return v.zeros_like();
         },
         "Exposes Playa::Vector's zeros_like() member function."
     );
 }
 
-void bind_Playa_VectorSpace(py::module_& m){
-    py::class_<VectorSpace>(m, "_VectorSpace")
-    .def(
-        "create_member",
-        [](const VectorSpace& space){
-            return space.createMember();
-        }
-    )
-    .def(
-        "dim",
-        [](const VectorSpace& space){
-            return space.dim();
-        }
-    );
-}
 
 void bind_Playa_LinearOperator(py::module_& m){
     py::class_<LinOp>(m, "_LinearOperator")
+    .def(py::init<>())
     .def(
-        "apply",
-        [](const LinOp& A, const Vector& in, Vector out) {
-            return A.apply(in,out);
+        "_apply",
+        [](const LinOp& A, const Vec& x, Vec& out) {
+            if (x.dim() != A.domain().dim())
+                throw py::value_error("Input dimension does not match operator domain.");
+            if (out.dim() != A.range().dim())
+                throw py::value_error("Output dimension does not match operator range.");
+            A.apply(x,out);
         },
         py::arg("in"), py::arg("out"),
+        py::call_guard<py::gil_scoped_release>()
+    )
+    .def(
+        "apply",
+        [](const LinOp& A, const Vec& x) {
+            Vec out = A.range().createMember();
+            A.apply(x,out);
+            return out;
+        },
+        py::arg("x"),
         py::call_guard<py::gil_scoped_release>()
     )
     .def(
@@ -93,7 +119,7 @@ void bind_Playa_LinearOperator(py::module_& m){
 void bind_Playa_Identity(py::module_& m){
     m.def(
         "get_Playa_identity",
-        [](const VectorSpace& space){
+        [](const VecSpc& space){
             return Playa::identityOperator<double>(space);
         },
         py::arg("space")

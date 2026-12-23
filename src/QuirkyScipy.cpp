@@ -3,59 +3,67 @@
 
 #include "quirk/QuirkyScipy.hpp"
 
-#include "Epetra_CrsMatrix.h"
-#include "Epetra_Map.h"
-#include "Epetra_SerialComm.h"
+#include "Epetra_Comm.h"
+#include "PlayaEpetraVector.hpp"
 #include "PlayaEpetraMatrix.hpp"
-#include "PlayaEpetraVectorSpace.hpp"
-#include "PlayaLinearOperatorDecl.hpp"
-#include "PlayaLinearOperatorBaseDecl.hpp"
-#include "PlayaVectorSpaceDecl.hpp"
-#include "PlayaVectorSpaceBaseDecl.hpp"
+#include "PlayaLinearOperatorImpl.hpp"
+#include "PlayaVectorImpl.hpp"
 
 namespace py = pybind11;
+using Vector = Playa::Vector<double>;
+using LinOp = Playa::LinearOperator<double>;
 
 namespace quirk {
 
+    namespace {
+        // Returns stored matrix
+        static const Epetra_CrsMatrix* storedMatrix(const LinOp& A) {
+            auto* m = dynamic_cast<const Playa::EpetraMatrix*>(A.ptr().get());
+            return m ? m -> crsMatrix() : nullptr;
+        }
+
+        // Enforce serial
+        static void requireSerial(const Epetra_Comm& comm){
+            if (comm.NumProc() != 1) throw std::runtime_error("to_numpy/to_csr can only support 1 process.");
+        }
+    } // end anonymous namespace
+
     __attribute__((visibility("default")))
-    LinOp wrapScipyCSR(int nRows, int nCols, const IntArray& indptr, const IntArray& indices, const DoubleArray& data) {
+    py::tuple linOpToScipyCsr(const LinOp& A){
+        const Epetra_CrsMatrix* M = storedMatrix(A);
+        
+        if (!M) throw std::runtime_error("to_csr needs a stored Epetra matrix.");
 
-        const int* ptrs = indptr.data();
-        const int* inds = indices.data();
-        const double* vals = data.data();
-        const py::ssize_t nnz = data.size();
+        requireSerial(M->Comm());
 
-        py::gil_scoped_release release;
+        py::array_t<int> indptr(M->NumMyRows() + 1);
+        py::array_t<int> indices(M->NumMyNonzeros());
+        py::array_t<double> data(M->NumMyNonzeros());
 
-        // Reserve memory for all the nonzeros
-        std::vector<int> rowCounts(nRows);
-        for (int i = 0; i < nRows; ++i) {
-            rowCounts[i] = ptrs[i+1] - ptrs[i];
+        int* rp = indptr.mutable_data();
+        int* cp = indices.mutable_data();
+        double* dp = data.mutable_data();
+
+        int pos = 0;
+        for (int i = 0; i < M->NumMyRows(); ++i) {
+            int n = 0;
+            int* inds = nullptr;
+            double* vals = nullptr;
+
+            if (M->ExtractMyRowView(i, n, vals, inds) != 0)
+                throw std::runtime_error("Could not read a matrix row. Was it finalized?");
+            
+            rp[i] = pos;
+            std::copy_n(vals, n, dp + pos);
+            for (int j = 0; j < n; ++ j) {
+                cp[pos + j] = M->ColMap().GID(inds[j]);
+            }
+
+            pos += n;
         }
 
-        Epetra_SerialComm comm;
-        Epetra_Map rangeMap(nRows, 0, comm);
-        Epetra_Map domainMap(nCols, 0, comm);
-
-        Teuchos::RCP<Epetra_CrsMatrix> mat = Teuchos::rcp(new Epetra_CrsMatrix(Copy, rangeMap, rowCounts.data(), true));
-
-        // Fill mat with data
-        for (int i = 0; i < nRows; ++i) {
-            if (rowCounts[i] == 0) continue;
-            const int start = ptrs[i];
-            mat -> InsertGlobalValues(i, rowCounts[i], vals + start, inds + start);
-        }
-
-        // Finalize by adding duplicates
-        mat -> FillComplete(domainMap, rangeMap); 
-
-        Teuchos::RCP<VecSpcBase> domainImpl = Teuchos::rcp(new EpVecSpc(Teuchos::rcp(new Epetra_Map(domainMap))));
-        Teuchos::RCP<VecSpcBase> rangeImpl = Teuchos::rcp(new EpVecSpc(Teuchos::rcp(new Epetra_Map(rangeMap))));
-        VecSpc domain(domainImpl);
-        VecSpc range(rangeImpl);
-
-        Teuchos::RCP<LinOpBase> op = Teuchos::rcp(new EpMat(mat, domain, range));
-        return LinOp(op);
+        rp[M->NumMyRows()] = pos;
+        return py::make_tuple(data, indices, indptr, py::make_tuple(A.range().dim(), A.domain().dim()));
     }
 
 } // end quirk namespace 
