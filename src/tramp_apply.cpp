@@ -11,9 +11,9 @@ namespace py = pybind11;
 namespace quirk {
 
     namespace {
-        class PyApply : public Playa::LinearOpWithSpaces<double> {
+        class PyLinearOperator : public Playa::LinearOpWithSpaces<double> {
             public: 
-                PyApply(py::object qlop, const Playa::VectorSpace<double>& domain, const Playa::VectorSpace<double>& range, const std::string& method) :
+                PyLinearOperator(py::object qlop, const Playa::VectorSpace<double>& domain, const Playa::VectorSpace<double>& range, const std::string& method) :
                     Playa::LinearOpWithSpaces<double>(domain, range), 
                     obj_(std::move(qlop)),
                     method_(method){
@@ -26,7 +26,7 @@ namespace quirk {
 
                 // Since we are interfering with Python's scope lock so much, crashes could occur.
                 // This special deconstructor will require Python's scope lock in order to release information to prevent crashing.
-                ~PyApply() override {
+                ~PyLinearOperator() override {
                     if (Py_IsInitialized()) {
                         //Take Python's scope lock
                         py::gil_scoped_acquire gil;
@@ -45,8 +45,8 @@ namespace quirk {
                         //Take Python's scope lock
                         py::gil_scoped_acquire gil;
                         try{
-                            // First grab handles for incoming Python objects
-                            callable_(py::cast(in), py::cast(out));
+                            py::object rtn = callable_(py::cast(in));
+                            out.acceptCopyOf(rtn.cast<Playa::Vector<double>>());
                         } catch (py::error_already_set& e){
                             error = e.what();
                         }
@@ -62,6 +62,7 @@ namespace quirk {
                 py::object obj_;        //User's python object
                 std::string method_;    //Name of bound apply method used for readability in error messages
                 py::object callable_;   //Actual bound method of user's python object.
+                py::object rtn_;        //Returned vector from python
         };
     }// end anonymous namespace
 
@@ -69,7 +70,7 @@ namespace quirk {
     __attribute__((visibility("default")))
     Playa::LinearOperator<double> getOp(py::object qlop, const Playa::VectorSpace<double>& domain, const Playa::VectorSpace<double>& range, const std::string& method) {
         // std::cout << "getOp has been called from tramp_apply.cpp" <<std::endl;
-        Teuchos::RCP<Playa::LinearOperatorBase<double>> impl = Teuchos::rcp(new PyApply(std::move(qlop), domain, range, method));
+        Teuchos::RCP<Playa::LinearOperatorBase<double>> impl = Teuchos::rcp(new PyLinearOperator(std::move(qlop), domain, range, method));
         return Playa::LinearOperator<double>(impl);
     }
 

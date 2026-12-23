@@ -11,26 +11,11 @@ project(QuIRK LANGUAGES C CXX)
 
 
 include(CTest)
+enable_testing()
 
 #Configuring Sundance/Trilinos
 set(TRILINOS_ROOT_DIR /home/kjames13/Code/TTUTrilinos/BUILDS/OPT) #USERS CHANGE THIS
 include("${TRILINOS_ROOT_DIR}/lib/cmake/Sundance/SundanceConfig.cmake")
-
-# #building list of Sundance libraries
-# set(SUNDANCE_LIBS "")
-# foreach(ITEM ${Sundance_LIBRARIES})
-#     list(APPEND SUNDANCE_LIBS "-l${ITEM}")
-# endforeach()
-# foreach(ITEM ${Sundance_TPL_LIBRARIES})
-#     list(APPEND SUNDANCE_LIBS "${ITEM}")
-# endforeach()
-
-# #removing leading/trailing whitespace
-# set(CLEAN_SUNDANCE_LIBS "")
-# foreach(lib IN LISTS SUNDANCE_LIBS)
-#     string(STRIP "${lib}" lib)
-#     list(APPEND CLEAN_SUNDANCE_LIBS "${lib}")
-# endforeach()
 
 set(BUILD_SHARED_LIBS ${Sundance_BUILD_SHARED_LIBS})
 
@@ -65,6 +50,10 @@ else()
 endif()
 
 
+add_library(pybind_detailed_errors INTERFACE)
+target_compile_definitions(pybind_detailed_errors INTERFACE PYBIND11_DETAILED_ERROR_MESSAGES)
+
+
 # Grab all source code
 file(GLOB_RECURSE lib_sources CONFIGURE_DEPENDS 
     "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp"
@@ -82,6 +71,7 @@ target_link_directories(quirk_lib PRIVATE ${Sundance_LIBRARY_DIRS})
 
 target_link_libraries(quirk_lib 
     PRIVATE 
+        pybind_detailed_errors
         ${Sundance_LIBRARIES}
         ${Sundance_TPL_LIBRARIES}
         pybind11::pybind11
@@ -95,34 +85,72 @@ set_target_properties(quirk_lib PROPERTIES
 )
 
 # Grab all of the bindings
-file(GLOB_RECURSE bind_sources CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/bindings/*cpp")
-
+file(GLOB_RECURSE bind_sources CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/bindings/*.cpp")
+message(STATUS "Sources found:\n ${bind_sources}")
 # Build python extension
-pybind11_add_module(_quirk MODULE ${bind_sources})
+pybind11_add_module(pyplaya MODULE ${bind_sources})
 
-# Link python extension to source code
-target_link_libraries(_quirk PRIVATE quirk_lib)
 
-set_target_properties(_quirk PROPERTIES
+set_target_properties(pyplaya PROPERTIES
+    INSTALL_RPATH "$ORIGIN"
     LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/python/quirk"
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/python/quirk"
 )
 
+# Link python extension to source code
+target_link_libraries(pyplaya 
+    PRIVATE 
+        pybind_detailed_errors
+        quirk_lib
+)
+
+
 # Grab all of the python code
 file(COPY "${CMAKE_CURRENT_SOURCE_DIR}/python/quirk" DESTINATION "${CMAKE_CURRENT_BINARY_DIR}")
 
+
+
+
 # Pick up the example apps
 add_executable(Heat2D apps/Heat2D.cpp)
+
+configure_file(
+    ${CMAKE_CURRENT_SOURCE_DIR}/apps/belos-ifpack.xml
+    ${CMAKE_CURRENT_BINARY_DIR}/belos-ifpack.xml
+    COPYONLY
+    FILE_PERMISSIONS
+        OWNER_READ OWNER_WRITE OWNER_EXECUTE
+        GROUP_READ GROUP_EXECUTE
+        WORLD_READ WORLD_EXECUTE
+)
 
 target_link_directories(Heat2D PRIVATE ${Sundance_LIBRARY_DIRS})
 
 target_link_libraries(Heat2D 
     PRIVATE 
+        pybind_detailed_errors
         quirk_lib
         ${Sundance_LIBRARIES}
         ${Sundance_TPL_LIBRARIES}
         pybind11::embed
 )
+
+add_executable(test_conversions tests/cpp/test_conversions.cpp)
+
+target_link_libraries(test_conversions
+    PRIVATE
+        quirk_lib
+        Catch2::Catch2
+        ${Sundance_LIBRARIES}
+        ${Sundance_TPL_LIBRARIES}
+        pybind11::embed
+)
+
+target_include_directories(test_conversions PRIVATE ${Sundance_INCLUDE_DIRS})
+
+target_compile_definitions(test_conversions PRIVATE QUIRK_SITE_PACKAGES="${Python_SITELIB}")
+
+add_test(NAME conversions_cpp COMMAND test_conversions)
 
 # Install everything
 install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/python/quirk" 
@@ -130,7 +158,12 @@ install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/python/quirk"
     FILES_MATCHING PATTERN "*.py"
 )
 
-install(TARGETS _quirk
+install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/tests/python"
+    DESTINATION quirk
+    FILES_MATCHING PATTERN "*.py"
+)
+
+install(TARGETS pyplaya
     LIBRARY DESTINATION quirk
     RUNTIME DESTINATION quirk
 )
@@ -139,80 +172,3 @@ install(TARGETS quirk_lib
     LIBRARY DESTINATION quirk
     RUNTIME DESTINATION quirk
 )
-
-# target_link_options(Heat2D PRIVATE "LINKER:-t")
-
-
-# # Library of for trampolines
-# add_library(quirk_lib
-#     src/tramp_apply.cpp
-#     src/tramp_preconditioner.cpp
-# )
-
-# target_include_directories(quirk_lib PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include/quirk)
-
-# target_link_libraries(quirk_lib 
-#     PUBLIC 
-#         pybind11::module
-#         pybind11::headers
-#         pybind11::embed
-# )
-
-# target_compile_definitions(quirk_lib PUBLIC PLUGIN_FEATURE=1)
-
-
-# # Python submodule for bindings
-# pybind11_add_module(_quirk
-#     bindings/module.cpp  
-    
-#     bindings/bind_apply.cpp
-#     bindings/bind_playa.cpp
-#     # bindings/bind_py_linalg.cpp
-#     bindings/bind_preconditioner.cpp
-#     bindings/bind_tests.cpp
-
-#     # src/tramp_linalg.cpp
-#     src/tramp_apply.cpp
-#     src/tramp_preconditioner.cpp
-# )
-
-# # Link everything to the source core
-# target_link_libraries(_quirk 
-#     PRIVATE 
-#         ${CLEAN_SUNDANCE_LIBS}
-#         pybind11::module
-#         pybind11::headers
-#         quirk_lib
-# )
-
-# # Compile the definitions
-# target_compile_definitions(_quirk PRIVATE QUIRK_VERSION="${QUIRK_VERSION_TEXT}")
-
-
-# add_executable(quirk_tests tests/cpp/test_preconds.cpp)
-# target_link_libraries(quirk_tests 
-#     PRIVATE 
-#         ${CLEAN_SUNDANCE_LIBS}
-#         pybind11::module
-#         pybind11::headers
-#         pybind11::embed
-#         Catch2::Catch2WithMain
-#         quirk_lib
-# )
-
-# add_test(NAME preconds COMMAND quirk_tests)
-
-# # Install to python source 
-# install(TARGETS _quirk DESTINATION QuIRK)
-
-# add_executable(Heat2D apps/Heat2D.cpp)
-
-# target_link_libraries(Heat2D 
-#     PRIVATE 
-#         ${CLEAN_SUNDANCE_LIBS}
-#         quirk_lib
-#         pybind11::module
-#         pybind11::headers
-#         pybind11::embed
-# ) 
-

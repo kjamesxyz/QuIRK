@@ -9,74 +9,56 @@ import numpy.linalg as npla
 from .utils import NamedObject
 from .utils import default_iterative_solver_settings
 import quirk
+from quirk import _quirk
 
 class LinearOperator:
     '''
     Useres will subclass this and describe their own apply() method.
     '''
-    def __init__(self, name="Unnamed linear operator", A=None):
-        self._A = A
+    def __init__(self, name="Unnamed linear operator", op=None):
+        self._op = op
+        self.domain = self._op.domain
+        self.range = self._op.range 
 
     @property
     def _handle(self):
-        return quirk.wrap_plop(self, self.domain(), self.range(), "apply")
+        return quirk.wrap_plop(self._op, self._op.domain(), self._op.range(), "apply")
 
     @classmethod
     def _from_plop(cls, plop):
         A = quirk.wrap_plop(plop, plop.domain(), plop.range(), "apply")
-        return cls(name="Quirky LinearOperator wrapped from Playa.", A=A)
+        return cls(name="Quirky LinearOperator wrapped from Playa.", op=A)
 
     def apply(self, vec):
         return self._apply(vec)
+        # return self._apply(vec)
 
     @abstractmethod
     def _apply(self, vec):
         pass
 
-    
-# class LinearOperator(NamedObject, ABC):
-#     '''
-#     Base class for all QuIRK LinearOperators
-#     '''
-#     def __new__(cls, name, dtype, shape, **kwargs):
-#         return super(LinearOperator, cls).__new__(cls)
+    def __add__(self, other):
+        plop = quirk._quirk.add_plops(self._handle,other._handle)
+        return LinearOperator._from_plop(plop)
 
-#     def __init__(self, name="Unnamed LinearOperator", dtype=None, shape=None, **kwargs):
-#         super().__init__(name, **kwargs)
-#         self.name = name 
-#         self.dtype = dtype 
-#         self.shape = shape 
+def matrix_from_scipy(S):
+    '''
+    Builds a _PlayaLinearOperator out of a scipy.sparse.csr_matrix
+    '''
+    S = sp.csr_matrix(S)
 
-#     @classmethod
-#     def _from_handle(cls,plop):
-#         return cls("Untitled plop", float, plop.shape)
+    # Scipy double-counts diagonal entries. This fixes that problem.
+    S.sum_duplicates()
+    # Setup a nice pattern
+    S.sort_indices()
+
+    # Scipy uses a 64-bit index for large matrices, but C++'s kernel reads 32-bit indices. 
+    indptr = S.indptr.astype(np.int32, copy=False)
+    indices = S.indices.astype(np.int32, copy=False)
+
+    # All of the values for Playa::FVector<double> should be 64-bit
+    data = S.data.astype(np.float64, copy=False)
+
+    return _quirk.matrix_from_csr(S.shape[0], S.shape[1], indptr, indices, data)
 
 
-#     # @classmethod
-#     # def _from_handle(cls, plop):
-#     #     return cls("Unnamed plop", "double", (plop.domain().dim(), plop.range.dim()))
-
-#     def apply(self, vec):
-#         return self._apply_to(vec)
-
-#     @abstractmethod 
-#     def _apply(self,vec):
-#         '''
-#         Each individual LinearOperator must define its own matvec
-#         '''
-#         pass
-
-# class PlayaLinearOperator(LinearOperator):
-#     def __new__(cls, plop, **kwargs):
-#         return super(PlayaLinearOperator, cls).__new__(cls)
-
-#     def __init__(self, plop, name="Unnamed LinearOperator from Playa", dtype=None, shape=None, **kwargs):
-#         super().__init__(name, dtype, shape, **kwargs)
-#         self._plop = plop
-
-#     def _apply(self,vec):
-#         return self._plop.apply(vec)
-
-#     # def __add__(self, other_op):
-#     #     sum_plop = _quirk.add_plops(self._plop, other_op._plop)
-#     #     return PlayaLinearOperator(sum_plop)

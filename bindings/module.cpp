@@ -1,37 +1,36 @@
-// single entry point for all bindings
 #include <pybind11/pybind11.h>
-#include "Sundance.hpp"
 
 namespace py = pybind11;
 
-/* Each binding to be included in quirk_core module */
-void bind_Playa_LinearOperator(py::module_&);
-void bind_Playa_VectorSpace(py::module_&);
 void bind_Playa_Vector(py::module_&);
+void bind_Playa_VectorSpace(py::module_&);
+void bind_Playa_LinearOperator(py::module_&);
+void bind_Playa_Identity(py::module_&);
 
-// void bind_QuirkyLinearOperator(py::module_&);
-void bind_PyApply(py::module_&);
-void bind_QuirkyPreconditioners(py::module_&);
+void bind_to_numpy(py::module_&);
+void bind_to_scipy(py::module_&);
+void bind_from_numpy(py::module_&);
 
-void bind_Playa_operations(py::module_&);
-void bind_Playa_operators(py::module_&);
+// void wrap_Quirk(py::module_&);
 
-void bind_testing(py::module_&);
+void bind_operations(py::module_&); 
+void bind_read_in(py::module_&);
 
-PYBIND11_MODULE(_quirk, m){
-    /* Make a new module (referenced by m) and do all of these things */
-    bind_Playa_LinearOperator(m);
-    bind_Playa_VectorSpace(m);
+void bind_testing_utils(py::module_&);
+
+PYBIND11_MODULE(pyplaya, m){
     bind_Playa_Vector(m);
+    bind_Playa_VectorSpace(m);
+    bind_Playa_LinearOperator(m);
+    bind_Playa_Identity(m);
 
-    // bind_QuirkyLinearOperator(m);
-    bind_PyApply(m);
-    bind_QuirkyPreconditioners(m);
-    
-    bind_Playa_operations(m);
-    bind_Playa_operators(m);
+    bind_to_numpy(m);
+    bind_to_scipy(m);
+    bind_from_numpy(m);
+    // wrap_Quirk(m);
 
-    bind_testing(m);
-    
-    // bind_Sundance_LinearProblem(m);
+    bind_operations(m);
+    bind_read_in(m);
+
+    bind_testing_utils(m);
 }

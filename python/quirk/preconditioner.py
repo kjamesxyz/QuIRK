@@ -1,43 +1,18 @@
-#code for preconditioners
-from abc import ABC, abstractmethod
+import numpy as np
+import quirk 
+import scipy.sparse as sp
 
-import quirk
-from .linalg import LinearOperator
-from .preconditioner_registry import build_preconditioner
+from abc import abstractmethod
+from .registry import register_preconditioner
+from .linear_operator import LinearOperator
 
-class Preconditioner: 
+class Preconditioner(LinearOperator):
     '''
-    Users will subclass this and describe their own apply() method. 
+    Users will make subclasses of this to describe their custom preconditioners. 
     '''
 
-    def __init__(self, name="Unnamed preconditioner", A=None, params=dict()):
-        self._name = name
+    def __init__(self, name="Untitled Quirky Preconditioner", op=None, params=dict(), **kwargs):
+        super().__init__(name, op, **kwargs)
         self._params = params
-        self._A = A
 
-    @property
-    def _handle(self):
-        return quirk._quirk.wrap_precond(self._A, self._A.domain(), self._A.range(), "apply")
-
-    def apply(self, vec):
-        return self._apply(vec)
-
-    @abstractmethod
-    def _apply(self, vec):
-        pass 
-
-
-# Build the preconditioner for a Playa LinearOperator (plop)
-def build_precond_from_handle(name, plop, params=dict):
-    A = LinearOperator._from_plop(plop)
-    precond = build_preconditioner(name=name, A=A, params=params)
-
-    if hasattr(precond, "_handle"):
-        return precond._handle 
-
-    if not callable(getattr(precond, "apply", None)):
-        raise TypeError(
-            f"The receipe for {name!r} returned {type(precond).__name__}, which has no apply() method."
-        )
-
-    return quirk.wrap_plop(precond, plop.domain(), plop.range(), "apply")
+        

@@ -1,5 +1,6 @@
+import quirk 
+
 _PRECONDITIONER_REGISTRY = {}
-_PRECONDITIONER_FACTORY_REGISTRY = {}
 
 # Add a preconditioner to the registry
 def _register_preconditioner(name, recipe):
@@ -19,7 +20,6 @@ def _register_preconditioner(name, recipe):
 def register_preconditioner(name):
     return lambda cls: _register_preconditioner(name, cls)
 
-
 # Find a preconditioner
 def _lookup_preconditioner(name):
     try:
@@ -27,15 +27,27 @@ def _lookup_preconditioner(name):
     except KeyError:
         raise ValueError(f"Unknown preconditioner {name!r}.") from None 
 
-
 # Build a preconditioner of type name
 def build_preconditioner(name, A, **params):
-    return _lookup_preconditioner(name)(A,**params)
+    py_prec = _lookup_preconditioner(name)(A,**params)
+
+    if type(A)==quirk.pyplaya._LinearOperator:
+        c_prec = quirk.pyplaya.wrap_preconditioner(qlop=py_prec._op, domain=py_prec._op.domain(), range=py_prec._op.range())
+        return c_prec
+    else:
+        return py_prec
 
 def registered_preconditioners():
     return sorted(_PRECONDITIONER_REGISTRY)
 
 
+
+
+
+
+
+
+_PRECONDITIONER_FACTORY_REGISTRY = {}
 
 # Add a preconditioner factory to the registry
 def _register_preconditioner_factory(name, recipe):
@@ -54,7 +66,6 @@ def _register_preconditioner_factory(name, recipe):
 # Users can register preconditioner factories with a class decorator.
 def register_preconditioner_factory(name):
     return lambda fn: _register_preconditioner_factory(name, fn)
-
 
 # Find a preconditioner factory
 def _lookup_preconditioner_factory(name):

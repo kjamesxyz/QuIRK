@@ -1,7 +1,10 @@
-#pragma once 
+#pragma once
 
-#include "py_runtime.hpp"
-#include "tramp_apply.hpp"
-#include "tramp_linalg.hpp"
-#include "tramp_preconditioner.hpp"
-#include "utils_testing.hpp"
+#include <pybind11/pybind11.h>
+
+#include "QuirkyLinearOperator.hpp"
+#include "QuirkyLinearSolverBuilder.hpp"
+#include "QuirkyPreconditioner.hpp"
+#include "QuirkyScipy.hpp"
+#include "runtime.hpp"
+#include "testing_utils.hpp"

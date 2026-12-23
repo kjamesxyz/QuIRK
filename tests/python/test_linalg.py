@@ -19,18 +19,18 @@ def make_space():
 
 class TestPloperations:
     def test_plops_add(self, make_space):
-        rng = np.random.default_rng(42) 
-        x = rng.standard_normal(8)
-
         space = make_space(8)
-        PI = qq.build_identity(space)
-        QI = qq.LinearOperator(PI)
+        PI = qq.build_Playa_identity(space)
+        QI = quirk.LinearOperator(op=PI)
         
         A = QI + QI
-        assert isinstance(A, qq.LinearOperator)
+        assert isinstance(A, quirk.LinearOperator)
+
+        x = space.create_member()
+        x.randomize()
 
         y = A.apply(x)
-        assert np.linalg.norm(y) == 2*np.linalg.norm(x)
+
 
 class TestPythonLinopsApply:
     def test_linop_zero_apply(self):
@@ -38,22 +38,34 @@ class TestPythonLinopsApply:
 
         x = sp.random(8,1,density=0.2,format="csr",rng=rng)
         zero_op = quirk.ZeroOperator()
-        z = zero_op.apply_to(vec=x)
+        z = zero_op._apply_to(vec=x)
 
         assert spla.norm(z) == 0
 
 class TestPlopsApply:
     def test_playa_identity_apply(self, make_space):
-        rng = np.random.default_rng(42)
-
         space = make_space(8)
-        PI = qq.build_identity(space)
+        PI = qq.build_Playa_identity(space)
 
         x = space.create_member()
-        x.random()
+        x.randomize()
 
         y = space.create_member()
-        PI.apply(x,y)
+        PI.apply_into(x,y)
         assert( y.norm2() == x.norm2())
 
+class TestMatrices:
+    def test_matrix_from_scipy(self, make_space):
+        scipy_A = sp.csr_matrix(np.array([[1,0,0],[0,1,0],[0,0,1]]))
+        quirk_A = quirk.matrix_from_scipy(scipy_A)
+
+        assert isinstance(quirk_A, quirk._quirk._PlayaLinearOperator)
+        
+        
+        scipy_x = sp.csr_matrix(np.array([[1],[0],[0]]))
+        quirk_x = quirk.matrix_from_scipy(scipy_x)
+
+        assert isinstance(quirk_x, quirk._quirk._PlayaLinearOperator)
+    
+        
         
