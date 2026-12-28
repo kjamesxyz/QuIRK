@@ -61,17 +61,9 @@ TEST_CASE("Numpy 2-D array can be used as a Playa::LinearOperator<double>."){
         }
     }
 
-    // std::cout << "a = " << a << std::flush;
-
-
     LinOp A = bindings().attr("from_numpy")(a).cast<LinOp>();
-    // std::cout << "A = " << A << std::flush;
-
     auto x = A.domain().createMember();
-    // std::cout << "x = " << x << std::flush;
-
     auto y = A.range().createMember();
-    // std::cout << "y = " << y << std::flush;
 
     REQUIRE(A.range().dim() == 2);
     REQUIRE(A.domain().dim() == 3);
@@ -79,7 +71,6 @@ TEST_CASE("Numpy 2-D array can be used as a Playa::LinearOperator<double>."){
     x.zero();
     x[2] = 1.0;
 
-    // std::cout << "x = " << x.print(os) << std::flush;
     A.apply(x,y);
     
     REQUIRE(y[0] == 3.0);

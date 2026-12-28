@@ -2,19 +2,6 @@
 
 #include "quirk/QuirkyPreconditioner.hpp"
 
-// #include "Playa"
-
-
-// class QuirkyLinearOperator : public Paya::LinearOperator<double> {
-//     public: 
-//         using Playa::LinearOperator<double>::LinearOperator;
-//         void apply(const Vector& x, Vector& out) const override {
-//             PYBIND11_OVERRIDE_PURE(void, Playa::LinearOperator<double>, apply, x, out);
-//         }
-// };
-
-
-
 #include "PlayaGenericRightPreconditioner.hpp"
 #include "PlayaLinearOperatorDecl.hpp"
 #include "PlayaPreconditioner.hpp"
@@ -22,9 +9,6 @@
 
 namespace py = pybind11;
 using LinOp = Playa::LinearOperator<double>;
-
-
-
 
 namespace quirk {
 
