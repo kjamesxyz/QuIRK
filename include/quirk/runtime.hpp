@@ -1,3 +1,7 @@
+/*
+    Header-only manager for Python's interface while using QuIRK
+*/
+
 #pragma once 
 
 #include <pybind11/embed.h>
@@ -5,8 +9,10 @@
 namespace py = pybind11;
 
 namespace quirk {
+    // The user shouldn't have to worry about this communication, so we leave it hidden.
     class __attribute__((visibility("hidden"))) PythonRuntime {
         public:
+            // Helper for displaying python errors in a readable format from C++. 
             explicit PythonRuntime(const std::string& extraPath = ""){
                 namespace py = pybind11;
 

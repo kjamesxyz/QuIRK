@@ -6,6 +6,7 @@
 namespace py = pybind11;
 using DoubleArr = py::array_t<double, py::array::c_style | py::array::forcecast>;
 
+// Binding to turn a Playa object into a NumPy object.
 void bind_to_numpy(py::module_& m) {
     m.def(
         "to_numpy",
@@ -19,6 +20,7 @@ void bind_to_numpy(py::module_& m) {
     );
 }
 
+// Binding to turn a NumPy object into a Playa object.
 void bind_from_numpy(py::module_& m) {
     m.def(
         "from_numpy",

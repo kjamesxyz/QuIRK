@@ -1,3 +1,7 @@
+/* 
+    Single library for all of QuIRK's includes
+*/
+
 #pragma once
 
 #include <pybind11/pybind11.h>

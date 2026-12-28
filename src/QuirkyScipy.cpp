@@ -28,31 +28,40 @@ namespace quirk {
         }
     } // end anonymous namespace
 
+    // Public-facing function for converting Playa::LinearOperator<double> to scipy.sparse.csr_matrix
     __attribute__((visibility("default")))
     py::tuple linOpToScipyCsr(const LinOp& A){
+        // Initialize return
         const Epetra_CrsMatrix* M = storedMatrix(A);
         
+        // AT THIS TIME, ONLY LINOPS WITH STORED MATRICES ARE SUPPORTED. (MATRIX-FREE OPS ARE UNSUPPORTED).
         if (!M) throw std::runtime_error("to_csr needs a stored Epetra matrix.");
 
+        // Require serial
         requireSerial(M->Comm());
 
+        // Initizialize pointers, indices, and data
         py::array_t<int> indptr(M->NumMyRows() + 1);
         py::array_t<int> indices(M->NumMyNonzeros());
         py::array_t<double> data(M->NumMyNonzeros());
 
+        // Pointers for each of the above.
         int* rp = indptr.mutable_data();
         int* cp = indices.mutable_data();
         double* dp = data.mutable_data();
 
+        // Build the output
         int pos = 0;
         for (int i = 0; i < M->NumMyRows(); ++i) {
             int n = 0;
             int* inds = nullptr;
             double* vals = nullptr;
 
+            // Ensure intput matrix was finalized.
             if (M->ExtractMyRowView(i, n, vals, inds) != 0)
                 throw std::runtime_error("Could not read a matrix row. Was it finalized?");
             
+            // Fill in matrix row-by-row
             rp[i] = pos;
             std::copy_n(vals, n, dp + pos);
             for (int j = 0; j < n; ++ j) {

@@ -52,6 +52,9 @@ def test_vector_data_ownership():
 
 @pytest.mark.parametrize("shape", [(1,1), (5,5), (3,8), (8,3)])
 def test_numpy_operator_round_trip(shape):
+    '''
+    Numpy 2-D arrays that got to C++ and back stay the same. 
+    '''
     A = np.random.rand(*shape)
     playa_A = qp.from_numpy(A)
     assert isinstance(playa_A, qp._LinearOperator)
