@@ -16,6 +16,7 @@ using LinOp = Playa::LinearOperator<double>;
 using EpMat = Playa::EpetraMatrix;
 
 namespace {
+    // Private helper class to retrieve the matrix stored by Epetra.
     const Epetra_CrsMatrix& stored_matrix(const LinOp& op){
             const auto* wrapper = dynamic_cast<const EpMat*>(op.ptr().get());
             if (wrapper == nullptr){
